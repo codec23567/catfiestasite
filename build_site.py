@@ -13,19 +13,25 @@ import html
 import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_LIST = "characters.txt"
 
 # 이미지 주소: IMAGE_URL.format(번호=폴더 번호, 폼=png 번호)
+#   폴더 안의 0.png, 1.png, 2.png ... 를 없는 번호가 나올 때까지 전부 폼 이미지로 쓴다.
 IMAGE_URL = "https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/{번호}/{폼}.png"
-DEFAULT_FORMS = 3
+MAX_FORMS = 10
+TIMEOUT = 20
 
 # ============================================================
 # 목록 읽기
 # ============================================================
 #   pages = [{"slug", "label", "sections": [[소제목 또는 None, [항목, ...]], ...]}, ...]
-#   항목  = 캐릭터 (이름, [이미지 주소, ...])
+#   항목  = 캐릭터 (이름, 폴더 번호)  -> resolve_images 후 (이름, [이미지 주소, ...])
 #           또는 짝 ("pair", 왼쪽 캐릭터 또는 None, 오른쪽 캐릭터 또는 None)
 
 PAGE_PATTERN = re.compile(r"\[([A-Za-z0-9_-]+)\]\s*(.+)")
@@ -39,19 +45,15 @@ class ListError(Exception):
 def parse_character(text, where):
     parts = [part.strip() for part in text.split(":")]
 
-    if len(parts) not in (2, 3) or not parts[0]:
-        raise ListError(f"{where}: '이름 : 번호' 또는 '이름 : 번호 : 폼수' 형식이 아닙니다 -> {text!r}")
+    if len(parts) != 2 or not parts[0]:
+        raise ListError(f"{where}: '이름 : 번호' 형식이 아닙니다 -> {text!r}")
 
-    name, number = parts[0], parts[1]
-    forms = parts[2] if len(parts) == 3 else str(DEFAULT_FORMS)
+    name, number = parts
 
     if not number.isdigit():
         raise ListError(f"{where}: 번호는 숫자여야 합니다 -> {number!r}")
-    if not forms.isdigit() or int(forms) < 1:
-        raise ListError(f"{where}: 폼수는 1 이상의 숫자여야 합니다 -> {forms!r}")
 
-    urls = [IMAGE_URL.format(번호=int(number), 폼=form) for form in range(int(forms))]
-    return name, urls
+    return name, int(number)
 
 
 def load_list(path):
@@ -100,6 +102,72 @@ def load_list(path):
         p["sections"] = [s for s in p["sections"] if s[0] is not None or s[1]]
 
     return pages
+
+
+# ============================================================
+# 이미지 확인: 폴더마다 실제로 있는 폼 이미지 주소 목록
+# ============================================================
+
+def image_exists(url, retries=5):
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "catfiesta-build"})
+
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT):
+                return True
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return False
+            # 요청이 너무 많거나(429) 서버 오류(5xx)면 잠시 쉬었다가 다시 시도
+            if (e.code == 429 or e.code >= 500) and attempt < retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            raise
+
+
+def folder_images(number):
+    urls = []
+
+    for form in range(MAX_FORMS):
+        url = IMAGE_URL.format(번호=number, 폼=form)
+        if not image_exists(url):
+            break
+        urls.append(url)
+
+    return urls
+
+
+def characters_of(pages):
+    for p in pages:
+        for _, items in p["sections"]:
+            for item in items:
+                if item[0] == "pair":
+                    yield from (side for side in item[1:] if side)
+                else:
+                    yield item
+
+
+def resolve_images(pages):
+    """캐릭터의 폴더 번호를 실제 이미지 주소 목록으로 바꾼다."""
+    numbers = sorted({number for _, number in characters_of(pages)})
+    print(f"[확인] 이미지 폴더 {len(numbers)}개 확인 중...")
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        images = dict(zip(numbers, pool.map(folder_images, numbers)))
+
+    for _, number in characters_of(pages):
+        if not images[number]:
+            print(f"[경고] 폴더 {number} 에 이미지가 없습니다")
+
+    def convert(character):
+        return (character[0], images[character[1]]) if character else None
+
+    for p in pages:
+        for section in p["sections"]:
+            section[1] = [
+                ("pair", convert(item[1]), convert(item[2])) if item[0] == "pair" else convert(item)
+                for item in section[1]
+            ]
 
 
 # ============================================================
@@ -396,6 +464,11 @@ def main():
     if not pages:
         sys.exit(f"[오류] {path} 에 페이지가 하나도 없습니다")
 
+    try:
+        resolve_images(pages)
+    except (urllib.error.URLError, OSError) as e:
+        sys.exit(f"[오류] 이미지 서버에 접속하지 못했습니다 (파일은 바꾸지 않았습니다): {e}")
+
     os.makedirs(os.path.join(BASE_DIR, "categories"), exist_ok=True)
     write("index.html", build_index(pages))
 
@@ -407,10 +480,7 @@ def main():
         if name.endswith(".html") and name not in known:
             print(f"[알림] 목록에 없는 페이지 파일이 남아 있습니다: categories/{name}")
 
-    count = sum(
-        (1 if item[0] != "pair" else (item[1] is not None) + (item[2] is not None))
-        for p in pages for _, items in p["sections"] for item in items
-    )
+    count = sum(1 for _ in characters_of(pages))
     print(f"[완료] index.html + categories/*.html {len(pages)}개, 캐릭터 {count}명")
 
 

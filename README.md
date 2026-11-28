@@ -15,6 +15,6 @@
 
 1. `characters.txt` 를 고친다 (형식은 파일 맨 위 주석 참고).
    - `이름 : 번호` — 번호는 [nyankodb](https://github.com/shadowgao42/nyankodb/tree/main/img/u) 의 `img/u/<번호>/` 폴더 번호
-   - `이름 : 번호 : 폼수` — 폼 이미지 개수 지정 (생략 시 3)
-2. `python3 build_site.py` 실행 (외부 패키지·인터넷 필요 없음)
+     (그 폴더의 `0.png, 1.png, ...` 를 전부 폼 이미지로 보여준다)
+2. `python3 build_site.py` 실행 (외부 패키지 불필요, 이미지 확인을 위해 인터넷 필요)
 3. 바뀐 `characters.txt`, `index.html`, `categories/` 를 함께 커밋한다.
