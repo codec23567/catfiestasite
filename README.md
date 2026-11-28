@@ -1,2 +1,20 @@
 # catfiestasite
 
+냥코 대전쟁 캐릭터를 시리즈별로 모아 보는 정적 사이트.
+
+## 파일
+
+| 파일 | 설명 |
+|---|---|
+| `characters.txt` | 페이지·캐릭터·이미지 번호 목록. **사이트 내용은 여기서만 고친다.** |
+| `build_site.py` | `characters.txt` 를 읽어 `index.html` 과 `categories/*.html` 을 만든다. |
+| `index.html` | 메인 화면 (페이지 타일). 자동 생성 — 직접 고치지 않는다. |
+| `categories/` | 페이지별 캐릭터 목록. 자동 생성 — 직접 고치지 않는다. |
+
+## 수정 방법
+
+1. `characters.txt` 를 고친다 (형식은 파일 맨 위 주석 참고).
+   - `이름 : 번호` — 번호는 [nyankodb](https://github.com/shadowgao42/nyankodb/tree/main/img/u) 의 `img/u/<번호>/` 폴더 번호
+   - `이름 : 번호 : 폼수` — 폼 이미지 개수 지정 (생략 시 3)
+2. `python3 build_site.py` 실행 (외부 패키지·인터넷 필요 없음)
+3. 바뀐 `characters.txt`, `index.html`, `categories/` 를 함께 커밋한다.
