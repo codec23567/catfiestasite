@@ -7,6 +7,7 @@
 | 파일 | 설명 |
 |---|---|
 | `characters.txt` | 페이지·캐릭터·이미지 번호 목록. **사이트 내용은 여기서만 고친다.** |
+| `upgrades.txt` | 버전별 강화 기록 (어느 버전에 어느 캐릭터가 초본·4진 등을 받았는지). 이름은 `characters.txt` 와 같게 적는다. |
 | `build_site.py` | `characters.txt` 를 읽어 `index.html` 과 `categories/*.html` 을 만든다. |
 | `index.html` | 메인 화면 (페이지 타일). 자동 생성 — 직접 고치지 않는다. |
 | `categories/` | 페이지별 캐릭터 목록. 자동 생성 — 직접 고치지 않는다. |

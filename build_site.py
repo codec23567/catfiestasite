@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_LIST = "characters.txt"
+UPGRADES_LIST = "upgrades.txt"
 
 # 이미지 주소: IMAGE_URL.format(번호=폴더 번호, 폼=png 번호)
 #   폴더 안의 0.png, 1.png, 2.png ... 를 없는 번호가 나올 때까지 전부 폼 이미지로 쓴다.
@@ -102,6 +103,54 @@ def load_list(path):
         p["sections"] = [s for s in p["sections"] if s[0] is not None or s[1]]
 
     return pages
+
+
+def load_upgrades(path):
+    """upgrades.txt -> [(버전, 이름, 강화), ...]"""
+    upgrades = []
+    version = None
+
+    with open(path, encoding="utf-8") as f:
+        for line_no, line in enumerate(f, 1):
+            line = line.strip()
+            where = f"{os.path.basename(path)} {line_no}번째 줄"
+
+            if not line or line.startswith("#"):
+                continue
+
+            header = re.fullmatch(r"\[(.+)\]", line)
+            if header:
+                version = header.group(1).strip()
+                continue
+
+            if version is None:
+                raise ListError(f"{where}: 첫 [버전] 보다 앞에 내용이 있습니다")
+
+            parts = [part.strip() for part in line.split(":")]
+            if len(parts) != 2 or not all(parts):
+                raise ListError(f"{where}: '이름 : 강화' 형식이 아닙니다 -> {line!r}")
+
+            upgrades.append((version, *parts))
+
+    return upgrades
+
+
+def check_upgrades(pages):
+    """upgrades.txt 의 이름이 characters.txt 에 정확히 한 명으로 있는지 확인한다."""
+    path = os.path.join(BASE_DIR, UPGRADES_LIST)
+
+    if not os.path.exists(path):
+        return
+
+    counts = {}
+    for name, _ in characters_of(pages):
+        counts[name] = counts.get(name, 0) + 1
+
+    for version, name, kind in load_upgrades(path):
+        if counts.get(name, 0) == 0:
+            print(f"[경고] {UPGRADES_LIST} [{version}] '{name}' 은(는) characters.txt 에 없는 이름입니다")
+        elif counts[name] > 1:
+            print(f"[경고] {UPGRADES_LIST} [{version}] '{name}' 은(는) characters.txt 에 {counts[name]}명 있어 구분되지 않습니다")
 
 
 # ============================================================
@@ -469,6 +518,11 @@ def main():
 
     if not pages:
         sys.exit(f"[오류] {path} 에 페이지가 하나도 없습니다")
+
+    try:
+        check_upgrades(pages)
+    except ListError as e:
+        sys.exit(f"[오류] {e}")
 
     try:
         resolve_images(pages)
