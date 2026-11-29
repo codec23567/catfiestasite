@@ -174,12 +174,12 @@ def check_upgrades(pages):
         f"#   {UPGRADES_LIST} 를 characters.txt 의 페이지·캐릭터 순서대로 다시 묶은 것.",
         f"#   내용을 바꾸려면 {UPGRADES_LIST} 를 고치고 build_site.py 를 실행한다.",
         "#",
-        "#   이름 : 강화 버전, 강화 버전 ...   (강화 기록이 없으면 -)",
+        "#   이름 : 강화 버전, 강화 버전 ...   (강화 기록이 있는 캐릭터만 적는다)",
         "# ============================================================",
     ]
 
     for page in pages:
-        names = list(page_characters(page))
+        names = [(subtitle, name) for subtitle, name in page_characters(page) if name in by_name]
         if not names:
             continue
 
@@ -190,7 +190,7 @@ def check_upgrades(pages):
                 current = subtitle
                 if subtitle:
                     lines.append(f"== {subtitle} ==")
-            lines.append(f"{name} : {', '.join(by_name.get(name, ['-']))}")
+            lines.append(f"{name} : {', '.join(by_name[name])}")
 
     write(UPGRADES_BY_SERIES, "\n".join(lines) + "\n")
 
