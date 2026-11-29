@@ -148,7 +148,8 @@ def page_characters(page):
 
 def check_upgrades(pages):
     """
-    upgrades.txt 의 이름이 characters.txt 에 정확히 한 명으로 있는지 확인하고,
+    upgrades.txt 의 이름이 characters.txt 에 정확히 한 명으로 있는지,
+    한 버전 안에서 시리즈(characters.txt) 순서대로 적혀 있는지 확인하고,
     시리즈별로 다시 묶은 upgrades_by_series.txt 를 만든다.
     """
     path = os.path.join(BASE_DIR, UPGRADES_LIST)
@@ -160,8 +161,23 @@ def check_upgrades(pages):
     for name, _ in characters_of(pages):
         counts[name] = counts.get(name, 0) + 1
 
+    position = {}
+    for page in pages:
+        for _, name in page_characters(page):
+            position.setdefault(name, len(position))
+
     by_name = {}
+    previous = (None, -1, None)
     for version, name, kind in load_upgrades(path):
+        prev_version, prev_pos, prev_name = previous
+        pos = position.get(name, -1)
+        if version == prev_version and 0 <= pos < prev_pos:
+            print(f"[경고] {UPGRADES_LIST} [{version}] '{name}' 이(가) '{prev_name}' 보다 뒤에 있습니다 (시리즈 순서와 다름)")
+        if pos >= 0:
+            previous = (version, pos, name)
+        elif version != prev_version:
+            previous = (version, -1, None)
+
         if counts.get(name, 0) == 0:
             print(f"[경고] {UPGRADES_LIST} [{version}] '{name}' 은(는) characters.txt 에 없는 이름입니다")
         elif counts[name] > 1:
