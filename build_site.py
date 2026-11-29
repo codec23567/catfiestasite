@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_LIST = "characters.txt"
 UPGRADES_LIST = "upgrades.txt"
+UPGRADES_BY_SERIES = "upgrades_by_series.txt"
 
 # 이미지 주소: IMAGE_URL.format(번호=폴더 번호, 폼=png 번호)
 #   폴더 안의 0.png, 1.png, 2.png ... 를 없는 번호가 나올 때까지 전부 폼 이미지로 쓴다.
@@ -135,8 +136,21 @@ def load_upgrades(path):
     return upgrades
 
 
+def page_characters(page):
+    """페이지의 (소제목 또는 None, 캐릭터 이름) 을 화면 순서대로 (짝은 왼쪽, 오른쪽 순)"""
+    for subtitle, items in page["sections"]:
+        for item in items:
+            sides = item[1:] if item[0] == "pair" else (item,)
+            for side in sides:
+                if side:
+                    yield subtitle, side[0]
+
+
 def check_upgrades(pages):
-    """upgrades.txt 의 이름이 characters.txt 에 정확히 한 명으로 있는지 확인한다."""
+    """
+    upgrades.txt 의 이름이 characters.txt 에 정확히 한 명으로 있는지 확인하고,
+    시리즈별로 다시 묶은 upgrades_by_series.txt 를 만든다.
+    """
     path = os.path.join(BASE_DIR, UPGRADES_LIST)
 
     if not os.path.exists(path):
@@ -146,11 +160,39 @@ def check_upgrades(pages):
     for name, _ in characters_of(pages):
         counts[name] = counts.get(name, 0) + 1
 
+    by_name = {}
     for version, name, kind in load_upgrades(path):
         if counts.get(name, 0) == 0:
             print(f"[경고] {UPGRADES_LIST} [{version}] '{name}' 은(는) characters.txt 에 없는 이름입니다")
         elif counts[name] > 1:
             print(f"[경고] {UPGRADES_LIST} [{version}] '{name}' 은(는) characters.txt 에 {counts[name]}명 있어 구분되지 않습니다")
+        by_name.setdefault(name, []).append(f"{kind} {version}")
+
+    lines = [
+        "# ============================================================",
+        f"# 시리즈별 강화 기록  (자동 생성 — 직접 고치지 말 것)",
+        f"#   {UPGRADES_LIST} 를 characters.txt 의 페이지·캐릭터 순서대로 다시 묶은 것.",
+        f"#   내용을 바꾸려면 {UPGRADES_LIST} 를 고치고 build_site.py 를 실행한다.",
+        "#",
+        "#   이름 : 강화 버전, 강화 버전 ...   (강화 기록이 없으면 -)",
+        "# ============================================================",
+    ]
+
+    for page in pages:
+        names = list(page_characters(page))
+        if not names:
+            continue
+
+        lines += ["", f"[{page['label']}]"]
+        current = None
+        for subtitle, name in names:
+            if subtitle != current:
+                current = subtitle
+                if subtitle:
+                    lines.append(f"== {subtitle} ==")
+            lines.append(f"{name} : {', '.join(by_name.get(name, ['-']))}")
+
+    write(UPGRADES_BY_SERIES, "\n".join(lines) + "\n")
 
 
 # ============================================================
