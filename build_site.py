@@ -123,6 +123,12 @@ def image_exists(url, retries=5):
                 time.sleep(2 ** attempt)
                 continue
             raise
+        except (urllib.error.URLError, OSError):
+            # 연결이 잠깐 끊긴 경우에도 다시 시도
+            if attempt < retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            raise
 
 
 def folder_images(number):
