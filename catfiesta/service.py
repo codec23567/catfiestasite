@@ -24,16 +24,22 @@ def apply_info(post, info):
 
 def crawl_posts(recheck=False, log=print):
     """제목·작성자·날짜가 없는 글(recheck 면 삭제 안 된 모든 글)을 크롤링해서 저장한다."""
-    with model.locked():
-        all_series = model.load_all()
-        targets = [
+    def pick(all_series):
+        return [
             (s, p) for s in all_series for c in s.characters for p in c.posts
             if not p.crawled or (recheck and not p.deleted)
         ]
-        log(f"크롤링 대상 {len(targets)}개")
-        if not targets:
-            return {"checked": 0, "changed": 0, "deleted": [], "failed": []}
-        results = crawl.fetch_many([p.url for _, p in targets])
+
+    # 가져오는 동안은 잠그지 않는다 (천천히 도는 매일 점검 동안에도 봇 명령이 막히지 않게)
+    urls = [p.url for _, p in pick(model.load_all())]
+    log(f"크롤링 대상 {len(urls)}개")
+    if not urls:
+        return {"checked": 0, "changed": 0, "deleted": [], "failed": []}
+    # 전체 다시 확인은 많으니 천천히 하나씩 (디시 차단 피하기), 몇 개만 볼 땐 빠르게
+    results = crawl.fetch_slowly(urls, log=log) if recheck else crawl.fetch_many(urls)
+    with model.locked():
+        all_series = model.load_all()
+        targets = [(s, p) for s, p in pick(all_series) if p.url in results]
         changed_series, changed, deleted, failed = set(), 0, [], []
         for series, post in targets:
             info = results[post.url]
