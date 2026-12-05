@@ -540,7 +540,8 @@ def upgrades_by_version_text(all_series):
     for items in by_version.values():
         for kind, series, name in items:
             counted.setdefault(route.get(kind, kind), set()).add((series, name))
-    lines += ["", "# 강화받은 캐릭터: " + ", ".join(f"{k} {len(counted[k])}명" for k in ("초본", "4진") if k in counted)]
+    total = len(set().union(*counted.values())) if counted else 0
+    lines += ["", "# 강화받은 캐릭터: " + ", ".join(f"{k} {len(counted[k])}명" for k in ("초본", "4진") if k in counted) + f" (합계 {total}명)"]
     return "\n".join(lines) + "\n"
 
 
