@@ -8,6 +8,8 @@
     /올리기    고른 모음집을 디시에 올리기
     /조회      캐릭터에 등록된 글 보기
     /모음집    캐릭터 모음집 주소 등록
+    /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호)
+    /강화추가  초본·추가 초본·4진 기록 (시리즈, 캐릭터, 종류, 버전) + 사진 다시 세기
     /글삭제    등록된 글 빼기
     /크롤링    모든 글 정보와 삭제 여부 다시 확인
 
@@ -525,6 +527,35 @@ def register_commands(bot):
         except Exception as e:  # noqa: BLE001
             text = f"❌ {e}"
         await interaction.response.send_message(text[:2000])
+
+    @tree.command(name="캐릭터추가", description="시리즈 맨 끝에 새 캐릭터 추가")
+    @app_commands.describe(시리즈="시리즈", 이름="사이트·모음집에 쓸 이름", 번호="캐릭터 번호 (nyankodb 사진 폴더 번호)")
+    @app_commands.autocomplete(시리즈=series_autocomplete)
+    @app_commands.check(owner_only)
+    async def add_character(interaction: discord.Interaction, 시리즈: str, 이름: str, 번호: app_commands.Range[int, 0, 9999]):
+        await interaction.response.defer(thinking=True)
+        try:
+            result = await run(service.add_character, 시리즈, 이름, 번호)
+            mark_changed(f"캐릭터 추가: {이름}")
+            text = "✅ " + result
+        except Exception as e:  # noqa: BLE001
+            text = f"❌ {e}"
+        await interaction.followup.send(text[:2000])
+
+    @tree.command(name="강화추가", description="초본·추가 초본·4진 강화 기록 추가 (사진도 다시 확인)")
+    @app_commands.describe(시리즈="시리즈", 캐릭터="캐릭터", 종류="강화 종류", 버전="업데이트 버전 (예: 16.1)")
+    @app_commands.autocomplete(시리즈=series_autocomplete, 캐릭터=character_autocomplete)
+    @app_commands.choices(종류=[app_commands.Choice(name=k, value=k) for k in service.UPGRADE_KINDS])
+    @app_commands.check(owner_only)
+    async def add_upgrade(interaction: discord.Interaction, 시리즈: str, 캐릭터: str, 종류: str, 버전: str):
+        await interaction.response.defer(thinking=True)
+        try:
+            result = await run(service.add_upgrade, 시리즈, 캐릭터, 종류, 버전)
+            mark_changed(f"강화 추가: {캐릭터} {종류}")
+            text = "✅ " + result + "\n\n" + await run(pending_summary, False)
+        except Exception as e:  # noqa: BLE001
+            text = f"❌ {e}"
+        await send_long(interaction.followup.send, text)
 
     @tree.command(name="글삭제", description="등록된 글을 데이터에서 빼기 (디시 글은 그대로)")
     @app_commands.check(owner_only)

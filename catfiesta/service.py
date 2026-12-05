@@ -1,6 +1,7 @@
 """CLI 와 디스코드 봇이 같이 쓰는 작업들."""
 
 import json
+import re
 from dataclasses import dataclass
 
 from . import crawl, dcurl, forms, growth, livecheck, model, render
@@ -226,6 +227,66 @@ def set_collection(series_slug, character_name, url):
         character.collection = url
         model.save(series)
     return f"{series.label} · {character.name} 캐릭터 모음집: {url or '해제'}"
+
+
+UPGRADE_KINDS = ("초본", "추가 초본", "4진")
+_FORM_NAMES = ["1진", "2진", "3진", "4진"]
+
+
+def _forms_text(count):
+    if not count:
+        return "nyankodb 사진 없음"
+    return "사진 " + "·".join(_FORM_NAMES[i] if i < len(_FORM_NAMES) else f"{i + 1}폼" for i in range(count))
+
+
+def add_character(series_slug, name, unit):
+    """시리즈 맨 끝에 새 캐릭터. 같은 이름이나 같은 번호가 있으면 거절."""
+    name = str(name).strip()
+    if not name:
+        raise ValueError("이름이 비었어요")
+    unit = int(unit)
+    with model.locked():
+        all_series = model.load_all()
+        series = next(s for s in all_series if s.slug == series_slug)
+        for s in all_series:
+            if (c := s.find(name)) is not None:
+                raise ValueError(f"이미 있는 이름이에요: {s.label} · {c.name}")
+            for c in s.characters:
+                if c.unit == unit:
+                    raise ValueError(f"번호 {unit} 은 이미 {s.label} · {c.name} 이에요")
+        series.characters.append(model.Character(name=name, unit=unit))
+        model.save(series)
+    count = forms.ensure([unit], refresh=True)[unit]
+    text = f"{series.label} 맨 끝에 {name} (번호 {unit}) 추가 — {_forms_text(count)}"
+    if not count:
+        text += "\n⚠️ 번호가 맞는지 확인해 주세요 (nyankodb 에 아직 안 올라온 캐릭터일 수도 있어요)"
+    return text
+
+
+def add_upgrade(series_slug, character_name, kind, version):
+    """강화 기록 추가 + 그 캐릭터 폼 사진 다시 세기. 이미 있는 기록이면 사진만 다시 센다."""
+    if kind not in UPGRADE_KINDS:
+        raise ValueError(f"종류는 {', '.join(UPGRADE_KINDS)} 중 하나")
+    version = str(version).strip()
+    if not re.fullmatch(r"\d+\.\d+", version):
+        raise ValueError(f"버전은 16.1 처럼 적어 주세요: {version}")
+    with model.locked():
+        all_series = model.load_all()
+        series = next(s for s in all_series if s.slug == series_slug)
+        character = series.find(character_name)
+        if character is None:
+            raise ValueError(f"{series.label} 에 없는 캐릭터: {character_name}")
+        exists = any(u.kind == kind for u in character.upgrades)
+        if not exists:
+            character.upgrades.append(model.Upgrade(kind, version))
+            model.save(series)
+    count = forms.ensure([character.unit], refresh=True).get(character.unit, 0) if character.unit else 0
+    head = (f"{series.label} · {character.name}: {kind} 은 이미 기록돼 있어서 사진만 다시 셌어요" if exists
+            else f"{series.label} · {character.name}: {version} {kind} 기록")
+    text = f"{head} — {_forms_text(count)}"
+    if kind == "4진" and count < 4:
+        text += "\n⚠️ nyankodb 에 4진 사진이 아직 없어요. 올라온 뒤 같은 명령을 한 번 더 하면 사진이 바뀌어요 (그 전엔 3진 사진)"
+    return text
 
 
 def remove_post(url):
