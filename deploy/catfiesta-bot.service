@@ -8,6 +8,7 @@ WorkingDirectory=/root/work/catfiestasite
 EnvironmentFile=/etc/catfiesta/secrets.env
 Environment=PYTHONPATH=/root/work/catfiestasite
 Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/root
 ExecStart=/root/work/catfiestasite/.venv/bin/python -m catfiesta.bot
 Restart=always
 RestartSec=10
