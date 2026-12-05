@@ -84,13 +84,26 @@ def pending_summary(detail=True, only=None):
 
 
 def split_message(text, limit=1900):
-    """디스코드 글자 수 제한에 맞게 줄 단위로 나눈다."""
+    """디스코드 글자 수 제한에 맞게 나눈다. 빈 줄로 나뉜 덩어리(캐릭터 하나 등)는 가능하면 자르지 않고,
+    덩어리 하나가 제한보다 길 때만 줄 단위로 자른다."""
+    lines = []
+    for block in text.split("\n\n"):
+        lines.append(block.split("\n"))
     parts, current = [], ""
-    for line in text.split("\n"):
-        if len(current) + len(line) + 1 > limit and current:
-            parts.append(current)
-            current = ""
-        current += line[:limit] + "\n"
+    for block_lines in lines:
+        block = "\n".join(block_lines)
+        if len(block) + 2 <= limit:
+            if current and len(current) + len(block) + 2 > limit:
+                parts.append(current)
+                current = ""
+            current += block + "\n\n"
+            continue
+        for line in block_lines:   # 너무 긴 덩어리: 줄 단위
+            if len(current) + len(line) + 1 > limit and current:
+                parts.append(current)
+                current = ""
+            current += line[:limit] + "\n"
+        current += "\n"
     if current.strip():
         parts.append(current)
     return parts
