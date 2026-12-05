@@ -239,6 +239,19 @@ def _forms_text(count):
     return "사진 " + "·".join(_FORM_NAMES[i] if i < len(_FORM_NAMES) else f"{i + 1}폼" for i in range(count))
 
 
+def existing_character(name, unit):
+    """같은 번호(또는 같은 이름)의 캐릭터가 있으면 (시리즈, 캐릭터). 이름과 번호가 서로 다른 캐릭터를 가리키면 오류."""
+    all_series = model.load_all()
+    by_unit = next(((s, c) for s in all_series for c in s.characters if c.unit == int(unit)), None)
+    by_name = next(((s, c) for s in all_series if (c := s.find(name)) is not None), None)
+    if by_unit and by_name and by_unit[1] is not by_name[1]:
+        raise ValueError(f"번호 {unit} 은 {by_unit[0].label} · {by_unit[1].name} 인데, "
+                         f"이름 {name} 은 {by_name[0].label} · {by_name[1].name} 이에요. 확인해 주세요")
+    if by_name and not by_unit and by_name[1].unit is not None:
+        raise ValueError(f"{by_name[0].label} · {by_name[1].name} 은 번호가 {by_name[1].unit} 이에요 ({unit} 아님)")
+    return by_unit or by_name
+
+
 def add_character(series_slug, name, unit):
     """시리즈 맨 끝에 새 캐릭터. 같은 이름이나 같은 번호가 있으면 거절."""
     name = str(name).strip()

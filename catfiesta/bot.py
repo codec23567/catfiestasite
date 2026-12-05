@@ -8,7 +8,7 @@
     /올리기    고른 모음집을 디시에 올리기
     /조회      캐릭터에 등록된 글 보기
     /모음집    캐릭터 모음집 주소 등록
-    /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호)
+    /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호). 이미 있으면 새 육성도·버전을 물어봄
     /강화추가  초본·추가 초본·4진 기록 (시리즈, 캐릭터, 종류, 버전) + 사진 다시 세기
     /글삭제    등록된 글 빼기
     /크롤링    모든 글 정보와 삭제 여부 다시 확인
@@ -258,6 +258,45 @@ class AddFlow(discord.ui.View):
 # ------------------------------------------------------------
 # 올리기 화면
 # ------------------------------------------------------------
+
+class VersionModal(discord.ui.Modal):
+    """강화 버전 입력 창."""
+    def __init__(self, series_slug, character_name, kind):
+        super().__init__(title=f"{character_name} {kind}"[:45], timeout=VIEW_TIMEOUT)
+        self.args = (series_slug, character_name, kind)
+        self.version = discord.ui.TextInput(label="업데이트 버전 (예: 16.1)", max_length=10)
+        self.add_item(self.version)
+
+    async def on_submit(self, interaction):
+        await interaction.response.defer(thinking=True)
+        try:
+            result = await run(service.add_upgrade, *self.args, self.version.value)
+            mark_changed(f"강화 추가: {self.args[1]} {self.args[2]}")
+            text = "✅ " + result + "\n\n" + await run(pending_summary, False)
+        except Exception as e:  # noqa: BLE001
+            text = f"❌ {e}"
+        await send_long(interaction.followup.send, text)
+
+
+class UpgradeKindView(discord.ui.View):
+    """이미 있는 캐릭터: 어떤 강화(육성도)를 새로 받았는지 고르기 -> 버전 입력."""
+    def __init__(self, owner_id, series_slug, character):
+        super().__init__(timeout=VIEW_TIMEOUT)
+        self.owner_id = owner_id
+        have = {u.kind for u in character.upgrades}
+        for kind in service.UPGRADE_KINDS:
+            done = kind in have
+            button = discord.ui.Button(label=kind + (" (사진만 다시 확인)" if done else ""),
+                                       style=discord.ButtonStyle.secondary if done else discord.ButtonStyle.primary)
+            button.callback = partial(self.pick, series_slug, character.name, kind)
+            self.add_item(button)
+
+    async def interaction_check(self, interaction):
+        return interaction.user.id == self.owner_id
+
+    async def pick(self, series_slug, character_name, kind, interaction):
+        await interaction.response.send_modal(VersionModal(series_slug, character_name, kind))
+
 
 class PublishView(discord.ui.View):
     def __init__(self, owner_id, targets, user_id, user_pw):
@@ -535,6 +574,15 @@ def register_commands(bot):
     async def add_character(interaction: discord.Interaction, 시리즈: str, 이름: str, 번호: app_commands.Range[int, 0, 9999]):
         await interaction.response.defer(thinking=True)
         try:
+            found = await run(service.existing_character, 이름, 번호)
+            if found:
+                series, character = found
+                upgrades = ", ".join(f"{u.version} {u.kind}" for u in character.upgrades) or "없음"
+                await interaction.followup.send(
+                    f"ℹ️ 이미 있는 캐릭터예요: {series.label} · {character.name} (번호 {character.unit})\n"
+                    f"지금 강화 기록: {upgrades}\n👇 새로 받은 육성도를 고르세요 (고르면 버전을 물어봐요)",
+                    view=UpgradeKindView(bot.owner_id, series.slug, character))
+                return
             result = await run(service.add_character, 시리즈, 이름, 번호)
             mark_changed(f"캐릭터 추가: {이름}")
             text = "✅ " + result
