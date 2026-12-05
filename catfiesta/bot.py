@@ -10,6 +10,7 @@
     /모음집    캐릭터 모음집 주소 등록
     /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호). 이미 있으면 새 육성도·버전을 물어봄
     /강화추가  초본·추가 초본·4진 기록 (시리즈, 캐릭터, 종류, 버전) + 사진 다시 세기
+    /서버비번  서버 SSH 비밀번호 로그인 켜기/끄기/상태 (켜기는 N분 뒤 자동 끄기 가능)
     /글삭제    등록된 글 빼기
     /크롤링    모든 글 정보와 삭제 여부 다시 확인
 
@@ -412,6 +413,23 @@ class Bot(discord.Client):
         except discord.HTTPException:
             log.exception("DM 실패")
 
+    ssh_off_task = None
+
+    async def ssh_auto_off(self, seconds):
+        """/서버비번 켜기 분:N 의 자동 끄기."""
+        from . import sshpass
+        try:
+            await asyncio.sleep(seconds)
+            await run(sshpass.set_enabled, False)
+            await self.notify("🔒 예약대로 서버 비밀번호 로그인을 껐어요")
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            await self.notify(f"⚠️ 서버 비밀번호 자동 끄기 실패: {e}")
+        finally:
+            if self.ssh_off_task is asyncio.current_task():
+                self.ssh_off_task = None
+
     @tasks.loop(seconds=SYNC_SECONDS)
     async def sync_loop(self):
         """모아 둔 변경을 GitHub 에 올리고, 가끔 원격 변경을 받는다."""
@@ -621,6 +639,38 @@ def register_commands(bot):
         except Exception as e:  # noqa: BLE001
             text = f"❌ {e}"
         await send_long(interaction.followup.send, text)
+
+    @tree.command(name="서버비번", description="서버 SSH 비밀번호 로그인 켜기/끄기/상태")
+    @app_commands.describe(동작="켜기 / 끄기 / 상태", 분="켜기만: 이 시간(분)이 지나면 자동으로 끄기 (비우면 계속 켜 둠)")
+    @app_commands.choices(동작=[app_commands.Choice(name=n, value=n) for n in ("상태", "켜기", "끄기")])
+    @app_commands.check(owner_only)
+    async def ssh_password(interaction: discord.Interaction, 동작: str, 분: app_commands.Range[int, 1, 1440] | None = None):
+        from . import sshpass
+        await interaction.response.defer(thinking=True)
+        if bot.ssh_off_task:
+            if 동작 != "상태":
+                bot.ssh_off_task.cancel()
+                bot.ssh_off_task = None
+        try:
+            if 동작 == "켜기":
+                await run(sshpass.set_enabled, True)
+                text = "🔓 서버 비밀번호 로그인 **켜짐**"
+                if 분:
+                    bot.ssh_off_task = asyncio.create_task(bot.ssh_auto_off(분 * 60))
+                    text += f" — {분}분 뒤 자동으로 꺼요 (봇이 다시 시작되면 예약은 사라져요)"
+            elif 동작 == "끄기":
+                await run(sshpass.set_enabled, False)
+                text = ("🔒 서버 비밀번호 로그인 **꺼짐** (이미 접속한 세션은 그대로)\n"
+                        "다시 켜려면 `/서버비번 켜기`, 봇이 죽었으면 Vultr 웹 콘솔로 들어가요")
+            else:
+                on = await run(sshpass.status)
+                text = f"서버 비밀번호 로그인: **{'켜짐 🔓' if on else '꺼짐 🔒'}**"
+                if bot.ssh_off_task:
+                    text += " (자동 끄기 예약 있음)"
+        except Exception as e:  # noqa: BLE001
+            text = f"❌ {e}"
+        log.info("서버비번 %s: %s", 동작, text.splitlines()[0])
+        await interaction.followup.send(text)
 
     @tree.command(name="글삭제", description="등록된 글을 데이터에서 빼기 (디시 글은 그대로)")
     @app_commands.check(owner_only)
