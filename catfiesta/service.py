@@ -334,7 +334,7 @@ def series_report(series_slug):
         lines.append(line)
         for p in posts:
             title = (p.title or str(p.no)).replace("[", "(").replace("]", ")")
-            lines.append(f"　└ {p.growth or '육성도 없음'} · [{title}](<{p.url}>) · {p.author or '작성자?'} · {p.display_date or '날짜?'}")
+            lines.append(f"　└ {p.growth or '육성도 없음'} · [{title}](<{p.url}>)")
     return "\n".join(lines)
 
 
