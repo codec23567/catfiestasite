@@ -1,4 +1,4 @@
-"""data/ 로 캐릭터 사이트(index.html, categories/*.html)와 upgrades_by_series.txt 를 만든다.
+"""data/ 로 캐릭터 사이트(index.html, categories/*.html)와 upgrades/ (시리즈별·버전별 강화 기록)를 만든다.
 
 캐릭터 카드마다 진화 사진, 강화 기록, 리뷰 글(육성도·제목·작성자·날짜), 캐릭터 모음집 링크.
 첫 화면에는 시리즈 타일(리뷰 수)과 최근 리뷰.
@@ -8,7 +8,7 @@ import html
 import os
 
 from . import forms, model
-from .config import SITE_DIR, UPGRADES_BY_SERIES
+from .config import SITE_DIR, UPGRADES_BY_SERIES, UPGRADES_BY_VERSION, UPGRADES_DIR
 
 # ============================================================
 # HTML 생성
@@ -477,6 +477,7 @@ def upgrades_text(all_series):
         "# ============================================================",
         "# 시리즈별 강화 기록  (자동 생성 — 직접 고치지 말 것)",
         "#   data/series/*.yaml 의 upgrades 를 시리즈·캐릭터 순서대로 모은 것.",
+        "#   버전 순서로 보려면 by_version.txt",
         "#",
         "#   이름 : 강화 버전, 강화 버전 ...   (강화 기록이 있는 캐릭터만 적는다)",
         "# ============================================================",
@@ -493,6 +494,53 @@ def upgrades_text(all_series):
                 if current:
                     lines.append(f"== {current} ==")
             lines.append(f"{c.name} : {', '.join(f'{u.kind} {u.version}' for u in c.upgrades)}")
+    return "\n".join(lines) + "\n"
+
+
+def _version_key(version):
+    return tuple(int(x) if x.isdigit() else 0 for x in str(version).split("."))
+
+
+def _width(text):
+    """고정폭 글꼴에서 보이는 폭 (한글은 2칸)."""
+    import unicodedata
+    return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
+
+
+def _pad(text, width):
+    return text + " " * (width - _width(text))
+
+
+def upgrades_by_version_text(all_series):
+    """같은 강화 기록을 게임 버전 순으로 (오래된 버전 먼저)."""
+    by_version = {}
+    for series in all_series:
+        for c in series.characters:
+            for u in c.upgrades:
+                by_version.setdefault(u.version, []).append((u.kind, series.label, c.name))
+    order = ["초본", "추가 초본", "4진"]
+    lines = [
+        "# ============================================================",
+        "# 버전별 강화 기록  (자동 생성 — 직접 고치지 말 것)",
+        "#   by_series.txt 와 같은 내용(data/series/*.yaml 의 upgrades)을 버전 순으로 모은 것.",
+        "#",
+        "#   [버전]  (그 버전의 강화 수)",
+        "#   종류  시리즈  이름",
+        "# ============================================================",
+    ]
+    total = 0
+    for version in sorted(by_version, key=_version_key):
+        items = sorted(by_version[version], key=lambda x: (order.index(x[0]) if x[0] in order else 9))
+        total += len(items)
+        lines += ["", f"[{version}]  ({len(items)})"]
+        kind_w = max(_width(k) for k, _, _ in items)
+        series_w = max(_width(sr) for _, sr, _ in items)
+        lines += [f"{_pad(kind, kind_w)}  {_pad(series, series_w)}  {name}" for kind, series, name in items]
+    kinds = {}
+    for items in by_version.values():
+        for kind, _, _ in items:
+            kinds[kind] = kinds.get(kind, 0) + 1
+    lines += ["", "# 합계: " + ", ".join(f"{k} {kinds[k]}" for k in sorted(kinds, key=lambda k: order.index(k) if k in order else 9)) + f" (총 {total})"]
     return "\n".join(lines) + "\n"
 
 
@@ -518,5 +566,7 @@ def build(refresh_images=False, log=print):
     write("index.html", build_index(pages, recent))
     for p in pages:
         write(f"categories/{p['slug']}.html", build_category(p["label"], p["sections"], p["collection"]))
+    UPGRADES_DIR.mkdir(exist_ok=True)
     UPGRADES_BY_SERIES.write_text(upgrades_text(all_series), encoding="utf-8")
+    UPGRADES_BY_VERSION.write_text(upgrades_by_version_text(all_series), encoding="utf-8")
     log(f"[완료] 사이트 페이지 {len(pages)}개, 캐릭터 {sum(len(s.characters) for s in all_series)}명")

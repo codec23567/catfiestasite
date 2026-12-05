@@ -9,7 +9,7 @@ import time
 
 from .config import REPO_DIR
 
-TRACKED = ["data", "state", "upgrades_by_series.txt", "index.html", "categories"]
+TRACKED = ["data", "state", "upgrades", "index.html", "categories"]
 
 
 class SyncError(Exception):

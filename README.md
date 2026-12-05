@@ -86,7 +86,7 @@ characters:
 pip install -r requirements.txt
 python -m catfiesta check            # 데이터 검사
 python -m catfiesta crawl [--recheck]
-python -m catfiesta build            # 사이트 생성 (index.html, categories/, upgrades_by_series.txt)
+python -m catfiesta build            # 사이트 생성 (index.html, categories/, upgrades/by_series.txt, upgrades/by_version.txt)
 python -m catfiesta status           # 올리기 대기
 python -m catfiesta preview
 DC_ID=... DC_PW=... python -m catfiesta publish --all

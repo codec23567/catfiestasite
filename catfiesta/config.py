@@ -13,7 +13,9 @@ PUBLISHED_FILE = STATE_DIR / "published.json"  # 마지막으로 올린 본문 �
 PREVIEW_DIR = STATE_DIR / "preview"          # 미리보기 파일 (git 제외)
 
 SITE_DIR = REPO_DIR                          # GitHub Pages 가 서비스하는 위치
-UPGRADES_BY_SERIES = REPO_DIR / "upgrades_by_series.txt"
+UPGRADES_DIR = REPO_DIR / "upgrades"
+UPGRADES_BY_SERIES = UPGRADES_DIR / "by_series.txt"     # 시리즈별 강화 기록
+UPGRADES_BY_VERSION = UPGRADES_DIR / "by_version.txt"   # 버전별 강화 기록
 
 GALLERY_ID = "yavetwarch"
 
