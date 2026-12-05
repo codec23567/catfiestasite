@@ -79,7 +79,7 @@ def fetch(url):
     return info
 
 
-def fetch_slowly(urls, delay=2.0, max_blocked=3, log=print):
+def fetch_slowly(urls, delay=5.0, max_blocked=3, log=print):
     """많은 글을 천천히 하나씩 (매일 점검용). 막힘이 연속 max_blocked 번이면 오늘은 멈춘다.
     못 본 글은 실패로 돌려준다 (삭제로 보지 않음, 다음 날 다시 확인)."""
     results, streak = {}, 0
