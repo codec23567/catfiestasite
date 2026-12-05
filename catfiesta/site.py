@@ -494,7 +494,21 @@ def upgrades_text(all_series):
                 if current:
                     lines.append(f"== {current} ==")
             lines.append(f"{c.name} : {', '.join(f'{u.kind} {u.version}' for u in c.upgrades)}")
+    lines += ["", upgrades_summary(all_series)]
     return "\n".join(lines) + "\n"
+
+
+def upgrades_summary(all_series):
+    """'# 초본 38명, 4진 24명 (합계 62명)'. 추가 초본은 초본을 받은 캐릭터에 붙는 것이라 따로 세지 않는다."""
+    route = {"초본": "초본", "추가 초본": "초본", "4진": "4진"}
+    counted = {}
+    for series in all_series:
+        for c in series.characters:
+            for u in c.upgrades:
+                counted.setdefault(route.get(u.kind, u.kind), set()).add((series.slug, c.name))
+    total = len(set().union(*counted.values())) if counted else 0
+    parts = [f"{k} {len(counted[k])}명" for k in ("초본", "4진") if k in counted]
+    return "# " + ", ".join(parts) + f" (합계 {total}명)"
 
 
 def _version_key(version):
@@ -534,14 +548,7 @@ def upgrades_by_version_text(all_series):
         kind_w = max(_width(k) for k, _, _ in items)
         series_w = max(_width(sr) for _, sr, _ in items)
         lines += [f"{_pad(kind, kind_w)}  {_pad(series, series_w)}  {name}" for kind, series, name in items]
-    # 추가 초본은 초본을 받은 캐릭터에 붙는 것이라 따로 세지 않는다
-    route = {"초본": "초본", "추가 초본": "초본", "4진": "4진"}
-    counted = {}
-    for items in by_version.values():
-        for kind, series, name in items:
-            counted.setdefault(route.get(kind, kind), set()).add((series, name))
-    total = len(set().union(*counted.values())) if counted else 0
-    lines += ["", "# 강화받은 캐릭터: " + ", ".join(f"{k} {len(counted[k])}명" for k in ("초본", "4진") if k in counted) + f" (합계 {total}명)"]
+    lines += ["", upgrades_summary(all_series)]
     return "\n".join(lines) + "\n"
 
 
