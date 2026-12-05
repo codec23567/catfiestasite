@@ -48,6 +48,7 @@ characters:
     date: '2025-07-28'
 - name: 아마겟돈
   unit: 355
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1018285
     growth: 3진
@@ -97,6 +98,7 @@ characters:
     date: '2026-07-18'
 - name: 유에포즈
   unit: 674
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1026721
     growth: 2진

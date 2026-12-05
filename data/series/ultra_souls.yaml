@@ -76,10 +76,13 @@ characters:
   unit: 322
   aliases:
   - 떠돌이악사
+  max_growth: 본능
 - name: 긴타로
   unit: 525
+  max_growth: 본능
 - name: 혀잘참
   unit: 633
+  max_growth: 본능
 - name: 엄지 동자
   unit: 692
   aliases:

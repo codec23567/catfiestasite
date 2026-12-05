@@ -21,6 +21,7 @@ characters:
   - {kind: 초본, version: '13.4'}
 - name: 헬옹마
   unit: 44
+  max_growth: 본능
 - name: 파라딘
   unit: 57
   upgrades:
@@ -105,8 +106,10 @@ characters:
     date: '2023-04-09'
 - name: 사토루
   unit: 617
+  max_growth: 본능
 - name: 텐구
   unit: 668
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1529569
     growth: 3진

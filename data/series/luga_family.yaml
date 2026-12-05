@@ -25,10 +25,12 @@ characters:
   unit: 168
   aliases:
   - 아시란
+  max_growth: 본능
 - name: 쿠비루가
   unit: 169
   aliases:
   - 쿠비란
+  max_growth: 본능
 - name: 테코루가
   unit: 170
   aliases:
@@ -44,10 +46,12 @@ characters:
   unit: 171
   aliases:
   - 바라란
+  max_growth: 본능
 - name: 가시루가
   unit: 240
   aliases:
   - 가시란
+  max_growth: 본능
 - name: 노비루가
   unit: 436
   aliases:
@@ -74,6 +78,7 @@ characters:
   unit: 546
   aliases:
   - 오이란
+  max_growth: 본능
 - name: 오코루가
   unit: 625
   aliases:

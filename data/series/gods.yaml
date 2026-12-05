@@ -137,6 +137,7 @@ characters:
     date: '2025-09-24'
 - name: 루시퍼
   unit: 642
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1288646
     growth: 3진

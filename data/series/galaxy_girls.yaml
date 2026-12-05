@@ -125,8 +125,10 @@ characters:
     date: '2025-06-07'
 - name: 리린
   unit: 619
+  max_growth: 본능
 - name: 테룬
   unit: 647
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1203360
     growth: 3진

@@ -101,11 +101,14 @@ characters:
     date: '2024-02-10'
 - name: 각룡
   unit: 505
+  max_growth: 본능
 - name: 사룡
   unit: 620
+  max_growth: 본능
 - name: 해룡
   unit: 660
   collection: https://m.dcinside.com/board/yavetwarch/1269426
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1234852
     growth: 3진

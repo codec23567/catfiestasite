@@ -18,6 +18,7 @@ characters:
 - name: 레이
   unit: 286
   section: 바스터즈
+  max_growth: 본능
 - name: 사쿠라
   unit: 397
   section: 바스터즈

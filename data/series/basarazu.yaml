@@ -7,6 +7,7 @@ collection: https://m.dcinside.com/board/yavetwarch/1338535
 characters:
 - name: 그리폰
   unit: 71
+  max_growth: 본능
 - name: 백호
   unit: 72
   collection: https://m.dcinside.com/board/yavetwarch/1288486
@@ -136,6 +137,7 @@ characters:
 - name: 아레스
   unit: 618
   collection: https://m.dcinside.com/board/yavetwarch/1269424
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/962560
     growth: 3진
@@ -145,6 +147,7 @@ characters:
 - name: 흑표
   unit: 649
   collection: https://m.dcinside.com/board/yavetwarch/1196060
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/808081
     growth: 2진

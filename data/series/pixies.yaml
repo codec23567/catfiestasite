@@ -63,9 +63,11 @@ characters:
     date: '2026-05-11'
 - name: 야미
   unit: 631
+  max_growth: 본능
 - name: 블리즈
   unit: 655
   collection: https://m.dcinside.com/board/yavetwarch/1197055
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1210504
     growth: 3진
