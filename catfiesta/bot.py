@@ -32,7 +32,7 @@ import discord
 from discord import app_commands
 from discord.ext import tasks
 
-from . import gitsync, growth, model, service
+from . import forms, gitsync, growth, model, service
 
 log = logging.getLogger("catfiesta.bot")
 
@@ -179,7 +179,14 @@ class AddFlow(discord.ui.View):
 
     def show_growths(self):
         self.clear_items()
-        for i, value in enumerate([*growth.GROWTHS, NONE_GROWTH]):
+        c = self.character
+        choices = growth.available([u.kind for u in c.upgrades], forms.load().get(c.unit))
+        # 이미 등록된 글의 육성도는 목록에 없더라도 남겨 둔다 (기존 값 유지용)
+        if self.lookup.existing and self.lookup.existing[1].name == c.name:
+            current = self.lookup.existing[2].growth
+            if current and current not in choices:
+                choices = [g for g in growth.GROWTHS if g in choices or g == current]
+        for i, value in enumerate([*choices, NONE_GROWTH]):
             button = discord.ui.Button(label=value, style=discord.ButtonStyle.primary, row=i // 4)
             button.callback = partial(self.on_growth, value)
             self.add_item(button)
