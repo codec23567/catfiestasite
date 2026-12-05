@@ -205,6 +205,10 @@ def list_changes(old_body, new_body, titles):
             result.append(f"➖ 빠지는 글 「{titles.get(u, u)}」")
     if old_heads != new_heads:
         result.append(f"✏️ 제목 {' / '.join(old_heads) or '(없음)'} → {' / '.join(new_heads)}")
+    old_imgs = [f"{int(m[1])+1}진 사진" for m in _UNIT.findall(old_body)] if old_format == "list" else []
+    new_imgs = [f"{int(m[1])+1}진 사진" for m in _UNIT.findall(new_body)]
+    if old_imgs != new_imgs:
+        result.append(f"🖼️ 캐릭터 사진 {' / '.join(old_imgs) or '(없음)'} → {' / '.join(new_imgs) or '(없음)'}")
     if not result and old_urls != new_urls:
         result.append("🔀 글 순서 바뀜")
     if not result:

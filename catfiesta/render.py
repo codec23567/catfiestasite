@@ -114,9 +114,23 @@ PLAIN = "<p>{}</p>"
 BLANK = "<p><br></p>"
 
 
-def collection_html(character):
+# 모음집에서 육성도 묶음 위에 올릴 사진 (폼 번호): 4진 -> 4진 사진, 3진~초본a -> 3진 사진, 그 아래 -> 2진 사진
+_COLLECTION_FORM = {"4진": 3, "3진": 2, "본능": 2, "초본": 2, "초본a": 2}
+IMAGE = '<p><img src="{}"></p>'
+
+
+def collection_form(growth_value, form_count):
+    """모음집에서 이 육성도 묶음 위에 쓸 폼 번호. 폼이 모자라면 있는 것 중 마지막."""
+    index = _COLLECTION_FORM.get(growth_value, 1)
+    if form_count:
+        index = min(index, form_count - 1)
+    return index
+
+
+def collection_html(character, form_counts=None):
     """캐릭터 모음집 본문 (HTML 모드로 통째로 교체).
 
+    사진 단계가 바뀔 때마다 캐릭터 사진 (4진 / 3진(3진·본능·초본·초본a) / 2진(그 아래))
     육성도별로 묶어서
         캐릭터(육성도)        22pt 굵게
         제목 (글로 가는 링크)
@@ -125,13 +139,19 @@ def collection_html(character):
         (빈 줄)
     글 순서는 시리즈 모음집과 같다 (육성도 높은 순, 같은 육성도는 오래된 글 먼저).
     """
+    count = (form_counts or {}).get(character.unit, 0)
     parts = []
     current = None
+    current_form = None
     for post in character.live_posts():
         if post.growth != current:
             if current is not None:
                 parts.append(BLANK)
             current = post.growth
+            form = collection_form(post.growth, count)
+            if form != current_form and count:
+                current_form = form
+                parts.append(IMAGE.format(image_url(character.unit, form)))
             heading = f"{character.name}({post.growth})" if post.growth else character.name
             parts.append(HEADING.format(escape(heading)))
         parts.append(TITLE.format(url=escape(post.url, quote=True), title=escape(post.title or post.url)))
@@ -141,7 +161,7 @@ def collection_html(character):
     return "".join(parts)
 
 
-def character_target(series, character):
+def character_target(series, character, form_counts=None):
     posts = character.live_posts()
     if len(posts) < 3 or not character.collection:
         return None
@@ -151,7 +171,7 @@ def character_target(series, character):
         kind="list",
         url=character.collection,
         label=f"{character.name} 캐릭터 모음집",
-        body=collection_html(character),
+        body=collection_html(character, form_counts),
         warnings=[f"{character.name}: 제목·작성자·날짜를 아직 못 가져온 글 {', '.join(missing)} (/크롤링)"] if missing else [],
     )
 
@@ -163,7 +183,7 @@ def all_targets(all_series, form_counts):
             continue
         targets.append(series_target(series, form_counts))
         for character in series.characters:
-            target = character_target(series, character)
+            target = character_target(series, character, form_counts)
             if target:
                 targets.append(target)
     return targets
