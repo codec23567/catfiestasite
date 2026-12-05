@@ -17,7 +17,10 @@ UPGRADES_DIR = REPO_DIR / "upgrades"
 
 # 초본/4진 라인업 메모 글 (강화 기록으로 자동 작성)
 LINEUP_URL = "https://m.dcinside.com/board/yavetwarch/1423177"
-LINEUP_TOP_LINK = ("https://m.dcinside.com/board/yavetwarch/1475496", "초본/4진 라인업 정리글")
+LINEUP_TOP_LINKS = [
+    ("https://m.dcinside.com/board/yavetwarch/1475496", "초본/4진 라인업 정리글(다군~닼히)"),
+    ("https://m.dcinside.com/board/yavetwarch/1537021", "초본/4진 라인업 정리글(갓즈~바스터즈)"),
+]
 LINEUP_BOTTOM_LINK = ("https://m.dcinside.com/board/yavetwarch/1499797", "버전별 초/4 업데이트 목록")
 # 버전별 초/4 업데이트 목록 글 (강화 기록으로 자동 작성)
 VERSIONS_URL = LINEUP_BOTTOM_LINK[0]

@@ -189,12 +189,13 @@ def edited_at_now():
 
 def lineup_target(all_series):
     """초본/4진 라인업 메모 글: 시리즈별로 강화받은 캐릭터 (4진이면 '(4진)'), 끝에 개수."""
-    from .config import LINEUP_BOTTOM_LINK, LINEUP_TOP_LINK, LINEUP_URL
+    from .config import LINEUP_BOTTOM_LINK, LINEUP_TOP_LINKS, LINEUP_URL
     lnk = "<a class='lnk' href=\"{}\" target='_blank'>{}</a>"
     div = "<div>{} </div>"
     parts = [
-        "<br><div>" + lnk.format(escape(LINEUP_TOP_LINK[0], quote=True),
-                                  f'<span style="font-size:22px;">{escape(LINEUP_TOP_LINK[1])}</span>') + "</div>",
+        "<br>" + "".join("<div>" + lnk.format(escape(url, quote=True),
+                                              f'<span style="font-size:22px;">{escape(text)}</span>') + "</div>"
+                         for url, text in LINEUP_TOP_LINKS),
         "<br><div>─────────</div>",
         "<br>" + div.format(f"{EDITED_AT} 수정"),
     ]

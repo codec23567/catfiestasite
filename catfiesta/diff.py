@@ -275,8 +275,23 @@ def lineup_changes(old_body, new_body, all_series=None):
     new_series = list(dict.fromkeys(s for s, _ in new if s))
     if old_series != new_series:
         result.append(f"✏️ 시리즈 제목 {' / '.join(old_series)} → {' / '.join(new_series)}")
+    old_links, new_links = _links(old_body), _links(new_body)
+    for link in old_links:
+        if link not in new_links:
+            result.append(f"🔗➖ {link[1]} ({link[0]})")
+    for link in new_links:
+        if link not in old_links:
+            result.append(f"🔗➕ {link[1]} ({link[0]})")
     result.append("🕒 수정 시각 줄은 올리는 순간의 시각으로 바뀜")
     return result
+
+
+_LINK = re.compile(r"<a [^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", re.S)
+
+
+def _links(body):
+    """글 안의 링크 [(주소, 글자)]."""
+    return [(html.unescape(u), html.unescape(re.sub(r"<[^>]+>", "", t)).strip()) for u, t in _LINK.findall(body)]
 
 
 _VERSION = re.compile(r"^\d+\.\d+$")
