@@ -218,6 +218,67 @@ def list_changes(old_body, new_body, titles):
 
 # ------------------------------------------------------------
 
+_DIV_TEXT = re.compile(r"<div>([^<]*?)\s*</div>")
+_EDIT_LINE = re.compile(r"(\{\{수정시각\}\}|\d+\. \d+\. \d+ \d+시 \d+분) 수정")
+
+
+def _lineup_lines(body):
+    """라인업 글 -> [(시리즈, 줄)] (수정 시각 줄·구분선 제외)."""
+    out, series = [], ""
+    for raw in _DIV_TEXT.findall(body):
+        text = html.unescape(raw).strip()
+        if not text or text.startswith("─") or _EDIT_LINE.search(text):
+            continue
+        if text.startswith("<") and text.endswith(">"):
+            series = text[1:-1]
+            continue
+        out.append((series, text))
+    return out
+
+
+def lineup_changes(old_body, new_body, all_series=None):
+    """라인업 글 변경. 예전 줄임 이름(베카 등)은 캐릭터 별칭으로 맞춰서 '이름 변경'으로 보여준다."""
+    all_series = all_series or model.load_all()
+    canonical = {}
+    for series in all_series:
+        for c in series.characters:
+            for n in c.names():
+                canonical.setdefault(n.replace(" ", ""), c.dc_name)
+
+    def split(line):
+        name, mark = (line[:-5], " (4진)") if line.endswith(" (4진)") else (line, "")
+        return name, mark
+
+    old, new = _lineup_lines(old_body), _lineup_lines(new_body)
+    counts_old = [t for _, t in old if re.match(r"(초본|4진) \d+개", t)]
+    counts_new = [t for _, t in new if re.match(r"(초본|4진) \d+개", t)]
+    old = [(s, t) for s, t in old if t not in counts_old]
+    new = [(s, t) for s, t in new if t not in counts_new]
+    new_keys = {split(t)[0]: (s, t) for s, t in new}
+    seen, result = set(), []
+    for s, t in old:
+        name, mark = split(t)
+        canon = canonical.get(name.replace(" ", ""), name)
+        if canon in new_keys:
+            seen.add(canon)
+            new_t = new_keys[canon][1]
+            if new_t != t:
+                result.append(f"✏️ {t} → {new_t}")
+        else:
+            result.append(f"➖ {t} ({s})")
+    for name, (s, t) in new_keys.items():
+        if name not in seen:
+            result.append(f"➕ {t} ({s})")
+    if counts_old != counts_new:
+        result.append(f"🔢 {' / '.join(counts_old)} → {' / '.join(counts_new)}")
+    old_series = list(dict.fromkeys(s for s, _ in old if s))
+    new_series = list(dict.fromkeys(s for s, _ in new if s))
+    if old_series != new_series:
+        result.append(f"✏️ 시리즈 제목 {' / '.join(old_series)} → {' / '.join(new_series)}")
+    result.append("🕒 수정 시각 줄은 올리는 순간의 시각으로 바뀜")
+    return result
+
+
 def describe(target, all_series=None):
     """대기 모음집 하나의 변경 내용 (문장 목록). 기준을 못 가져오면 그 사실을 적는다."""
     all_series = all_series or model.load_all()
@@ -227,7 +288,9 @@ def describe(target, all_series=None):
         base = load_base(target)
     except Exception as e:  # noqa: BLE001
         return [f"(지금 올라간 글을 가져오지 못해 비교하지 못했어요: {e})"]
-    if target.kind == "html":
+    if target.kind == "lineup":
+        changes = lineup_changes(base, target.body, all_series)
+    elif target.kind == "html":
         changes = series_changes(base, target.body, titles, collections)
     else:
         changes = list_changes(base, target.body, titles)

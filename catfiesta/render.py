@@ -30,8 +30,8 @@ MISSING_COLLECTION = "모음집 링크를 입력해주세요"
 @dataclass
 class Target:
     """디시에 올릴 게시글 하나."""
-    key: str            # series:<slug> 또는 character:<slug>:<unit>
-    kind: str           # "html" (시리즈 모음집) 또는 "list" (캐릭터 모음집). 둘 다 HTML 로 올린다
+    key: str            # series:<slug> / character:<slug>:<unit> / lineup
+    kind: str           # "html" (시리즈 모음집), "list" (캐릭터 모음집), "lineup" (초본/4진 라인업). 모두 HTML 로 올린다
     url: str            # 수정할 게시글
     label: str          # 사람이 읽을 이름
     body: str
@@ -176,6 +176,47 @@ def character_target(series, character, form_counts=None):
     )
 
 
+# 올리는 순간의 시각으로 바꿔 넣는 자리 (본문 비교·digest 에는 이 글자 그대로 들어간다)
+EDITED_AT = "{{수정시각}}"
+
+
+def edited_at_now():
+    """'2026. 9. 17 13시 4분' (한국 시간)."""
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone(timedelta(hours=9)))
+    return f"{now.year}. {now.month}. {now.day} {now.hour}시 {now.minute}분"
+
+
+def lineup_target(all_series):
+    """초본/4진 라인업 메모 글: 시리즈별로 강화받은 캐릭터 (4진이면 '(4진)'), 끝에 개수."""
+    from .config import LINEUP_BOTTOM_LINK, LINEUP_TOP_LINK, LINEUP_URL
+    lnk = "<a class='lnk' href=\"{}\" target='_blank'>{}</a>"
+    div = "<div>{} </div>"
+    parts = [
+        "<br><div>" + lnk.format(escape(LINEUP_TOP_LINK[0], quote=True),
+                                  f'<span style="font-size:22px;">{escape(LINEUP_TOP_LINK[1])}</span>') + "</div>",
+        "<br><div>─────────</div>",
+        "<br>" + div.format(f"{EDITED_AT} 수정"),
+    ]
+    chobon, fourth = set(), set()
+    for series in all_series:
+        names = []
+        for c in series.characters:
+            kinds = {u.kind for u in c.upgrades}
+            if "4진" in kinds:
+                names.append(f"{c.dc_name} (4진)")
+                fourth.add((series.slug, c.name))
+            elif kinds & {"초본", "추가 초본"}:
+                names.append(c.dc_name)
+                chobon.add((series.slug, c.name))
+        if names:
+            parts.append("<br>" + div.format(escape(f"<{series.label}>")) + "".join(div.format(escape(n)) for n in names))
+    parts.append("<br><br>" + div.format(f"초본 {len(chobon)}개") + div.format(f"4진 {len(fourth)}개"))
+    parts.append("<br><br><br><span>" + lnk.format(escape(LINEUP_BOTTOM_LINK[0], quote=True),
+                                                   f"<b>{escape(LINEUP_BOTTOM_LINK[1])}</b>") + "</span><div><br></div>")
+    return Target(key="lineup", kind="lineup", url=LINEUP_URL, label="초본/4진 라인업 메모", body="".join(parts))
+
+
 def all_targets(all_series, form_counts):
     targets = []
     for series in all_series:
@@ -186,4 +227,5 @@ def all_targets(all_series, form_counts):
             target = character_target(series, character, form_counts)
             if target:
                 targets.append(target)
+    targets.append(lineup_target(all_series))
     return targets

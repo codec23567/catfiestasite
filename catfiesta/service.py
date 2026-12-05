@@ -194,7 +194,7 @@ def publish(keys, user_id, user_pw, log=print):
     with Editor(user_id, user_pw, log=log) as editor:
         for target in todo:
             try:
-                editor.replace_html(target.url, target.body)
+                editor.replace_html(target.url, target.body.replace(render.EDITED_AT, render.edited_at_now()))
             except Exception as e:  # noqa: BLE001 - 하나가 실패해도 나머지는 계속
                 failed.append((target.label, str(e)))
                 log(f"실패: {target.label}: {e}")
