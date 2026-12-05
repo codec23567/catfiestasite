@@ -11,20 +11,28 @@
     /글삭제    등록된 글 빼기
     /크롤링    모든 글 정보와 삭제 여부 다시 확인
 
+자동 작업
+    데이터가 바뀌면 1분 안에 GitHub 에 커밋·푸시 (사이트·백업용)
+    매일 04:37 모든 글 다시 확인, 새로 삭제된 글이나 올리기 대기가 있으면 DM
+    서버에서 올리기가 실패하면 'GitHub Actions 로 다시 시도' 버튼
+
 봇 주인(디스코드 개발자 포털의 애플리케이션 소유자)만 쓸 수 있다.
 실행: DISCORD_TOKEN, DC_ID, DC_PW 환경변수 + python -m catfiesta.bot
 """
 
 import asyncio
+import datetime
 import logging
 import os
 import re
 from functools import partial
+from zoneinfo import ZoneInfo
 
 import discord
 from discord import app_commands
+from discord.ext import tasks
 
-from . import growth, model, service
+from . import gitsync, growth, model, service
 
 log = logging.getLogger("catfiesta.bot")
 
@@ -32,7 +40,17 @@ URL_PATTERN = re.compile(r"https?://(?:m\.dcinside\.com/board/[\w-]+/\d+|gall\.d
 VIEW_TIMEOUT = 15 * 60
 NONE_GROWTH = "없음"
 
+KST = ZoneInfo("Asia/Seoul")
+DAILY_CHECK_TIME = datetime.time(hour=4, minute=37, tzinfo=KST)
+SYNC_SECONDS = 60          # 데이터 변경을 모았다가 이 간격으로 GitHub 에 푸시
+PULL_EVERY = 10            # SYNC_SECONDS 의 몇 배마다 원격 변경을 받을지 (10분)
+
 publish_lock = asyncio.Lock()
+changes = []               # 아직 GitHub 에 올리지 않은 변경 설명
+
+
+def mark_changed(reason):
+    changes.append(reason)
 
 
 async def run(func, *args, **kwargs):
@@ -216,6 +234,7 @@ class AddFlow(discord.ui.View):
         except Exception as e:  # noqa: BLE001
             await interaction.edit_original_response(content=f"{self.header()}\n\n❌ 저장 실패: {e}")
             return
+        mark_changed(f"글 등록: {result}")
         summary = await run(pending_summary, True, {f"series:{self.series.slug}", *self._character_keys()})
         text = f"{self.header()}\n\n✅ **{result}**\n\n{summary}"
         parts = split_message(text)
@@ -260,12 +279,47 @@ class PublishView(discord.ui.View):
             except Exception as e:  # noqa: BLE001
                 await interaction.edit_original_response(content=f"❌ 올리기 실패: {e}")
                 return
+        if done:
+            mark_changed(f"올리기: {', '.join(done)}")
         lines = [f"✅ {label}" for label in done] + [f"❌ {label}: {error}" for label, error in failed]
         lines.append("")
         lines.append(await run(pending_summary, False))
         await interaction.edit_original_response(content="\n".join(lines)[:2000])
         if failed:
-            await interaction.followup.send(f"<@{self.owner_id}> 올리기 중 {len(failed)}개 실패했어요.")
+            failed_labels = {label for label, _ in failed}
+            keys_failed = [t.key for t in await run(service.targets, False) if t.label in failed_labels and not t.blocked]
+            view = RetryView(self.owner_id, keys_failed) if keys_failed else discord.utils.MISSING
+            await interaction.followup.send(
+                f"<@{self.owner_id}> 올리기 중 {len(failed)}개 실패했어요."
+                + ("\n서버에서 다시 시도하려면 `/올리기`, GitHub 에서 시도하려면 아래 버튼." if keys_failed else ""),
+                view=view,
+            )
+
+
+class RetryView(discord.ui.View):
+    """실패한 모음집을 GitHub Actions 에서 다시 올린다 (서버 크롬·네트워크 문제일 때)."""
+
+    def __init__(self, owner_id, keys):
+        super().__init__(timeout=VIEW_TIMEOUT)
+        self.owner_id, self.keys = owner_id, keys
+
+    async def interaction_check(self, interaction):
+        return interaction.user.id == self.owner_id
+
+    @discord.ui.button(label="GitHub Actions 로 다시 시도", style=discord.ButtonStyle.secondary)
+    async def retry(self, interaction, button):
+        await interaction.response.edit_message(content="⏳ 데이터를 GitHub 에 올리고 Actions 를 시작하는 중…", view=None)
+        self.stop()
+        try:
+            await run(gitsync.commit_and_push, "올리기 재시도 전 데이터 동기화", log.info)
+            url = await run(gitsync.dispatch_publish, self.keys)
+        except Exception as e:  # noqa: BLE001
+            await interaction.edit_original_response(content=f"❌ Actions 시작 실패: {e}")
+            return
+        await interaction.edit_original_response(
+            content=f"🚀 GitHub Actions 에서 {len(self.keys)}개 올리기를 시작했어요 (2~5분).\n진행 상황: <{url}>\n"
+                    "끝나면 서버가 10분 안에 결과를 받아와요. `/상태` 로 확인하세요."
+        )
 
 
 # ------------------------------------------------------------
@@ -285,6 +339,63 @@ class Bot(discord.Client):
     async def setup_hook(self):
         info = await self.application_info()
         self.owner_id = int(os.environ.get("DISCORD_OWNER_ID") or (info.team.owner_id if info.team else info.owner.id))
+        self.sync_loop.start()
+        self.daily_check.start()
+
+    async def notify(self, text):
+        """봇 주인에게 DM."""
+        try:
+            owner = self.get_user(self.owner_id) or await self.fetch_user(self.owner_id)
+            for part in split_message(text):
+                await owner.send(part)
+        except discord.HTTPException:
+            log.exception("DM 실패")
+
+    @tasks.loop(seconds=SYNC_SECONDS)
+    async def sync_loop(self):
+        """모아 둔 변경을 GitHub 에 올리고, 가끔 원격 변경을 받는다."""
+        self._ticks = getattr(self, "_ticks", 0) + 1
+        try:
+            if changes:
+                reasons = list(dict.fromkeys(changes))
+                changes.clear()
+                message = reasons[0] if len(reasons) == 1 else f"봇 변경 {len(reasons)}건: " + "; ".join(reasons)
+                await run(gitsync.commit_and_push, message[:200], log.info)
+            elif self._ticks % PULL_EVERY == 0 and not publish_lock.locked():
+                await run(gitsync.pull, log.info)
+        except Exception as e:  # noqa: BLE001
+            log.exception("GitHub 동기화 실패")
+            if self._ticks % PULL_EVERY == 0:
+                await self.notify(f"⚠️ GitHub 동기화 실패 (데이터는 서버에 안전하게 있어요): {e}")
+
+    @sync_loop.before_loop
+    async def before_sync(self):
+        await self.wait_until_ready()
+
+    @tasks.loop(time=DAILY_CHECK_TIME)
+    async def daily_check(self):
+        """매일: 모든 글 다시 확인. 알릴 것이 있을 때만 DM."""
+        try:
+            result = await run(service.crawl_posts, True, log.info)
+        except Exception as e:  # noqa: BLE001
+            await self.notify(f"⚠️ 매일 점검 실패: {e}")
+            return
+        if result["changed"]:
+            mark_changed(f"매일 점검: 글 정보 {result['changed']}개 갱신")
+        lines = []
+        if result["deleted"]:
+            lines.append("🗑️ 새로 삭제된 글:\n" + "\n".join(f"- <{u}>" for u in result["deleted"]))
+        if result["failed"]:
+            lines.append(f"⚠️ 확인 실패 {len(result['failed'])}개 (내일 다시 시도해요)")
+        pending = await run(service.targets)
+        if result["deleted"] and pending:
+            lines.append(await run(pending_summary))
+        if lines:
+            await self.notify("🌅 매일 점검\n" + "\n\n".join(lines))
+
+    @daily_check.before_loop
+    async def before_daily(self):
+        await self.wait_until_ready()
 
     async def on_ready(self):
         for guild in self.guilds:
@@ -396,7 +507,9 @@ def register_commands(bot):
     @app_commands.check(owner_only)
     async def collection(interaction: discord.Interaction, 시리즈: str, 캐릭터: str, 주소: str | None = None):
         try:
-            text = "✅ " + await run(service.set_collection, 시리즈, 캐릭터, 주소 or "")
+            result = await run(service.set_collection, 시리즈, 캐릭터, 주소 or "")
+            mark_changed(f"모음집 주소: {result}")
+            text = "✅ " + result
             text += "\n\n" + await run(pending_summary, False)
         except Exception as e:  # noqa: BLE001
             text = f"❌ {e}"
@@ -406,7 +519,9 @@ def register_commands(bot):
     @app_commands.check(owner_only)
     async def remove(interaction: discord.Interaction, 주소: str):
         try:
-            text = "✅ " + await run(service.remove_post, 주소)
+            result = await run(service.remove_post, 주소)
+            mark_changed(f"글 빼기: {result}")
+            text = "✅ " + result
             text += "\n\n" + await run(pending_summary, False)
         except Exception as e:  # noqa: BLE001
             text = f"❌ {e}"
@@ -417,6 +532,8 @@ def register_commands(bot):
     async def recrawl(interaction: discord.Interaction):
         await interaction.response.defer(thinking=True)
         result = await run(service.crawl_posts, True, log.info)
+        if result["changed"]:
+            mark_changed(f"크롤링: 글 정보 {result['changed']}개 갱신")
         text = f"🔎 {result['checked']}개 확인, 바뀐 글 {result['changed']}개"
         if result["deleted"]:
             text += "\n🗑️ 새로 삭제된 글:\n" + "\n".join(f"- <{u}>" for u in result["deleted"])

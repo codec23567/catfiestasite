@@ -1,0 +1,21 @@
+# 데이터가 바뀌면 검사한다 (같은 글이 두 곳에, 이름 중복 등).
+name: check
+
+on:
+  push:
+    paths: ["data/**", "catfiesta/**"]
+  pull_request:
+    paths: ["data/**", "catfiesta/**"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install requests beautifulsoup4 pyyaml
+      - run: python -m catfiesta check
