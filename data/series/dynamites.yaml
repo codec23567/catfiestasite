@@ -86,6 +86,7 @@ characters:
   aliases:
   - 라스트보스
   collection: https://m.dcinside.com/board/yavetwarch/1220747
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1217240
     growth: 본능

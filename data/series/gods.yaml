@@ -96,6 +96,7 @@ characters:
 - name: 포세이돈
   unit: 316
   collection: https://m.dcinside.com/board/yavetwarch/1269428
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/939443
     growth: 본능

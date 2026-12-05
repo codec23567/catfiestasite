@@ -33,6 +33,7 @@ characters:
   unit: 170
   aliases:
   - 테사란
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1037115
     growth: 본능
@@ -52,6 +53,7 @@ characters:
   aliases:
   - 노비란
   collection: https://m.dcinside.com/board/yavetwarch/1197057
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1208319
     growth: 본능
@@ -76,6 +78,7 @@ characters:
   unit: 625
   aliases:
   - 오코란
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1323561
     growth: 본능

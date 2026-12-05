@@ -77,6 +77,7 @@ characters:
     date: '2023-11-24'
 - name: 아틀란티스
   unit: 594
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1529730
     growth: 본능
@@ -87,6 +88,7 @@ characters:
   unit: 632
   aliases:
   - 데스트로이
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1463587
     growth: 본능

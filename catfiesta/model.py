@@ -80,6 +80,7 @@ class Character:
     upgrades: list = field(default_factory=list)
     posts: list = field(default_factory=list)
     post_name: str = ""       # 디시 글에만 다르게 쓸 이름 (금칙어 피하기 등). 비면 name
+    max_growth: str = ""      # 강화 전 최고 단계 (2진/3진/본능). 비면 폼 사진 개수로 (3장 이상이면 3진)
 
     @property
     def dc_name(self):
@@ -89,6 +90,15 @@ class Character:
     def names(self):
         """찾을 때 쓰는 이름들 (예전 짧은 이름 등은 aliases 에)."""
         return [self.name, *([self.post_name] if self.post_name else []), *self.aliases]
+
+    def top_growth(self, form_count=None):
+        return growth.top(self.max_growth, form_count, [u.kind for u in self.upgrades])
+
+    def next_growths(self, form_count=None):
+        return growth.next_growths(self.max_growth, form_count, [u.kind for u in self.upgrades])
+
+    def available_growths(self, form_count=None):
+        return growth.available([u.kind for u in self.upgrades], form_count, self.max_growth)
 
     def live_posts(self):
         """삭제되지 않은 글. 육성도 높은 순, 같은 육성도는 오래된 글 먼저."""
@@ -107,6 +117,8 @@ class Character:
             data["pair"] = True
         if self.collection:
             data["collection"] = self.collection
+        if self.max_growth:
+            data["max_growth"] = self.max_growth
         if self.upgrades:
             data["upgrades"] = [{"kind": u.kind, "version": u.version} for u in self.upgrades]
         if self.posts:
@@ -123,6 +135,7 @@ class Character:
             section=str(data.get("section", "") or ""),
             pair=bool(data.get("pair", False)),
             collection=dcurl.canonical(data["collection"]) if data.get("collection") else "",
+            max_growth=str(data.get("max_growth", "") or ""),
             upgrades=[Upgrade(str(u["kind"]), str(u["version"])) for u in data.get("upgrades", []) or []],
             posts=[Post.from_dict(p) for p in data.get("posts", []) or []],
         )

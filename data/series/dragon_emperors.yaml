@@ -92,6 +92,7 @@ characters:
     date: '2026-09-27'
 - name: 고룡
   unit: 396
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1042673
     growth: 본능

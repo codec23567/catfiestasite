@@ -54,6 +54,7 @@ characters:
     date: '2026-10-28'
 - name: 롤링스톤
   unit: 569
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1421875
     growth: 본능

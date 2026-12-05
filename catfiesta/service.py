@@ -229,7 +229,6 @@ def set_collection(series_slug, character_name, url):
     return f"{series.label} · {character.name} 캐릭터 모음집: {url or '해제'}"
 
 
-UPGRADE_KINDS = ("초본", "추가 초본", "4진")
 _FORM_NAMES = ["1진", "2진", "3진", "4진"]
 
 
@@ -276,30 +275,59 @@ def add_character(series_slug, name, unit):
     return text
 
 
-def add_upgrade(series_slug, character_name, kind, version):
-    """강화 기록 추가 + 그 캐릭터 폼 사진 다시 세기. 이미 있는 기록이면 사진만 다시 센다."""
-    if kind not in UPGRADE_KINDS:
-        raise ValueError(f"종류는 {', '.join(UPGRADE_KINDS)} 중 하나")
-    version = str(version).strip()
-    if not re.fullmatch(r"\d+\.\d+", version):
-        raise ValueError(f"버전은 16.1 처럼 적어 주세요: {version}")
+NEEDS_VERSION = ("초본", "초본a", "4진")   # 버전을 적는 강화 (라인업·버전 목록에 들어감)
+
+
+def _find(all_series, series_slug, character_name):
+    series = next(s for s in all_series if s.slug == series_slug)
+    character = series.find(character_name)
+    if character is None:
+        raise ValueError(f"{series.label} 에 없는 캐릭터: {character_name}")
+    return series, character
+
+
+def growth_options(series_slug, character_name):
+    """(캐릭터, 지금 최고 육성도, 새로 받을 수 있는 육성도). 사진 개수를 먼저 다시 센다."""
+    series, character = _find(model.load_all(), series_slug, character_name)
+    count = forms.ensure([character.unit], refresh=True).get(character.unit) if character.unit else None
+    return character, character.top_growth(count), character.next_growths(count)
+
+
+def add_upgrade(series_slug, character_name, new_growth, version=""):
+    """새 육성도 받기: 2진 -> 3진, 3진 -> 본능, 본능 -> 초본·4진, 초본 -> 초본a.
+    3진·본능은 캐릭터의 max_growth 로, 초본·초본a·4진은 버전과 함께 강화 기록(upgrades)으로 남긴다."""
+    new_growth = growth.normalize(new_growth)
+    version = str(version or "").strip()
+    if new_growth in NEEDS_VERSION and not re.fullmatch(r"\d+\.\d+", version):
+        raise ValueError(f"버전은 16.1 처럼 적어 주세요: {version or '(비어 있음)'}")
     with model.locked():
         all_series = model.load_all()
-        series = next(s for s in all_series if s.slug == series_slug)
-        character = series.find(character_name)
-        if character is None:
-            raise ValueError(f"{series.label} 에 없는 캐릭터: {character_name}")
-        exists = any(u.kind == kind for u in character.upgrades)
-        if not exists:
-            character.upgrades.append(model.Upgrade(kind, version))
-            model.save(series)
-    count = forms.ensure([character.unit], refresh=True).get(character.unit, 0) if character.unit else 0
-    head = (f"{series.label} · {character.name}: {kind} 은 이미 기록돼 있어서 사진만 다시 셌어요" if exists
-            else f"{series.label} · {character.name}: {version} {kind} 기록")
-    text = f"{head} — {_forms_text(count)}"
-    if kind == "4진" and count < 4:
-        text += "\n⚠️ nyankodb 에 4진 사진이 아직 없어요. 올라온 뒤 같은 명령을 한 번 더 하면 사진이 바뀌어요 (그 전엔 3진 사진)"
+        series, character = _find(all_series, series_slug, character_name)
+        count = forms.ensure([character.unit], refresh=True).get(character.unit) if character.unit else None
+        before = character.top_growth(count)
+        allowed = character.next_growths(count)
+        if new_growth not in allowed:
+            raise ValueError(f"{character.name} 은 지금 최고 육성도가 {before} 라서 "
+                             + (f"{' / '.join(allowed)} 만 받을 수 있어요" if allowed else "더 받을 육성도가 없어요"))
+        if new_growth in NEEDS_VERSION:
+            character.upgrades.append(model.Upgrade(growth._UPGRADE_KIND[new_growth], version))
+        else:
+            character.max_growth = new_growth
+        model.save(series)
+    label = f"{version} {new_growth}" if new_growth in NEEDS_VERSION else new_growth
+    text = f"{series.label} · {character.name}: {before} → **{label}** — {_forms_text(count)}"
+    need = {"3진": 3, "4진": 4}.get(new_growth)
+    if need and (count or 0) < need:
+        text += (f"\n⚠️ nyankodb 에 {new_growth} 사진이 아직 없어요. 올라온 뒤 /강화추가 의 '사진 다시 확인' 을 누르면 "
+                 f"사진이 바뀌어요 (그 전엔 있는 사진 중 마지막)")
     return text
+
+
+def recount_forms(series_slug, character_name):
+    """그 캐릭터 사진 개수만 다시 세기."""
+    series, character = _find(model.load_all(), series_slug, character_name)
+    count = forms.ensure([character.unit], refresh=True).get(character.unit, 0) if character.unit else 0
+    return f"{series.label} · {character.name}: {_forms_text(count)}"
 
 
 def remove_post(url):

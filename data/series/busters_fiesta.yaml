@@ -8,6 +8,7 @@ characters:
 - name: 파이파이
   unit: 283
   section: 바스터즈
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1287997
     growth: 본능
@@ -42,6 +43,7 @@ characters:
 - name: 엠마
   unit: 559
   section: 바스터즈
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/990255
     growth: 본능

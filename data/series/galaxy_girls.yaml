@@ -111,6 +111,7 @@ characters:
 - name: 멜슈
   unit: 502
   collection: https://m.dcinside.com/board/yavetwarch/1288304
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/940256
     growth: 본능

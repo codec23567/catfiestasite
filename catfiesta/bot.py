@@ -8,8 +8,8 @@
     /올리기    고른 모음집을 디시에 올리기
     /조회      캐릭터에 등록된 글 보기 (캐릭터를 비우면 시리즈 전체 요약)
     /모음집    캐릭터 모음집 주소 등록
-    /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호). 이미 있으면 새 육성도·버전을 물어봄
-    /강화추가  초본·추가 초본·4진 기록 (시리즈, 캐릭터, 종류, 버전) + 사진 다시 세기
+    /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호). 이미 있으면 새로 받은 육성도를 물어봄
+    /강화추가  새로 받은 육성도 (2진->3진, 3진->본능, 본능->초본·4진, 초본->초본a). 초본·4진은 버전도
     /서버비번  서버 SSH 비밀번호 로그인 켜기/끄기/상태 (켜기는 N분 뒤 자동 끄기 가능)
     /글삭제    등록된 글 빼기
     /크롤링    모든 글 정보와 삭제 여부 다시 확인
@@ -196,7 +196,7 @@ class AddFlow(discord.ui.View):
     def show_growths(self):
         self.clear_items()
         c = self.character
-        choices = growth.available([u.kind for u in c.upgrades], forms.load().get(c.unit))
+        choices = c.available_growths(forms.load().get(c.unit))
         # 이미 등록된 글의 육성도는 목록에 없더라도 남겨 둔다 (기존 값 유지용)
         if self.lookup.existing and self.lookup.existing[1].name == c.name:
             current = self.lookup.existing[2].growth
@@ -293,23 +293,54 @@ class VersionModal(discord.ui.Modal):
 
 
 class UpgradeKindView(discord.ui.View):
-    """이미 있는 캐릭터: 어떤 강화(육성도)를 새로 받았는지 고르기 -> 버전 입력."""
-    def __init__(self, owner_id, series_slug, character):
+    """새로 받은 육성도 고르기: 지금 최고 육성도의 다음 단계만 (2진->3진, 3진->본능, 본능->초본·4진, 초본->초본a).
+    초본·초본a·4진은 버전 입력 창, 3진·본능은 바로 기록."""
+    def __init__(self, owner_id, series_slug, character_name, next_growths):
         super().__init__(timeout=VIEW_TIMEOUT)
         self.owner_id = owner_id
-        have = {u.kind for u in character.upgrades}
-        for kind in service.UPGRADE_KINDS:
-            done = kind in have
-            button = discord.ui.Button(label=kind + (" (사진만 다시 확인)" if done else ""),
-                                       style=discord.ButtonStyle.secondary if done else discord.ButtonStyle.primary)
-            button.callback = partial(self.pick, series_slug, character.name, kind)
+        for value in next_growths:
+            button = discord.ui.Button(label=value, style=discord.ButtonStyle.primary)
+            button.callback = partial(self.pick, series_slug, character_name, value)
             self.add_item(button)
+        button = discord.ui.Button(label="사진 다시 확인", style=discord.ButtonStyle.secondary)
+        button.callback = partial(self.recount, series_slug, character_name)
+        self.add_item(button)
 
     async def interaction_check(self, interaction):
         return interaction.user.id == self.owner_id
 
-    async def pick(self, series_slug, character_name, kind, interaction):
-        await interaction.response.send_modal(VersionModal(series_slug, character_name, kind))
+    async def pick(self, series_slug, character_name, value, interaction):
+        if value in service.NEEDS_VERSION:
+            await interaction.response.send_modal(VersionModal(series_slug, character_name, value))
+            return
+        await interaction.response.defer(thinking=True)
+        try:
+            result = await run(service.add_upgrade, series_slug, character_name, value)
+            mark_changed(f"육성도 추가: {character_name} {value}")
+            text = "✅ " + result
+        except Exception as e:  # noqa: BLE001
+            text = f"❌ {e}"
+        self.stop()
+        await interaction.followup.send(text)
+
+    async def recount(self, series_slug, character_name, interaction):
+        await interaction.response.defer(thinking=True)
+        try:
+            text = "🖼️ " + await run(service.recount_forms, series_slug, character_name)
+            text += "\n\n" + await run(pending_summary, False)
+        except Exception as e:  # noqa: BLE001
+            text = f"❌ {e}"
+        await send_long(interaction.followup.send, text)
+
+
+async def ask_new_growth(interaction, owner_id, series_slug, character_name, intro=""):
+    """캐릭터의 지금 최고 육성도와 새로 받을 수 있는 육성도 버튼을 보여준다."""
+    character, top, nexts = await run(service.growth_options, series_slug, character_name)
+    upgrades = ", ".join(f"{u.version} {u.kind}" for u in character.upgrades)
+    text = (intro + f"**{character.name}** (번호 {character.unit}) 지금 최고 육성도: **{top}**"
+            + (f" (강화: {upgrades})" if upgrades else ""))
+    text += ("\n👇 새로 받은 육성도를 고르세요" if nexts else "\n더 받을 육성도가 없어요 (사진만 다시 확인할 수 있어요)")
+    await interaction.followup.send(text, view=UpgradeKindView(owner_id, series_slug, character.name, nexts))
 
 
 class PublishView(discord.ui.View):
@@ -612,11 +643,8 @@ def register_commands(bot):
             found = await run(service.existing_character, 이름, 번호)
             if found:
                 series, character = found
-                upgrades = ", ".join(f"{u.version} {u.kind}" for u in character.upgrades) or "없음"
-                await interaction.followup.send(
-                    f"ℹ️ 이미 있는 캐릭터예요: {series.label} · {character.name} (번호 {character.unit})\n"
-                    f"지금 강화 기록: {upgrades}\n👇 새로 받은 육성도를 고르세요 (고르면 버전을 물어봐요)",
-                    view=UpgradeKindView(bot.owner_id, series.slug, character))
+                await ask_new_growth(interaction, bot.owner_id, series.slug, character.name,
+                                     f"ℹ️ 이미 있는 캐릭터예요: {series.label}\n")
                 return
             result = await run(service.add_character, 시리즈, 이름, 번호)
             mark_changed(f"캐릭터 추가: {이름}")
@@ -625,20 +653,16 @@ def register_commands(bot):
             text = f"❌ {e}"
         await interaction.followup.send(text[:2000])
 
-    @tree.command(name="강화추가", description="초본·추가 초본·4진 강화 기록 추가 (사진도 다시 확인)")
-    @app_commands.describe(시리즈="시리즈", 캐릭터="캐릭터", 종류="강화 종류", 버전="업데이트 버전 (예: 16.1)")
+    @tree.command(name="강화추가", description="캐릭터가 새로 받은 육성도 기록 (3진·본능·초본·초본a·4진)")
+    @app_commands.describe(시리즈="시리즈", 캐릭터="캐릭터")
     @app_commands.autocomplete(시리즈=series_autocomplete, 캐릭터=character_autocomplete)
-    @app_commands.choices(종류=[app_commands.Choice(name=k, value=k) for k in service.UPGRADE_KINDS])
     @app_commands.check(owner_only)
-    async def add_upgrade(interaction: discord.Interaction, 시리즈: str, 캐릭터: str, 종류: str, 버전: str):
+    async def add_upgrade(interaction: discord.Interaction, 시리즈: str, 캐릭터: str):
         await interaction.response.defer(thinking=True)
         try:
-            result = await run(service.add_upgrade, 시리즈, 캐릭터, 종류, 버전)
-            mark_changed(f"강화 추가: {캐릭터} {종류}")
-            text = "✅ " + result + "\n\n" + await run(pending_summary, False)
+            await ask_new_growth(interaction, bot.owner_id, 시리즈, 캐릭터)
         except Exception as e:  # noqa: BLE001
-            text = f"❌ {e}"
-        await send_long(interaction.followup.send, text)
+            await interaction.followup.send(f"❌ {e}")
 
     @tree.command(name="서버비번", description="서버 SSH 비밀번호 로그인 켜기/끄기/상태")
     @app_commands.describe(동작="켜기 / 끄기 / 상태", 분="켜기만: 이 시간(분)이 지나면 자동으로 끄기 (비우면 계속 켜 둠)")

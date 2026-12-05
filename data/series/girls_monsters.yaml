@@ -73,6 +73,7 @@ characters:
   - {kind: 초본, version: '16.0'}
 - name: 칸나
   unit: 607
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1194559
     growth: 본능
