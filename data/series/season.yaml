@@ -69,6 +69,9 @@ characters:
   unit: 494
 - name: 고양이 루가의 여름
   unit: 564
+  aliases:
+  - 엘레강스 파사란
+  - 파사란
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1287601
     title: 너희들의 첫사랑 캐릭터 리뷰
