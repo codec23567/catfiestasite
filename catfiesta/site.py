@@ -534,8 +534,13 @@ def upgrades_by_version_text(all_series):
         kind_w = max(_width(k) for k, _, _ in items)
         series_w = max(_width(sr) for _, sr, _ in items)
         lines += [f"{_pad(kind, kind_w)}  {_pad(series, series_w)}  {name}" for kind, series, name in items]
-    characters = {(series, name) for items in by_version.values() for _, series, name in items}
-    lines += ["", f"# 강화받은 캐릭터: {len(characters)}명"]
+    # 추가 초본은 초본을 받은 캐릭터에 붙는 것이라 따로 세지 않는다
+    route = {"초본": "초본", "추가 초본": "초본", "4진": "4진"}
+    counted = {}
+    for items in by_version.values():
+        for kind, series, name in items:
+            counted.setdefault(route.get(kind, kind), set()).add((series, name))
+    lines += ["", "# 강화받은 캐릭터: " + ", ".join(f"{k} {len(counted[k])}명" for k in ("초본", "4진") if k in counted)]
     return "\n".join(lines) + "\n"
 
 
