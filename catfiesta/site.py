@@ -230,6 +230,14 @@ CATEGORY_CSS = f"""  body {{
     font-size: 0.85rem;
     text-decoration: none;
   }}
+  .card .top {{
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #b8bfcc;
+  }}
+  .card .top b {{
+    color: #ffffff;
+  }}
   .card .upg {{
     margin-top: 6px;
     font-size: 0.72rem;
@@ -351,6 +359,8 @@ def render_info(info, indent):
     if not info:
         return ""
     out = []
+    if info.get("top"):
+        out.append(f'{indent}  <div class="top">최고 육성도 <b>{esc(info["top"])}</b></div>')
     if info.get("upgrades"):
         out.append(f'{indent}  <div class="upg">{esc(info["upgrades"])}</div>')
     if info.get("posts"):
@@ -454,6 +464,7 @@ def to_pages(all_series, counts):
             if not sections or sections[-1][0] != title:
                 sections.append([title, []])
             info = {
+                "top": character.top_growth(counts.get(character.unit)),
                 "upgrades": ", ".join(f"{u.kind} {u.version}" for u in character.upgrades),
                 "posts": character.live_posts(),
                 "collection": character.collection if len(character.live_posts()) >= 3 else "",
