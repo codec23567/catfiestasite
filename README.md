@@ -64,6 +64,7 @@ characters:
 - name: 베이비카트                            # 사이트·모음집에 쓰는 이름
   unit: 59                                    # nyankodb 이미지 번호 (img/u/59/)
   aliases: [베카]                             # 봇에서 찾을 때 쓰는 다른 이름
+  post_name: 알1리칸토                         # (선택) 디시 글에만 다르게 쓸 이름 (금칙어 피하기 등)
   section: 바스터즈                           # (선택) 사이트 페이지 안 소제목
   pair: true                                  # (선택) 사이트에서 앞 캐릭터와 나란히
   collection: https://m.dcinside.com/board/yavetwarch/1289252   # 캐릭터 모음집
