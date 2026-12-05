@@ -528,19 +528,14 @@ def upgrades_by_version_text(all_series):
         "#   종류  시리즈  이름",
         "# ============================================================",
     ]
-    total = 0
     for version in sorted(by_version, key=_version_key):
         items = sorted(by_version[version], key=lambda x: (order.index(x[0]) if x[0] in order else 9))
-        total += len(items)
         lines += ["", f"[{version}]  ({len(items)})"]
         kind_w = max(_width(k) for k, _, _ in items)
         series_w = max(_width(sr) for _, sr, _ in items)
         lines += [f"{_pad(kind, kind_w)}  {_pad(series, series_w)}  {name}" for kind, series, name in items]
-    kinds = {}
-    for items in by_version.values():
-        for kind, _, _ in items:
-            kinds[kind] = kinds.get(kind, 0) + 1
-    lines += ["", "# 합계: " + ", ".join(f"{k} {kinds[k]}" for k in sorted(kinds, key=lambda k: order.index(k) if k in order else 9)) + f" (총 {total})"]
+    characters = {(series, name) for items in by_version.values() for _, series, name in items}
+    lines += ["", f"# 강화받은 캐릭터: {len(characters)}명"]
     return "\n".join(lines) + "\n"
 
 
