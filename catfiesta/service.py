@@ -314,6 +314,30 @@ def remove_post(url):
     return f"{series.label} · {character.name} 에서 글 {post.no} 를 뺐어요"
 
 
+def series_report(series_slug):
+    """시리즈 한눈에: 캐릭터마다 번호, 강화, 글 수와 육성도별 개수, 모음집 여부."""
+    series = next(s for s in model.load_all() if s.slug == series_slug)
+    total = sum(len(c.live_posts()) for c in series.characters)
+    lines = [f"**{series.label}** ({series.title or series.label}) · 캐릭터 {len(series.characters)}명 · 글 {total}개"]
+    lines.append(f"시리즈 모음집: <{series.collection}>" if series.collection else "시리즈 모음집: 없음")
+    for c in series.characters:
+        posts = c.live_posts()
+        counts = {}
+        for p in posts:
+            counts[p.growth or "육성도 없음"] = counts.get(p.growth or "육성도 없음", 0) + 1
+        growths = ", ".join(f"{g} {n}" if n > 1 else g for g, n in counts.items())
+        line = f"- **{c.name}** ({c.unit})"
+        if c.upgrades:
+            line += " · " + "/".join(f"{u.kind} {u.version}" for u in c.upgrades)
+        line += f" — 글 {len(posts)}개" + (f": {growths}" if growths else "")
+        if c.collection:
+            line += " · 📚모음집"
+        elif len(posts) >= 3:
+            line += " · ⛔모음집 필요"
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def character_report(series_slug, character_name):
     series = next(s for s in model.load_all() if s.slug == series_slug)
     character = series.find(character_name)

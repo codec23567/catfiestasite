@@ -6,7 +6,7 @@
     /상태      올리기 대기 중인 모음집과 경고
     /미리보기  모음집 미리보기 파일
     /올리기    고른 모음집을 디시에 올리기
-    /조회      캐릭터에 등록된 글 보기
+    /조회      캐릭터에 등록된 글 보기 (캐릭터를 비우면 시리즈 전체 요약)
     /모음집    캐릭터 모음집 주소 등록
     /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호). 이미 있으면 새 육성도·버전을 물어봄
     /강화추가  초본·추가 초본·4진 기록 (시리즈, 캐릭터, 종류, 버전) + 사진 다시 세기
@@ -544,15 +544,19 @@ def register_commands(bot):
         view = PublishView(bot.owner_id, targets, *bot.dc_credentials)
         await send_long(interaction.followup.send, text, view=view if view.children else discord.utils.MISSING)
 
-    @tree.command(name="조회", description="캐릭터에 등록된 글 보기")
+    @tree.command(name="조회", description="캐릭터에 등록된 글 보기 (캐릭터를 비우면 시리즈 전체)")
     @app_commands.autocomplete(시리즈=series_autocomplete, 캐릭터=character_autocomplete)
     @app_commands.check(owner_only)
-    async def show(interaction: discord.Interaction, 시리즈: str, 캐릭터: str):
+    async def show(interaction: discord.Interaction, 시리즈: str, 캐릭터: str | None = None):
+        await interaction.response.defer(thinking=True)
         try:
-            text = await run(service.character_report, 시리즈, 캐릭터)
+            if 캐릭터:
+                text = await run(service.character_report, 시리즈, 캐릭터)
+            else:
+                text = await run(service.series_report, 시리즈)
         except Exception as e:  # noqa: BLE001
             text = f"❌ {e}"
-        await interaction.response.send_message(text[:2000])
+        await send_long(interaction.followup.send, text)
 
     @tree.command(name="모음집", description="캐릭터 모음집 글 주소 등록 (주소를 비우면 해제)")
     @app_commands.autocomplete(시리즈=series_autocomplete, 캐릭터=character_autocomplete)
