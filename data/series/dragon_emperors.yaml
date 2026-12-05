@@ -119,6 +119,7 @@ characters:
   unit: 760
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1288637
+    growth: 2진
     title: 포룡 건듀로스 리뷰
     author: TripleD(kingddd)
     date: '2025-06-08'
@@ -126,10 +127,12 @@ characters:
   unit: 861
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1471808
+    growth: 2진
     title: 폭룡기왕 선풍기 리뷰
     author: SLPM(cbceo)
     date: '2026-07-24'
   - url: https://m.dcinside.com/board/yavetwarch/1529551
+    growth: 2진
     title: 폭룡기 볼네이도 추가리뷰(렙업, 장문)
     author: Junkbig(restroom2233)
     date: '2026-10-18'
