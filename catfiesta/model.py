@@ -79,10 +79,16 @@ class Character:
     collection: str = ""      # 캐릭터 모음집 게시글 (링크 3개 이상일 때 사용)
     upgrades: list = field(default_factory=list)
     posts: list = field(default_factory=list)
+    post_name: str = ""       # 디시 글에만 다르게 쓸 이름 (금칙어 피하기 등). 비면 name
+
+    @property
+    def dc_name(self):
+        """디시 게시글(시리즈·캐릭터 모음집)에 쓰는 이름."""
+        return self.post_name or self.name
 
     def names(self):
         """찾을 때 쓰는 이름들 (예전 짧은 이름 등은 aliases 에)."""
-        return [self.name, *self.aliases]
+        return [self.name, *([self.post_name] if self.post_name else []), *self.aliases]
 
     def live_posts(self):
         """삭제되지 않은 글. 육성도 높은 순, 같은 육성도는 오래된 글 먼저."""
@@ -91,6 +97,8 @@ class Character:
 
     def to_dict(self):
         data = {"name": self.name, "unit": self.unit}
+        if self.post_name:
+            data["post_name"] = self.post_name
         if self.aliases:
             data["aliases"] = list(self.aliases)
         if self.section:
@@ -110,6 +118,7 @@ class Character:
         return cls(
             name=str(data["name"]),
             unit=data.get("unit"),
+            post_name=str(data.get("post_name", "") or ""),
             aliases=_aliases(data),
             section=str(data.get("section", "") or ""),
             pair=bool(data.get("pair", False)),

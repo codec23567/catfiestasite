@@ -50,7 +50,7 @@ def _a(url, text):
 def link_html(character):
     """캐릭터의 링크 줄. (html, 경고 또는 None). 글이 없으면 ("", None)."""
     posts = character.live_posts()
-    name = character.name
+    name = character.dc_name
     if not posts:
         return "", None
     warning = None
@@ -152,7 +152,7 @@ def collection_html(character, form_counts=None):
             if form != current_form and count:
                 current_form = form
                 parts.append(IMAGE.format(image_url(character.unit, form)))
-            heading = f"{character.name}({post.growth})" if post.growth else character.name
+            heading = f"{character.dc_name}({post.growth})" if post.growth else character.dc_name
             parts.append(HEADING.format(escape(heading)))
         parts.append(TITLE.format(url=escape(post.url, quote=True), title=escape(post.title or post.url)))
         parts.append(PLAIN.format(escape(post.author or "작성자 정보 없음")))
