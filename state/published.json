@@ -79,6 +79,10 @@
   "digest": "27f7cd15ac400a77",
   "url": "https://m.dcinside.com/board/yavetwarch/1233889"
  },
+ "lineup": {
+  "digest": "143fbabd959d5919",
+  "url": "https://m.dcinside.com/board/yavetwarch/1423177"
+ },
  "series:basarazu": {
   "digest": "95ef9fedabb40b9c",
   "url": "https://m.dcinside.com/board/yavetwarch/1338535"
@@ -138,5 +142,9 @@
  "series:ultra_souls": {
   "digest": "748cc94b88ec8e2e",
   "url": "https://m.dcinside.com/board/yavetwarch/1338537"
+ },
+ "versions": {
+  "digest": "a63b152fa41550f9",
+  "url": "https://m.dcinside.com/board/yavetwarch/1499797"
  }
 }
