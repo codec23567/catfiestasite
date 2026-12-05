@@ -1,0 +1,91 @@
+# 루가 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: luga_family
+label: 루가
+collection: https://m.dcinside.com/board/yavetwarch/1338541
+characters:
+- name: 루가
+  unit: 34
+  collection: https://m.dcinside.com/board/yavetwarch/1200320
+  upgrades:
+  - {kind: 초본, version: '12.3'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/972560
+    growth: 초본
+    title: 최초의 울슈레 초본 리뷰
+    author: ㅇㅇ(tantaning)
+    date: '2023-09-02'
+  - url: https://m.dcinside.com/board/yavetwarch/1230225
+    growth: 초본
+    title: 울트라 케사란 초본능을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2025-02-20'
+- name: 아시루가
+  unit: 168
+  aliases:
+  - 아시란
+- name: 쿠비루가
+  unit: 169
+  aliases:
+  - 쿠비란
+- name: 테코루가
+  unit: 170
+  aliases:
+  - 테사란
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1037115
+    growth: 본능
+    title: 공지에 없어서 하는 테사란 리뷰
+    author: Slice&Dice(redmoonbruy)
+    date: '2024-01-30'
+- name: 바라라가
+  unit: 171
+  aliases:
+  - 바라란
+- name: 가시루가
+  unit: 240
+  aliases:
+  - 가시란
+- name: 노비루가
+  unit: 436
+  aliases:
+  - 노비란
+  collection: https://m.dcinside.com/board/yavetwarch/1197057
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1208319
+    growth: 본능
+    title: 노비루가를 알아보자(본능)
+    author: 시체(ppb28mpgj05s)
+    date: '2025-01-16'
+  - url: https://m.dcinside.com/board/yavetwarch/673235
+    growth: 3진
+    title: 병신캐 리뷰-노비란 터번
+    author: 무무(jihe0331)
+    date: '2022-09-02'
+  - url: https://m.dcinside.com/board/yavetwarch/1018456
+    growth: 3진
+    title: 노비루가를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-12-09'
+- name: 오이루가
+  unit: 546
+  aliases:
+  - 오이란
+- name: 오코루가
+  unit: 625
+  aliases:
+  - 오코란
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1323561
+    growth: 본능
+    title: 쉴브 없이 굴리는 본능 오코루가 리뷰
+    author: ㅇㅇ(crowd3834)
+    date: '2025-09-05'
+- name: 카오루가
+  unit: 712
+  aliases:
+  - 카오란
+- name: 마모루가
+  unit: 781
+  aliases:
+  - 마모란

@@ -1,0 +1,158 @@
+# 갤걸 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: galaxy_girls
+label: 갤걸
+collection: https://m.dcinside.com/board/yavetwarch/1338536
+characters:
+- name: 윈디
+  unit: 75
+  collection: https://m.dcinside.com/board/yavetwarch/1205507
+  upgrades:
+  - {kind: 4진, version: '13.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1205431
+    growth: 4진
+    title: 윈디 4진을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2025-01-11'
+  - url: https://m.dcinside.com/board/yavetwarch/1516951
+    growth: 4진
+    title: 극딜의 여왕 4진 윈디 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-09-27'
+  - url: https://m.dcinside.com/board/yavetwarch/937073
+    growth: 본능
+    title: 바람의 신 윈디를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-07-26'
+- name: 산디아
+  unit: 76
+  upgrades:
+  - {kind: 4진, version: '14.4'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1289656
+    growth: 4진
+    title: 얼티밋・산디아β 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-06-11'
+- name: 쿠우
+  unit: 105
+  upgrades:
+  - {kind: 초본, version: '12.1'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/954431
+    growth: 초본
+    title: 쿠우 개인적인평가
+    author: ■x(kkang0854)
+    date: '2023-08-09'
+  - url: https://m.dcinside.com/board/yavetwarch/1416301
+    growth: 초본
+    title: 퇴물 인가? 아닌가? 최초의 초본캐 쿠우리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-04-28'
+- name: 카이
+  unit: 106
+  upgrades:
+  - {kind: 초본, version: '14.2'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288575
+    growth: 초본
+    title: 카이 초본 리뷰
+    author: ㅇㅇ(yyh011119)
+    date: '2025-06-08'
+  - url: https://m.dcinside.com/board/yavetwarch/1408459
+    growth: 초본
+    title: 트리니티 강림에서 초본카이를 써보자
+    author: 캐모마일(sentence6823)
+    date: '2026-04-13'
+- name: 갓파
+  unit: 107
+  upgrades:
+  - {kind: 초본, version: '12.5'}
+  - {kind: 추가 초본, version: '15.7'}
+- name: 칼리파
+  unit: 159
+  upgrades:
+  - {kind: 4진, version: '16.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1007918
+    growth: 본능
+    title: 칼리파를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-11-11'
+  - url: https://m.dcinside.com/board/yavetwarch/1543949
+    growth: 본능
+    title: 60렙 칼리파 '3진' 리뷰
+    author: 돈까스먹으실(laughing9073)
+    date: '2026-12-01'
+- name: 시시루&코마리
+  unit: 351
+  collection: https://m.dcinside.com/board/yavetwarch/1196061
+  upgrades:
+  - {kind: 초본, version: '15.1'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1366117
+    growth: 초본
+    title: 쌍둥이별 시시루와 코마리Φ 초본능 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-01-26'
+  - url: https://m.dcinside.com/board/yavetwarch/988823
+    growth: 본능
+    title: 시시루와 코마리를 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2023-10-01'
+- name: 멜슈
+  unit: 502
+  collection: https://m.dcinside.com/board/yavetwarch/1288304
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/940256
+    growth: 본능
+    title: 멜슈를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-07-28'
+  - url: https://m.dcinside.com/board/yavetwarch/1288295
+    growth: 본능
+    title: 멜슈 리뷰
+    author: 밤양갱도갱이다(textbook2834)
+    date: '2025-06-07'
+- name: 리린
+  unit: 619
+- name: 테룬
+  unit: 647
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1203360
+    growth: 3진
+    title: 테룬 리뷰
+    author: Houyu(label3279)
+    date: '2025-01-06'
+  - url: https://m.dcinside.com/board/yavetwarch/1237860
+    growth: 3진
+    title: 테룬을 알아보자
+    author: grid(disagree6497)
+    date: '2025-03-05'
+- name: 페가사
+  unit: 733
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1509902
+    growth: 3진
+    title: 요람의 페가사v 리뷰
+    author: 쌀국수(slide4621)
+    date: '2026-09-15'
+  - url: https://m.dcinside.com/board/yavetwarch/1126066
+    growth: 2진
+    title: 휠체어 탄 폐닭 페가사  간단리뷰
+    author: 현실노예(others4345)
+    date: '2024-08-12'
+- name: 라클레스
+  unit: 830
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1399086
+    growth: 2진
+    title: 강한 여성 올바른 어흐.. 라클레스를 알아보자
+    author: 븹븹(climb0599)
+    date: '2026-03-27'
+  - url: https://m.dcinside.com/board/yavetwarch/1399217
+    growth: 2진
+    title: 존나 강인한 내아내 60렙 라클레스를 알아보자
+    author: 캐모마일(sentence6823)
+    date: '2026-03-27'

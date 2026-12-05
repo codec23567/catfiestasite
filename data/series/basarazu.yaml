@@ -1,0 +1,168 @@
+# 바사 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: basarazu
+label: 바사
+collection: https://m.dcinside.com/board/yavetwarch/1338535
+characters:
+- name: 그리폰
+  unit: 71
+- name: 백호
+  unit: 72
+  collection: https://m.dcinside.com/board/yavetwarch/1288486
+  upgrades:
+  - {kind: 초본, version: '14.3'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1250862
+    growth: 초본
+    title: 백호 초본능 사용평
+    author: ■x(kkang0854)
+    date: '2025-03-24'
+  - url: https://m.dcinside.com/board/yavetwarch/1344612
+    growth: 초본
+    title: 백호 리뷰인데 아수라향을 첨가한
+    author: 78352(kim306741)
+    date: '2025-11-15'
+  - url: https://m.dcinside.com/board/yavetwarch/1148701
+    growth: 본능
+    title: 바사라즈 백호 평가.공략 리뷰 (장단점 3글 요약)
+    author: 화임(rryodo9c2kqh)
+    date: '2024-09-19'
+- name: 바데스
+  unit: 73
+  collection: https://m.dcinside.com/board/yavetwarch/1197069
+  upgrades:
+  - {kind: 4진, version: '13.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1030709
+    growth: 4진
+    title: 몽환천마 하데스(하데스 4진)를 알아보자
+    author: ㅇㅇ(1.228)
+    date: '2024-01-14'
+  - url: https://m.dcinside.com/board/yavetwarch/1031818
+    growth: 4진
+    title: (스압)애정 가득한 하데스 리뷰
+    author: ㅇㅇ(3mmo32gk5n4v)
+    date: '2024-01-17'
+- name: 오딘
+  unit: 124
+  upgrades:
+  - {kind: 초본, version: '12.2'}
+  - {kind: 추가 초본, version: '15.7'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/863766
+    growth: 초본
+    title: 오딘 초본능 후기및 리뷰
+    author: 시체(ppb28mpgj05s)
+    date: '2023-04-05'
+  - url: https://m.dcinside.com/board/yavetwarch/1533008
+    growth: 초본
+    title: 오시발딘새끼 리뷰
+    author: 내가세상에서제일운없다(aerobics7999)
+    date: '2026-10-27'
+- name: 아수라
+  unit: 125
+  collection: https://m.dcinside.com/board/yavetwarch/1201961
+  upgrades:
+  - {kind: 초본, version: '12.5'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1201727
+    growth: 초본
+    title: 아수라 초본능을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2025-01-02'
+  - url: https://m.dcinside.com/board/yavetwarch/882549
+    growth: 본능
+    title: 아수라 리뷰(스압 주의)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-04-26'
+- name: 사라만다
+  unit: 158
+  collection: https://m.dcinside.com/board/yavetwarch/1198159
+  upgrades:
+  - {kind: 4진, version: '13.7'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1198095
+    growth: 4진
+    title: 사라만다 4진을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2024-12-25'
+  - url: https://m.dcinside.com/board/yavetwarch/1294374
+    growth: 4진
+    title: 격노군신 사라만다 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-06-23'
+  - url: https://m.dcinside.com/board/yavetwarch/1352463
+    growth: 4진
+    title: 사라만다 4진 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2025-12-13'
+  - url: https://m.dcinside.com/board/yavetwarch/845472
+    growth: 본능
+    title: 본능리뷰)새러맨다
+    author: ㅇㅇ(hlonight523)
+    date: '2023-03-08'
+- name: 누아다
+  unit: 338
+  collection: https://m.dcinside.com/board/yavetwarch/1288245
+  upgrades:
+  - {kind: 초본, version: '15.2'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/965707
+    growth: 본능
+    title: 누아다를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-08-22'
+  - url: https://m.dcinside.com/board/yavetwarch/1287617
+    growth: 본능
+    title: 누아다 리뷰
+    author: 밧줄(groom1402)
+    date: '2025-06-06'
+- name: 미네르바
+  unit: 496
+  upgrades:
+  - {kind: 4진, version: '15.4'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1436002
+    growth: 4진
+    title: 미네르바 4진 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-06-10'
+  - url: https://m.dcinside.com/board/yavetwarch/1436059
+    growth: 4진
+    title: 연옥무쌍 미네르바 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-06-10'
+- name: 아레스
+  unit: 618
+  collection: https://m.dcinside.com/board/yavetwarch/1269424
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/962560
+    growth: 3진
+    title: 아레스를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-08-17'
+- name: 흑표
+  unit: 649
+  collection: https://m.dcinside.com/board/yavetwarch/1196060
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/808081
+    title: 다시쓰는리뷰)바사라즈의 소년가장 흑표
+    author: ㅇㅇ(hlonight523)
+    date: '2023-01-28'
+- name: 알리칸토
+  unit: 754
+  aliases:
+  - 알리간토
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1533441
+    growth: 3진
+    title: 아무도 안궁금한 지략의 알1리칸토 리뷰
+    author: 쌀국수(slide4621)
+    date: '2026-10-29'
+- name: 타니와
+  unit: 850
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1415357
+    title: 오랜만에 구리게 나온 신캐 타니와를 알아보자
+    author: 캐모마일(sentence6823)
+    date: '2026-04-26'

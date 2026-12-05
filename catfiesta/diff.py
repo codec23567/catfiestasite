@@ -1,0 +1,230 @@
+"""올리기 대기 모음집이 '무엇이 바뀌는지' 사람이 읽을 문장으로 만든다.
+
+비교 기준은 마지막으로 올린 본문 (state/published/<키>.txt).
+아직 없으면 디시에 실제로 올라가 있는 글을 한 번 가져와 기준으로 저장한다.
+"""
+
+import html
+import re
+
+from . import livecheck, model
+from .config import STATE_DIR
+
+BASE_DIR = STATE_DIR / "published"
+
+_IMG = re.compile(r'<img\b[^>]*?(?:data-original|src)="([^"]+)"')
+_UNIT = re.compile(r"/img/u/(\d+)/(\d+)\.png")
+_LINK = re.compile(r'href="([^"]+)"[^>]*><b>([^<]*)</b>')
+_HEADING = re.compile(r'font-weight:\s*700;?">([^<]+)<')
+_LNK = re.compile(r"class='lnk' href=\"(https://m\.dcinside\.com/board/[\w-]+/\d+)\"")
+
+
+def _path(key):
+    return BASE_DIR / (key.replace(":", "_") + ".txt")
+
+
+def save_base(target):
+    BASE_DIR.mkdir(parents=True, exist_ok=True)
+    _path(target.key).write_text(target.body, encoding="utf-8")
+
+
+def load_base(target):
+    """마지막으로 올린 본문. 없으면 디시 글을 가져와 저장해 둔다."""
+    path = _path(target.key)
+    if path.exists():
+        return path.read_text(encoding="utf-8")
+    if not target.url:
+        return ""
+    live = livecheck.fetch_body(target.url)
+    # 예전 OG 카드 형식으로 올라가 있는 캐릭터 모음집은 줄 형식으로 바꿔 저장한다
+    body = _live_lines(live) if target.kind != "html" and "og-div" in live else live
+    BASE_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(body, encoding="utf-8")
+    return body
+
+
+_OG_BLOCK = re.compile(r'<div class="og-div.*?</a>\s*</div>', re.S)
+_LNK_TAG = re.compile(r"(<a class='lnk' href=\"[^\"]+\"[^>]*>.*?</a>)", re.S)
+
+
+def _live_lines(body):
+    """디시 캐릭터 모음집 HTML -> 우리 줄 형식 (제목 줄, 주소 줄).
+
+    손으로 꾸민 글은 제목 모양이 제각각이라, 링크 사이에 있는 글자를 모두 제목으로 본다.
+    (미리보기 카드 안의 글자는 뺀다)
+    """
+    tokens = []
+    body = _OG_BLOCK.sub("", body)
+    for part in _LNK_TAG.split(body):
+        if link := _LNK.search(part):
+            if link.group(1) not in tokens:
+                tokens.append(link.group(1))
+            continue
+        text = html.unescape(re.sub(r"<[^>]+>", "", part)).replace("​", "")
+        text = re.sub(r"\s+", " ", text).strip()
+        if text:
+            tokens.append(text)
+    return "\n".join(tokens)
+
+
+# ------------------------------------------------------------
+# 시리즈 모음집
+# ------------------------------------------------------------
+
+def _series_entries(body):
+    """[{name, unit, form, links:[(url, text)]}] — 이미지 하나 = 캐릭터 하나."""
+    entries = []
+    chunks = re.split(r"(?=<img\b)", body)
+    for chunk in chunks:
+        img = _IMG.search(chunk)
+        if not img:
+            continue
+        unit = form = None
+        if m := _UNIT.search(img.group(1)):
+            unit, form = int(m.group(1)), int(m.group(2))
+        links = [(url, html.unescape(text)) for url, text in _LINK.findall(chunk)]
+        name = links[0][1] if links else ""
+        if len(links) >= 2 and name.endswith("1"):
+            name = name[:-1]
+        if not links and (m := re.search(r"<b>([^<]+)</b> 모음집 링크를 입력해주세요", chunk)):
+            name = html.unescape(m.group(1))
+        entries.append({"name": name, "unit": unit, "form": form, "links": links})
+    return entries
+
+
+def _match(old_entries, new):
+    urls = {u for u, _ in new["links"]}
+    for old in old_entries:
+        if urls & {u for u, _ in old["links"]}:
+            return old
+    for old in old_entries:
+        if new["unit"] is not None and old["unit"] == new["unit"]:
+            return old
+    for old in old_entries:
+        if old["name"].replace(" ", "") == new["name"].replace(" ", ""):
+            return old
+    return None
+
+
+def _link_words(entry):
+    links = entry["links"]
+    if not links:
+        return "링크 없음 (모음집 필요)"
+    if len(links) == 1:
+        return "링크 1개"
+    return f"링크 {len(links)}개"
+
+
+def series_changes(old_body, new_body, titles, collections):
+    old_entries, new_entries = _series_entries(old_body), _series_entries(new_body)
+    lines = []
+    used = []
+    for new in new_entries:
+        old = _match([o for o in old_entries if o not in used], new)
+        name = new["name"] or "?"
+        if old is None:
+            lines.append(f"➕ {name} 추가 ({_describe_links(new, titles, collections)})")
+            continue
+        used.append(old)
+        if old["name"] and new["name"] and old["name"] != new["name"]:
+            lines.append(f"✏️ 이름 {old['name']} → {new['name']}")
+        if not new["links"]:
+            lines.append(f"⛔ {name}: 글이 3개 이상이라 캐릭터 모음집 링크가 필요해요 (/모음집 으로 등록)")
+            continue
+        old_urls = [u for u, _ in old["links"]]
+        new_urls = [u for u, _ in new["links"]]
+        if old_urls != new_urls:
+            added = [u for u in new_urls if u not in old_urls]
+            removed = [u for u in old_urls if u not in new_urls]
+            if any(u in collections for u in new_urls) and not any(u in collections for u in old_urls):
+                lines.append(f"🔗 {name}: 개별 링크 → 캐릭터 모음집 링크로 바뀜")
+            elif any(u in collections for u in old_urls) and not any(u in collections for u in new_urls):
+                lines.append(f"🔗 {name}: 캐릭터 모음집 링크 → 개별 링크 ({_link_words(new)})")
+            else:
+                for u in added:
+                    lines.append(f"🔗 {name}: 새 글 「{titles.get(u, u)}」")
+                for u in removed:
+                    lines.append(f"🔗 {name}: 빠지는 글 「{titles.get(u, u)}」")
+                if not added and not removed:
+                    lines.append(f"🔗 {name}: 링크 순서 바뀜")
+        if old["form"] is not None and new["form"] is not None and old["form"] != new["form"]:
+            lines.append(f"🖼️ {name}: 이미지 {old['form'] + 1}폼 → {new['form'] + 1}폼")
+    for old in old_entries:
+        if old not in used:
+            lines.append(f"➖ {old['name'] or '?'} 빠짐")
+    return lines
+
+
+def _describe_links(entry, titles, collections):
+    urls = [u for u, _ in entry["links"]]
+    if not urls:
+        return "모음집 필요"
+    if urls[0] in collections:
+        return "캐릭터 모음집 링크"
+    return ", ".join(f"「{titles.get(u, u)}」" for u in urls)
+
+
+# ------------------------------------------------------------
+# 캐릭터 모음집
+# ------------------------------------------------------------
+
+_LIST_TOKEN = re.compile(
+    _HEADING.pattern + r'|href="(https://m\.dcinside\.com/board/[\w-]+/\d+)"[^>]*>\s*<b>'
+)
+
+
+def _outline(body):
+    """캐릭터 모음집 본문 -> (형식, 제목 목록, 주소 목록).
+
+    형식: "og"   예전 OG 카드 형식 (줄 형식 텍스트로 저장된 것)
+          "list" 제목·작성자·날짜 목록 형식 (HTML)
+    """
+    if "<" not in body:
+        lines = [l for l in body.split("\n") if l.strip()]
+        return "og", [l for l in lines if not l.startswith("http")], [l for l in lines if l.startswith("http")]
+    heads, urls = [], []
+    for match in _LIST_TOKEN.finditer(body):
+        if match.group(1):
+            heads.append(html.unescape(match.group(1)).strip())
+        elif match.group(2) not in urls:
+            urls.append(match.group(2))
+    return "list", heads, urls
+
+
+def list_changes(old_body, new_body, titles):
+    old_format, old_heads, old_urls = _outline(old_body)
+    _, new_heads, new_urls = _outline(new_body)
+    result = []
+    if old_format == "og":
+        result.append("🔄 형식 변경: OG 카드 → 제목·작성자·날짜 목록")
+    for u in new_urls:
+        if u not in old_urls:
+            result.append(f"➕ 새 글 「{titles.get(u, u)}」")
+    for u in old_urls:
+        if u not in new_urls:
+            result.append(f"➖ 빠지는 글 「{titles.get(u, u)}」")
+    if old_heads != new_heads:
+        result.append(f"✏️ 제목 {' / '.join(old_heads) or '(없음)'} → {' / '.join(new_heads)}")
+    if not result and old_urls != new_urls:
+        result.append("🔀 글 순서 바뀜")
+    if not result:
+        result.append("✏️ 글 정보(제목·작성자·날짜)나 글자 모양이 바뀜")
+    return result
+
+
+# ------------------------------------------------------------
+
+def describe(target, all_series=None):
+    """대기 모음집 하나의 변경 내용 (문장 목록). 기준을 못 가져오면 그 사실을 적는다."""
+    all_series = all_series or model.load_all()
+    titles = {p.url: p.title or str(p.no) for s in all_series for c in s.characters for p in c.posts}
+    collections = {c.collection for s in all_series for c in s.characters if c.collection}
+    try:
+        base = load_base(target)
+    except Exception as e:  # noqa: BLE001
+        return [f"(지금 올라간 글을 가져오지 못해 비교하지 못했어요: {e})"]
+    if target.kind == "html":
+        changes = series_changes(base, target.body, titles, collections)
+    else:
+        changes = list_changes(base, target.body, titles)
+    return changes or ["✏️ 글자 모양만 바뀜 (손으로 넣은 꾸밈이나 디시콘은 사라져요)"]

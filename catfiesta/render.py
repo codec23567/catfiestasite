@@ -1,0 +1,169 @@
+"""모음집 게시글 본문 만들기.
+
+시리즈 모음집 (HTML 모드로 통째로 교체)
+    캐릭터마다  [폼 이미지] + [링크 줄] + [빈 줄]  을 시리즈 순서대로 잇는다.
+    링크 줄은 삭제되지 않은 글 수에 따라 (예전 시트 수식과 같은 규칙):
+        0개   : 캐릭터를 넣지 않음
+        1개   : 이름 -> 글
+        2개   : 이름1 -> 첫 글 / 2 -> 둘째 글
+        3개 이상 : 이름 -> 캐릭터 모음집 (모음집이 없으면 경고, 올리기 막음)
+    이미지는 정렬 후 맨 앞 글(가장 높은 육성도)의 육성도로 폼을 고른다.
+
+캐릭터 모음집 (HTML 모드로 통째로 교체)
+    삭제되지 않은 글이 3개 이상이고 모음집 주소가 있을 때만 만든다.
+    육성도별로 '이름(육성도)' 제목을 달고, 그 아래 글마다 제목(링크)·작성자·작성날짜를 적는다.
+    (글이 삭제돼 3개 미만이 되면 모음집 글은 건드리지 않는다)
+"""
+
+import hashlib
+from dataclasses import dataclass, field
+from html import escape
+
+from . import growth
+from .forms import image_url
+
+LINK_STYLE = "font-size: 22px;"
+SPACER = '<div style="font-size:33px;"><br></div>'
+MISSING_COLLECTION = "모음집 링크를 입력해주세요"
+
+
+@dataclass
+class Target:
+    """디시에 올릴 게시글 하나."""
+    key: str            # series:<slug> 또는 character:<slug>:<unit>
+    kind: str           # "html" (시리즈 모음집) 또는 "list" (캐릭터 모음집). 둘 다 HTML 로 올린다
+    url: str            # 수정할 게시글
+    label: str          # 사람이 읽을 이름
+    body: str
+    warnings: list = field(default_factory=list)
+    blocked: bool = False   # 경고 때문에 올리면 안 되는 상태
+
+    @property
+    def digest(self):
+        return hashlib.sha256(self.body.encode("utf-8")).hexdigest()[:16]
+
+
+def _a(url, text):
+    return f'<a href="{escape(url, quote=True)}"><b>{escape(text)}</b></a>'
+
+
+def link_html(character):
+    """캐릭터의 링크 줄. (html, 경고 또는 None). 글이 없으면 ("", None)."""
+    posts = character.live_posts()
+    name = character.name
+    if not posts:
+        return "", None
+    warning = None
+    if len(posts) >= 3:
+        if character.collection:
+            inner = _a(character.collection, name)
+        else:
+            # 올리기가 막히는 상태라 디시에 올라가지는 않는다 (미리보기·변경 비교용으로 이름을 남긴다)
+            inner = f"<b>{escape(name)}</b> {MISSING_COLLECTION}"
+            warning = f"{character.name}: 글이 {len(posts)}개라 캐릭터 모음집 글이 필요해요"
+            return f"<br>{inner}{SPACER}", warning
+    elif len(posts) == 2:
+        inner = f"{_a(posts[0].url, name + '1')} / {_a(posts[1].url, '2')}"
+    else:
+        inner = _a(posts[0].url, name)
+    return f'<br><span style="{LINK_STYLE}">{inner}</span>{SPACER}', warning
+
+
+def image_html(character, form_counts):
+    """(html, 경고 또는 None)."""
+    posts = character.live_posts()
+    top = posts[0].growth if posts else ""
+    count = form_counts.get(character.unit, 0)
+    index, warning = growth.form_index(top, count)
+    if index is None:
+        return "", f"{character.name}: {warning}"
+    html = f'<img src="{image_url(character.unit, index)}">'
+    return html, (f"{character.name}: {warning}" if warning else None)
+
+
+def series_target(series, form_counts):
+    parts, warnings, blocked = [], [], False
+    for character in series.characters:
+        links, warning = link_html(character)
+        if not links:
+            continue
+        if warning:
+            warnings.append(warning)
+            blocked = True
+        image, image_warning = image_html(character, form_counts)
+        if image_warning:
+            warnings.append(image_warning)
+        parts.append(image + links)
+    if not series.collection:
+        warnings.append("시리즈 모음집 주소가 없어 올릴 수 없어요")
+        blocked = True
+    return Target(
+        key=f"series:{series.slug}",
+        kind="html",
+        url=series.collection,
+        label=f"{series.label} 시리즈 모음집",
+        body="".join(parts),
+        warnings=warnings,
+        blocked=blocked,
+    )
+
+
+HEADING = '<p><span style="font-size: 22pt; font-weight: 700;">{}</span></p>'
+TITLE = '<p><span style="font-size: 15pt;"><a href="{url}"><b>{title}</b></a></span></p>'
+PLAIN = "<p>{}</p>"
+BLANK = "<p><br></p>"
+
+
+def collection_html(character):
+    """캐릭터 모음집 본문 (HTML 모드로 통째로 교체).
+
+    육성도별로 묶어서
+        캐릭터(육성도)        22pt 굵게
+        제목 (글로 가는 링크)
+        작성자
+        작성날짜
+        (빈 줄)
+    글 순서는 시리즈 모음집과 같다 (육성도 높은 순, 같은 육성도는 오래된 글 먼저).
+    """
+    parts = []
+    current = None
+    for post in character.live_posts():
+        if post.growth != current:
+            if current is not None:
+                parts.append(BLANK)
+            current = post.growth
+            heading = f"{character.name}({post.growth})" if post.growth else character.name
+            parts.append(HEADING.format(escape(heading)))
+        parts.append(TITLE.format(url=escape(post.url, quote=True), title=escape(post.title or post.url)))
+        parts.append(PLAIN.format(escape(post.author or "작성자 정보 없음")))
+        parts.append(PLAIN.format(escape(post.display_date or "날짜 정보 없음")))
+        parts.append(BLANK)
+    return "".join(parts)
+
+
+def character_target(series, character):
+    posts = character.live_posts()
+    if len(posts) < 3 or not character.collection:
+        return None
+    missing = [str(p.no) for p in posts if not p.crawled]
+    return Target(
+        key=f"character:{series.slug}:{character.unit}",
+        kind="list",
+        url=character.collection,
+        label=f"{character.name} 캐릭터 모음집",
+        body=collection_html(character),
+        warnings=[f"{character.name}: 제목·작성자·날짜를 아직 못 가져온 글 {', '.join(missing)} (/크롤링)"] if missing else [],
+    )
+
+
+def all_targets(all_series, form_counts):
+    targets = []
+    for series in all_series:
+        if not any(c.live_posts() for c in series.characters) and not series.collection:
+            continue
+        targets.append(series_target(series, form_counts))
+        for character in series.characters:
+            target = character_target(series, character)
+            if target:
+                targets.append(target)
+    return targets

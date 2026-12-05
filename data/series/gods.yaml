@@ -1,0 +1,164 @@
+# 갓즈 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: gods
+label: 갓즈
+collection: https://m.dcinside.com/board/yavetwarch/1169935
+characters:
+- name: 제우스
+  unit: 257
+  upgrades:
+  - {kind: 초본, version: '12.3'}
+  - {kind: 추가 초본, version: '15.7'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/938054
+    growth: 초본
+    title: G기간트제우스를 알아보자(초본능 리뷰)
+    author: ㅇㅇ(1.228)
+    date: '2023-07-27'
+- name: 아누비스
+  unit: 258
+  collection: https://m.dcinside.com/board/yavetwarch/1193538
+  upgrades:
+  - {kind: 초본, version: '12.6'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/967835
+    growth: 초본
+    title: 아누비스 초본 리뷰 (스압) 12.6
+    author: ㅇㅇ(tantaning)
+    date: '2023-08-26'
+  - url: https://m.dcinside.com/board/yavetwarch/986495
+    growth: 초본
+    title: 아누비스 초본 리뷰글
+    author: 루비단(juicedre)
+    date: '2023-09-27'
+  - url: https://m.dcinside.com/board/yavetwarch/1021431
+    growth: 초본
+    title: 초본능 퍼펙트 아누비스를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-12-19'
+  - url: https://m.dcinside.com/board/yavetwarch/960432
+    growth: 본능
+    title: 퍼펙트 아누비스를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-08-14'
+- name: 아프로디테
+  unit: 259
+  upgrades:
+  - {kind: 초본, version: '13.2'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288562
+    growth: 초본
+    title: 쌍부랄 후타나리 메가로디테 리뷰
+    author: ㅇㅇ(djqtek0109)
+    date: '2025-06-08'
+  - url: https://m.dcinside.com/board/yavetwarch/1393979
+    growth: 초본
+    title: 개짜치는 디테 초본능 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-03-17'
+- name: 아마테라스
+  unit: 271
+  upgrades:
+  - {kind: 초본, version: '15.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1529691
+    growth: 초본
+    title: 초본 아마테라스 리뷰
+    author: ㅇㅇ(premonition64)
+    date: '2026-10-18'
+  - url: https://m.dcinside.com/board/yavetwarch/1288014
+    growth: 본능
+    title: 본능 아마테라스 리뷰
+    author: 잇'(nananananj2n)
+    date: '2025-06-07'
+- name: 가네샤
+  unit: 272
+  collection: https://m.dcinside.com/board/yavetwarch/1233884
+  upgrades:
+  - {kind: 초본, version: '13.6'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1189894
+    growth: 초본
+    title: 가네샤초본리뷰 각잡고한번해봄
+    author: ㅇㅇ(hlonight523)
+    date: '2024-12-09'
+  - url: https://m.dcinside.com/board/yavetwarch/1233037
+    growth: 초본
+    title: 초본 가네샤 리뷰
+    author: 으하(iamme1248421)
+    date: '2025-02-24'
+  - url: https://m.dcinside.com/board/yavetwarch/1394011
+    growth: 초본
+    title: 번영신 가네샤 초본능 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-03-17'
+- name: 포세이돈
+  unit: 316
+  collection: https://m.dcinside.com/board/yavetwarch/1269428
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/939443
+    growth: 본능
+    title: 해왕신 포세이돈을 알아보자(리뷰)(약팔이)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-07-28'
+  - url: https://m.dcinside.com/board/yavetwarch/1262828
+    growth: 3진
+    title: 포세이돈 리뷰글
+    author: 좋은이름(h5gcxc31z5vt)
+    date: '2025-04-13'
+- name: 크로노스
+  unit: 439
+  upgrades:
+  - {kind: 초본, version: '15.6'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1509364
+    growth: 초본
+    title: 초본 쌍부랄 크로노스 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-09-14'
+- name: 갓데스
+  unit: 534
+  aliases:
+  - 하데스
+  upgrades:
+  - {kind: 초본, version: '15.3'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1411899
+    growth: 초본
+    title: 이제는 진짜 짭인 갓데스 초본을 알아보자
+    author: 캐모마일(sentence6823)
+    date: '2026-04-21'
+  - url: https://m.dcinside.com/board/yavetwarch/1328323
+    growth: 본능
+    title: 갓즈 하데스 풀본능 리뷰
+    author: 유넴(migrate5753)
+    date: '2025-09-24'
+- name: 루시퍼
+  unit: 642
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288646
+    growth: 3진
+    title: 냥코의 3대 미인 중 하나인 루시퍼를 알아보자
+    author: 븹븹(climb0599)
+    date: '2025-06-08'
+- name: 이시스
+  unit: 723
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1289328
+    growth: 3진
+    title: G네페르 이시스 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-06-10'
+  - url: https://m.dcinside.com/board/yavetwarch/1408139
+    growth: 3진
+    title: 외모 1티어 이시스 리뷰(55+3)
+    author: 캐모마일(sentence6823)
+    date: '2026-04-12'
+- name: 스칸다
+  unit: 811
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1345081
+    growth: 2진
+    title: 스칸다 제타 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-11-17'

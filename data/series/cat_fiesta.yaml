@@ -1,0 +1,55 @@
+# 고축 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: cat_fiesta
+label: 고축
+characters:
+- name: 요수 가오
+  unit: 269
+- name: 흑수
+  unit: 333
+  pair: true
+- name: 백타마
+  unit: 318
+- name: 흑타마
+  unit: 378
+  pair: true
+- name: 백타냥
+  unit: 380
+- name: 흑타냥
+  unit: 441
+  pair: true
+- name: 백슬리
+  unit: 529
+- name: 흑슬리
+  unit: 543
+  pair: true
+- name: 제수
+  unit: 585
+- name: 흑제수
+  unit: 609
+  pair: true
+- name: 백이즈
+  unit: 641
+- name: 흑이즈
+  unit: 657
+  pair: true
+- name: 포노
+  unit: 690
+- name: 흑포노
+  unit: 705
+  pair: true
+- name: 백루나
+  unit: 779
+- name: 흑루나
+  unit: 787
+  pair: true
+- name: 루노
+  unit: 837
+- name: 흑루노
+  unit: 859
+  pair: true
+- name: 이자나기
+  unit: 731
+- name: 이자나미
+  unit: 738
+  pair: true

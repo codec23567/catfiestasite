@@ -1,0 +1,29 @@
+# 레레 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: legend
+label: 레레
+characters:
+- name: 모모코
+  unit: 455
+- name: 무사시
+  unit: 448
+- name: 잔다르크
+  unit: 449
+- name: 바벨
+  unit: 450
+- name: 리코더
+  unit: 451
+- name: 헤븐
+  unit: 481
+- name: 가이야
+  unit: 493
+- name: 판도라
+  unit: 463
+- name: 루미나
+  unit: 478
+- name: 나나호
+  unit: 544
+- name: 레제란
+  unit: 461
+- name: 고양이 왕자
+  unit: 586

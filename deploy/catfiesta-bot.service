@@ -1,0 +1,17 @@
+[Unit]
+Description=catfiesta Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/work/catfiestasite
+EnvironmentFile=/etc/catfiesta/secrets.env
+Environment=PYTHONPATH=/root/work/catfiestasite
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/root/work/catfiestasite/.venv/bin/python -m catfiesta.bot
+Restart=always
+RestartSec=10
+MemoryHigh=850M
+
+[Install]
+WantedBy=multi-user.target

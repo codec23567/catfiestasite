@@ -1,0 +1,120 @@
+# 아워즈 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: iron_wars
+label: 아워즈
+collection: https://m.dcinside.com/board/yavetwarch/1338539
+characters:
+- name: 기가파르도
+  unit: 304
+  collection: https://m.dcinside.com/board/yavetwarch/1197061
+  upgrades:
+  - {kind: 4진, version: '13.1'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1044623
+    growth: 4진
+    title: 기가파르도 4진을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2024-02-13'
+  - url: https://m.dcinside.com/board/yavetwarch/1005184
+    growth: 본능
+    title: 기가파르도를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-11-04'
+- name: 시갈레온
+  unit: 305
+  upgrades:
+  - {kind: 4진, version: '14.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1175539
+    growth: 4진
+    title: 시갈레온4진 사용평
+    author: ■x(kkang0854)
+    date: '2024-11-07'
+  - url: https://m.dcinside.com/board/yavetwarch/1195459
+    growth: 4진
+    title: 시갈레온 4진을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2024-12-21'
+- name: 보르본
+  unit: 306
+  upgrades:
+  - {kind: 4진, version: '14.5'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1310715
+    growth: 4진
+    title: 극비행전함 보르본바 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-07-28'
+- name: 아마겟돈
+  unit: 355
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1018285
+    growth: 3진
+    title: 아마겟돈을 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-12-08'
+- name: 그란돈
+  unit: 417
+  collection: https://m.dcinside.com/board/yavetwarch/1193539
+  upgrades:
+  - {kind: 4진, version: '15.5'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/936241
+    growth: 본능
+    title: 좀비1?황?리뷰
+    author: ㅇㅇ(hlonight523)
+    date: '2023-07-25'
+  - url: https://m.dcinside.com/board/yavetwarch/1005473
+    growth: 본능
+    title: 그란돈 리뷰
+    author: 루비단(juicedre)
+    date: '2023-11-05'
+  - url: https://m.dcinside.com/board/yavetwarch/1014149
+    growth: 본능
+    title: 그란돈을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2023-11-24'
+- name: 아틀란티스
+  unit: 594
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1529730
+    title: 풀본능 아틀란티스 리뷰
+    author: 잇'(nananananj2n)
+    date: '2026-10-18'
+- name: 디아볼로스
+  unit: 632
+  aliases:
+  - 데스트로이
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1463587
+    title: 초전자전기 디아볼로스 리뷰
+    author: ㅇㅇ(storm4345)
+    date: '2026-07-18'
+- name: 유에포즈
+  unit: 674
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1026721
+    growth: 2진
+    title: 빅펜 Z 특화 캐 "기습괴광 유에포즈" 평가해봄
+    author: 화임(rryodo9c2kqh)
+    date: '2024-01-04'
+- name: 콘보이즈
+  unit: 715
+  aliases:
+  - 스핑크스
+  collection: https://m.dcinside.com/board/yavetwarch/1202754
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/957160
+    growth: 2진
+    title: 스핑크스 사용평
+    author: ■x(kkang0854)
+    date: '2023-08-11'
+  - url: https://m.dcinside.com/board/yavetwarch/1202332
+    growth: 2진
+    title: 뉴비가 써보는 똥캐 리뷰(콘보이즈)
+    author: 화평(midnight7702)
+    date: '2025-01-04'
+- name: 건하우저
+  unit: 799
+  aliases:
+  - 런처스

@@ -1,0 +1,252 @@
+"""CLI 와 디스코드 봇이 같이 쓰는 작업들."""
+
+import json
+from dataclasses import dataclass
+
+from . import crawl, dcurl, forms, growth, livecheck, model, render
+from .config import PREVIEW_DIR, PUBLISHED_FILE
+
+
+# ------------------------------------------------------------
+# 글 정보 수집
+# ------------------------------------------------------------
+
+def apply_info(post, info):
+    """크롤링 결과를 글에 반영. 바뀌었으면 True."""
+    before = post.to_dict()
+    if info.deleted:
+        post.deleted = True
+    elif info.ok:
+        post.deleted = False
+        post.title, post.author, post.date = info.title, info.author, info.date
+    return post.to_dict() != before
+
+
+def crawl_posts(recheck=False, log=print):
+    """제목·작성자·날짜가 없는 글(recheck 면 삭제 안 된 모든 글)을 크롤링해서 저장한다."""
+    with model.locked():
+        all_series = model.load_all()
+        targets = [
+            (s, p) for s in all_series for c in s.characters for p in c.posts
+            if not p.crawled or (recheck and not p.deleted)
+        ]
+        log(f"크롤링 대상 {len(targets)}개")
+        if not targets:
+            return {"checked": 0, "changed": 0, "deleted": [], "failed": []}
+        results = crawl.fetch_many([p.url for _, p in targets])
+        changed_series, changed, deleted, failed = set(), 0, [], []
+        for series, post in targets:
+            info = results[post.url]
+            was_deleted = post.deleted
+            if apply_info(post, info):
+                changed += 1
+                changed_series.add(series.slug)
+                if post.deleted and not was_deleted:
+                    deleted.append(post.url)
+            if not info.ok:
+                failed.append((post.url, info.error))
+        for series in all_series:
+            if series.slug in changed_series:
+                model.save(series)
+    log(f"변경 {changed}개, 새로 삭제 확인 {len(deleted)}개, 실패 {len(failed)}개")
+    for url, error in failed:
+        log(f"  실패 {url}: {error}")
+    return {"checked": len(targets), "changed": changed, "deleted": deleted, "failed": failed}
+
+
+# ------------------------------------------------------------
+# 글 추가 (봇의 입력 흐름)
+# ------------------------------------------------------------
+
+@dataclass
+class Lookup:
+    url: str
+    info: crawl.PostInfo
+    existing: tuple | None   # 이미 등록돼 있으면 (시리즈, 캐릭터, 글)
+
+
+def lookup(url):
+    """주소를 확인하고 글 정보를 가져온다 (저장하지 않음)."""
+    url = dcurl.canonical(url)
+    if not dcurl.is_our_gallery(url):
+        raise ValueError("냥코 마이너 갤러리(yavetwarch) 글이 아니에요")
+    info = crawl.fetch_many([url], retries=2, wait=2)[url]
+    existing = model.find_post(model.load_all(), url)
+    return Lookup(url=url, info=info, existing=existing)
+
+
+def add_post(url, series_slug, character_name, growth_value, info=None):
+    """글을 캐릭터에 등록한다. 다른 캐릭터에 있던 글이면 옮긴다. 결과 문구를 돌려준다."""
+    url = dcurl.canonical(url)
+    growth_value = growth.normalize(growth_value)
+    with model.locked():
+        all_series = model.load_all()
+        series = next((s for s in all_series if s.slug == series_slug), None)
+        if series is None:
+            raise ValueError(f"없는 시리즈: {series_slug}")
+        character = series.find(character_name)
+        if character is None:
+            raise ValueError(f"{series.label} 에 없는 캐릭터: {character_name}")
+
+        touched = {series.slug: series}
+        moved_from = None
+        existing = model.find_post(all_series, url)
+        if existing:
+            old_series, old_character, post = existing
+            if old_character is not character:
+                old_character.posts.remove(post)
+                character.posts.append(post)
+                touched[old_series.slug] = old_series
+                moved_from = f"{old_series.label} {old_character.name}"
+            post.growth = growth_value
+        else:
+            post = model.Post(url=url, growth=growth_value)
+            character.posts.append(post)
+        if info is not None:
+            apply_info(post, info)
+        for s in touched.values():
+            model.save(s)
+
+    action = f"{moved_from} 에서 옮김" if moved_from else ("수정" if existing else "추가")
+    return f"{series.label} · {character.name} · {growth_value or '육성도 없음'} ({action})"
+
+
+# ------------------------------------------------------------
+# 미리보기 / 올리기 대상
+# ------------------------------------------------------------
+
+def load_published():
+    if PUBLISHED_FILE.exists():
+        return json.loads(PUBLISHED_FILE.read_text())
+    return {}
+
+
+def mark_published(target):
+    data = load_published()
+    data[target.key] = {"digest": target.digest, "url": target.url}
+    PUBLISHED_FILE.parent.mkdir(parents=True, exist_ok=True)
+    PUBLISHED_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    from . import diff
+    diff.save_base(target)
+
+
+def targets(only_changed=True):
+    all_series = model.load_all()
+    counts = forms.ensure([c.unit for s in all_series for c in s.characters])
+    result = render.all_targets(all_series, counts)
+    if only_changed:
+        published = load_published()
+        result = [t for t in result if published.get(t.key, {}).get("digest") != t.digest]
+    return result
+
+
+def pending_details():
+    """[(대기 모음집, [변경 문장, ...])]."""
+    from . import diff
+    all_series = model.load_all()
+    return [(t, diff.describe(t, all_series)) for t in targets()]
+
+
+def write_preview(target):
+    """미리보기 파일을 만들고 경로를 돌려준다 (봇이 첨부하거나 사람이 열어 본다)."""
+    PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
+    safe = target.key.replace(":", "_")
+    path = PREVIEW_DIR / f"{safe}.html"
+    path.write_text(
+        '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        f"<title>{target.label}</title><body style='max-width:720px;margin:auto'>{target.body}</body>",
+        encoding="utf-8",
+    )
+    return path
+
+
+def baseline(log=print):
+    """실제 글과 링크가 같은 모음집은 '올린 상태'로 표시한다. 처음 한 번, 또는 손으로 고친 뒤에 쓴다."""
+    marked, different = [], []
+    for target in targets(only_changed=True):
+        if not target.url:
+            continue
+        try:
+            same, detail = livecheck.same_as_live(target)
+        except Exception as e:  # noqa: BLE001
+            same, detail = False, f"확인 실패: {e}"
+        if same:
+            mark_published(target)
+            marked.append(target.label)
+        else:
+            different.append(f"{target.label}: {detail}")
+    log(f"올린 상태로 표시 {len(marked)}개, 실제와 다름 {len(different)}개")
+    for line in different:
+        log(f"  {line}")
+    return marked, different
+
+
+def publish(keys, user_id, user_pw, log=print):
+    """keys 에 해당하는 모음집을 디시에 올린다. (성공 목록, 실패 목록)."""
+    from .dcinside import Editor
+
+    todo = [t for t in targets(only_changed=False) if t.key in set(keys)]
+    blocked = [t for t in todo if t.blocked]
+    todo = [t for t in todo if not t.blocked]
+    done, failed = [], [(t.label, "올릴 수 없는 상태: " + "; ".join(t.warnings)) for t in blocked]
+    if not todo:
+        return done, failed
+    with Editor(user_id, user_pw, log=log) as editor:
+        for target in todo:
+            try:
+                editor.replace_html(target.url, target.body)
+            except Exception as e:  # noqa: BLE001 - 하나가 실패해도 나머지는 계속
+                failed.append((target.label, str(e)))
+                log(f"실패: {target.label}: {e}")
+                continue
+            mark_published(target)
+            done.append(target.label)
+    return done, failed
+
+
+# ------------------------------------------------------------
+# 그 밖의 편집
+# ------------------------------------------------------------
+
+def set_collection(series_slug, character_name, url):
+    """캐릭터 모음집 주소 등록 (빈 값이면 해제)."""
+    url = dcurl.canonical(url) if url else ""
+    with model.locked():
+        all_series = model.load_all()
+        series = next(s for s in all_series if s.slug == series_slug)
+        character = series.find(character_name)
+        if character is None:
+            raise ValueError(f"{series.label} 에 없는 캐릭터: {character_name}")
+        character.collection = url
+        model.save(series)
+    return f"{series.label} · {character.name} 캐릭터 모음집: {url or '해제'}"
+
+
+def remove_post(url):
+    with model.locked():
+        all_series = model.load_all()
+        found = model.find_post(all_series, url)
+        if not found:
+            raise ValueError("등록되지 않은 글이에요")
+        series, character, post = found
+        character.posts.remove(post)
+        model.save(series)
+    return f"{series.label} · {character.name} 에서 글 {post.no} 를 뺐어요"
+
+
+def character_report(series_slug, character_name):
+    series = next(s for s in model.load_all() if s.slug == series_slug)
+    character = series.find(character_name)
+    if character is None:
+        raise ValueError(f"{series.label} 에 없는 캐릭터: {character_name}")
+    lines = [f"**{series.label} · {character.name}** (이미지 {character.unit})"]
+    if character.collection:
+        lines.append(f"캐릭터 모음집: {character.collection}")
+    for p in character.live_posts():
+        lines.append(f"- {p.growth or '육성도 없음'} · {p.display_date} · {p.title} <{p.url}>")
+    deleted = [p for p in character.posts if p.deleted]
+    for p in deleted:
+        lines.append(f"- ~~삭제됨~~ <{p.url}>")
+    if not character.posts:
+        lines.append("등록된 글 없음")
+    return "\n".join(lines)

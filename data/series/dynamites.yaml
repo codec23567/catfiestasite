@@ -1,0 +1,132 @@
+# 다군 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: dynamites
+label: 다군
+collection: https://m.dcinside.com/board/yavetwarch/1169934
+characters:
+- name: 아이스
+  unit: 42
+  upgrades:
+  - {kind: 초본, version: '12.2'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/934934
+    growth: 초본
+    title: 무통갤에 올리는 고양이 아이스 초본능 리뷰
+    author: 시체(ppb28mpgj05s)
+    date: '2023-07-23'
+- name: 머신
+  unit: 43
+  upgrades:
+  - {kind: 초본, version: '13.4'}
+- name: 헬옹마
+  unit: 44
+- name: 파라딘
+  unit: 57
+  upgrades:
+  - {kind: 초본, version: '14.4'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1483736
+    growth: 초본
+    title: 덜키운 메탈킬러 초본 파라딘
+    author: ^^^^^^^^^^(skqlfh123)
+    date: '2026-08-05'
+- name: 베이비카트
+  unit: 59
+  aliases:
+  - 베카
+  collection: https://m.dcinside.com/board/yavetwarch/1289252
+  upgrades:
+  - {kind: 4진, version: '13.5'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288529
+    growth: 4진
+    title: 베이비월드 리뷰
+    author: ㅇㅇ(premonition64)
+    date: '2025-06-08'
+  - url: https://m.dcinside.com/board/yavetwarch/1516927
+    growth: 4진
+    title: 4진의 수치 최악의 4진 베이비 월드 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-09-27'
+- name: 간호사
+  unit: 143
+  collection: https://m.dcinside.com/board/yavetwarch/1193535
+  upgrades:
+  - {kind: 초본, version: '13.1'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1487489
+    growth: 초본
+    title: 간호사 마리나데
+    author: 콩섭(ol2lauvpnmgd)
+    date: '2026-08-10'
+  - url: https://m.dcinside.com/board/yavetwarch/673959
+    growth: 3진
+    title: 마지막 병신캐 리뷰 - 고양이 간호사(feat 메기도라)
+    author: 무무(jihe0331)
+    date: '2022-09-03'
+- name: 퀘스트
+  unit: 427
+  collection: https://m.dcinside.com/board/yavetwarch/1421636
+  upgrades:
+  - {kind: 4진, version: '15.3'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1411913
+    growth: 4진
+    title: 4진 퀘스트를 알아보자
+    author: 캐모마일(sentence6823)
+    date: '2026-04-21'
+  - url: https://m.dcinside.com/board/yavetwarch/961402
+    growth: 본능
+    title: 고양이 퀘스트를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-08-15'
+- name: 라스트 보스
+  unit: 519
+  aliases:
+  - 라스트보스
+  collection: https://m.dcinside.com/board/yavetwarch/1220747
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1217240
+    growth: 본능
+    title: 무패편성의 조커픽이자 연구력의 제왕 라스트보스를 알아보자
+    author: 내가세상에서제일운없다(aerobics7999)
+    date: '2025-01-30'
+  - url: https://m.dcinside.com/board/yavetwarch/1335923
+    growth: 본능
+    title: 라스트 보스 리뷰
+    author: 쪼코빈(heoin0329)
+    date: '2025-10-20'
+  - url: https://m.dcinside.com/board/yavetwarch/866364
+    growth: 3진
+    title: 라스트 보스 리뷰
+    author: 조이(58.229)
+    date: '2023-04-09'
+- name: 사토루
+  unit: 617
+- name: 텐구
+  unit: 668
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1529569
+    growth: 3진
+    title: 3진 텐구 리뷰
+    author: 리볼버(logic6755)
+    date: '2026-10-18'
+  - url: https://m.dcinside.com/board/yavetwarch/971879
+    growth: 2진
+    title: 텐구를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-09-01'
+- name: 다이너
+  unit: 763
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1287410
+    title: 우리들의 첫사랑, 고양이 다이너사우르스를 알아보자
+    author: 븹븹(climb0599)
+    date: '2025-06-05'
+- name: 아카네
+  unit: 869
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1529360
+    title: 개추가 2개인 개추녀 단 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-10-18'

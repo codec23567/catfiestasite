@@ -1,0 +1,107 @@
+# 울소 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: ultra_souls
+label: 울소
+collection: https://m.dcinside.com/board/yavetwarch/1338537
+characters:
+- name: 복숭아동자
+  unit: 136
+  aliases:
+  - 복동
+  upgrades:
+  - {kind: 초본, version: '13.0'}
+- name: 대나무공주
+  unit: 138
+  upgrades:
+  - {kind: 4진, version: '13.3'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1420289
+    growth: 4진
+    title: 대나무공주 4진 리뷰 (밀치기 본능 중심)
+    author: 내가세상에서제일운없다(aerobics7999)
+    date: '2026-05-06'
+- name: 냥돌이
+  unit: 137
+  upgrades:
+  - {kind: 4진, version: '15.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1350189
+    growth: 4진
+    title: 울트라 석공 냥돌이 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-12-08'
+- name: 냥꼬북
+  unit: 134
+  upgrades:
+  - {kind: 초본, version: '14.1'}
+- name: 코스모
+  unit: 135
+  collection: https://m.dcinside.com/board/yavetwarch/1233889
+  upgrades:
+  - {kind: 4진, version: '14.2'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1222735
+    growth: 4진
+    title: 코스모4진 사용평
+    author: ■x(kkang0854)
+    date: '2025-02-06'
+  - url: https://m.dcinside.com/board/yavetwarch/1287491
+    growth: 4진
+    title: 궁극용사 울트라 코스모 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-06-05'
+  - url: https://m.dcinside.com/board/yavetwarch/936371
+    growth: 본능
+    title: 궁극전사 코즈믹 코스모를 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-07-25'
+- name: 너굴냥즈
+  unit: 203
+  collection: https://m.dcinside.com/board/yavetwarch/1196064
+  upgrades:
+  - {kind: 초본, version: '12.4'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/954308
+    growth: 초본
+    title: 화염저격대 너굴냥즈 초본능을 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-08-09'
+  - url: https://m.dcinside.com/board/yavetwarch/672849
+    title: 병신캐 리뷰 - 화염저격대 너굴냥즈
+    author: 무무(jihe0331)
+    date: '2022-09-02'
+- name: 떠돌이 악사
+  unit: 322
+  aliases:
+  - 떠돌이악사
+- name: 긴타로
+  unit: 525
+- name: 혀잘참
+  unit: 633
+- name: 엄지 동자
+  unit: 692
+  aliases:
+  - 엄지동자
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1529508
+    growth: 3진
+    title: 노올랍게도 리뷰가 없는 엄동 3진 리뷰(장문)
+    author: 쌀국수(slide4621)
+    date: '2026-10-18'
+- name: 냥꽃 할배
+  unit: 769
+  aliases:
+  - 냥꽃할배
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1338753
+    title: 간단리뷰) 벚꽃 할아버지 냥꽃 할배를 알아보자
+    author: 븹븹(climb0599)
+    date: '2025-10-30'
+- name: 흰토끼
+  unit: 877
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1539185
+    growth: 2진
+    title: 메가 샤크 VS 흰 토끼 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-11-14'

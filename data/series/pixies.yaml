@@ -1,0 +1,87 @@
+# 픽시즈 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: pixies
+label: 픽시즈
+collection: https://m.dcinside.com/board/yavetwarch/1338540
+characters:
+- name: 메라란
+  unit: 359
+  upgrades:
+  - {kind: 4진, version: '14.1'}
+- name: 마리
+  unit: 360
+  aliases:
+  - 마리린
+  upgrades:
+  - {kind: 4진, version: '14.7'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1336289
+    growth: 4진
+    title: 유수의 정령 마리나데 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-10-21'
+- name: 에어리
+  unit: 361
+  collection: https://m.dcinside.com/board/yavetwarch/1233885
+  upgrades:
+  - {kind: 4진, version: '13.2'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1192955
+    growth: 4진
+    title: 에어리 4진을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2024-12-16'
+  - url: https://m.dcinside.com/board/yavetwarch/1231606
+    growth: 4진
+    title: 폭풍의 대정령 에어리얼
+    author: ㅇㅇ(contract6545)
+    date: '2025-02-22'
+- name: 볼트
+  unit: 401
+  upgrades:
+  - {kind: 4진, version: '15.7'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1533271
+    growth: 4진
+    title: 피카츄 4진은 얼마나 좋을까?
+    author: 하하푸(inhabit3150)
+    date: '2026-10-28'
+- name: 롤링스톤
+  unit: 569
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1421875
+    growth: 본능
+    title: 암석의 정령왕 스톤헨지 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-05-11'
+- name: 야미
+  unit: 631
+- name: 블리즈
+  unit: 655
+  collection: https://m.dcinside.com/board/yavetwarch/1197055
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1210504
+    growth: 3진
+    title: 블리자레나를 알아보자
+    author: grid(disagree6497)
+    date: '2025-01-20'
+  - url: https://m.dcinside.com/board/yavetwarch/882219
+    growth: 2진
+    title: 없어서 직접 하는 블리자나 리뷰
+    author: LL트라게(redmoonbruy)
+    date: '2023-04-25'
+- name: 메탈릭
+  unit: 719
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1412664
+    growth: 3진
+    title: 철괴를 두른 징베 메탈릭 3진 리뷰
+    author: ㅇㅇ(djqtek0109)
+    date: '2026-04-22'
+  - url: https://m.dcinside.com/board/yavetwarch/986999
+    growth: 2진
+    title: 헤비메탈 사용평
+    author: ㅇㅇ(tantaning)
+    date: '2023-09-28'
+- name: 모리
+  unit: 817

@@ -1,0 +1,91 @@
+# 계절 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: season
+label: 계절
+characters:
+- name: 사랑의 여신 쇼콜라디테
+  unit: 587
+- name: 첫사랑 멜슈
+  unit: 588
+- name: 하얀 연인 메카소녀 진
+  unit: 644
+- name: 사랑대장 도깨비 야옹마
+  unit: 648
+- name: 백집사 탐정 비그라
+  unit: 693
+- name: 고양이 아이스 화이트스타
+  unit: 736
+- name: 매지션 캣맨
+  unit: 786
+- name: 봄의 사라만다
+  unit: 330
+- name: 클라운 에그덕
+  unit: 331
+- name: 춘룡 카무쿠라
+  unit: 595
+- name: 결투소년 래빗 사토루
+  unit: 699
+- name: 스프링 칼리파
+  unit: 737
+- name: 축복의 신 크로노스
+  unit: 661
+- name: 바라라가의 서약
+  unit: 711
+- name: 고양이 웨딩 케이크 머신
+  unit: 756
+- name: 혼례 흑표
+  unit: 862
+- name: 여름의 카이
+  unit: 354
+- name: 불타는 해변의 쿠우
+  unit: 438
+- name: 바닷바람의 세일러 갓파
+  unit: 494
+- name: 고양이 루가의 여름
+  unit: 564
+- name: 비치 다이빙 모험가 칸나
+  unit: 714
+- name: 시사이드 페가사
+  unit: 820
+- name: 트로피칼 칼리파
+  unit: 274
+- name: 한여름의 화이트 래빗
+  unit: 275
+- name: 아쿠아 슈터 사키
+  unit: 563
+- name: 바닷가의 대나무 공주
+  unit: 614
+- name: 여름밤 해변의 리린
+  unit: 666
+- name: 섬머 페스티벌 산디아
+  unit: 759
+- name: 정글 헌터 토모에
+  unit: 872
+- name: 윈디 스위트
+  unit: 229
+- name: 데빌 산디아
+  unit: 230
+- name: 고양이 아이스 고스트
+  unit: 302
+- name: 용기사 스컬 바르스
+  unit: 570
+- name: 백작 그리폰
+  unit: 683
+- name: 펌킨 소돔
+  unit: 772
+- name: 스노우맨의 스노우 카이
+  unit: 241
+- name: 산타의 메리 쿠우
+  unit: 242
+- name: 성야의 시스터 갓파
+  unit: 243
+- name: 고양이 간호사 캔들
+  unit: 310
+- name: 겨울 천사 시시루와 코마리
+  unit: 526
+- name: 산타 백호
+  unit: 584
+- name: 사슴뿔 테룬
+  unit: 687
+- name: 동장군 미네르바
+  unit: 777

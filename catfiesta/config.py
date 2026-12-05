@@ -1,0 +1,27 @@
+"""경로와 상수. 다른 모듈은 여기 값만 쓴다."""
+
+import os
+from pathlib import Path
+
+REPO_DIR = Path(os.environ.get("CATFIESTA_REPO", Path(__file__).resolve().parent.parent))
+
+DATA_DIR = REPO_DIR / "data" / "series"      # 원본 데이터 (시리즈마다 YAML 1개)
+ORDER_FILE = REPO_DIR / "data" / "order.txt"  # 시리즈 순서
+STATE_DIR = REPO_DIR / "state"               # 기계가 쓰는 파일
+FORMS_FILE = STATE_DIR / "forms.json"        # 캐릭터별 폼 이미지 개수
+PUBLISHED_FILE = STATE_DIR / "published.json"  # 마지막으로 올린 본문 해시
+PREVIEW_DIR = STATE_DIR / "preview"          # 미리보기 파일 (git 제외)
+
+SITE_DIR = REPO_DIR                          # GitHub Pages 가 서비스하는 위치
+UPGRADES_BY_SERIES = REPO_DIR / "upgrades_by_series.txt"
+
+GALLERY_ID = "yavetwarch"
+
+IMAGE_URL = "https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/{unit}/{form}.png"
+MAX_FORMS = 10
+
+HTTP_TIMEOUT = 30
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+)

@@ -1,0 +1,135 @@
+# 드엠 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: dragon_emperors
+label: 드엠
+collection: https://m.dcinside.com/board/yavetwarch/1169951
+characters:
+- name: 성룡
+  unit: 84
+  collection: https://m.dcinside.com/board/yavetwarch/1196063
+  upgrades:
+  - {kind: 초본, version: '12.1'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/842757
+    growth: 초본
+    title: 메기도라 초본능 후기
+    author: 시체(ppb28mpgj05s)
+    date: '2023-03-04'
+  - url: https://m.dcinside.com/board/yavetwarch/1028021
+    growth: 초본
+    title: '[콘테스트] 성룡황제 메기도라 초본능 리뷰'
+    author: ㅇㅇ(gzf6eb4uqhky)
+    date: '2024-01-07'
+- name: 지룡소돔
+  unit: 83
+  aliases:
+  - 지룡
+  upgrades:
+  - {kind: 초본, version: '14.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1196224
+    growth: 초본
+    title: 지룡소돔 초본능을 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2024-12-22'
+  - url: https://m.dcinside.com/board/yavetwarch/935938
+    growth: 본능
+    title: 지룡소돔에 대해 알아보자(지룡 리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-07-24'
+- name: 바르스
+  unit: 85
+  upgrades:
+  - {kind: 초본, version: '14.5'}
+- name: 신룡
+  unit: 86
+  collection: https://m.dcinside.com/board/yavetwarch/1269432
+  upgrades:
+  - {kind: 초본, version: '13.5'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1024668
+    growth: 본능
+    title: 신룡황제 카무쿠라를 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2023-12-29'
+- name: 라이덴
+  unit: 87
+  collection: https://m.dcinside.com/board/yavetwarch/1196062
+  upgrades:
+  - {kind: 초본, version: '12.7'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/989880
+    growth: 초본
+    title: 라이덴 초본 평가
+    author: ㅇㅇ(tantaning)
+    date: '2023-10-02'
+  - url: https://m.dcinside.com/board/yavetwarch/953516
+    growth: 본능
+    title: 용병기 라이덴을 알아보자(리뷰)
+    author: 시체(ppb28mpgj05s)
+    date: '2023-08-08'
+- name: 패룡
+  unit: 177
+  collection: https://m.dcinside.com/board/yavetwarch/1544801
+  upgrades:
+  - {kind: 4진, version: '13.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1019151
+    growth: 4진
+    title: 패룡대제 디오라무스를 알아보자
+    author: 시체(ppb28mpgj05s)
+    date: '2023-12-11'
+  - url: https://m.dcinside.com/board/yavetwarch/1292064
+    growth: 4진
+    title: 패룡대제 디오라무스 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-06-18'
+  - url: https://m.dcinside.com/board/yavetwarch/1516995
+    growth: 4진
+    title: 냥코 최고의 가격4.87달러의 패룡 4진 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-09-27'
+- name: 고룡
+  unit: 396
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1042673
+    growth: 본능
+    title: 고룡 풀본능 사용평
+    author: ■x(kkang0854)
+    date: '2024-02-10'
+- name: 각룡
+  unit: 505
+- name: 사룡
+  unit: 620
+- name: 해룡
+  unit: 660
+  collection: https://m.dcinside.com/board/yavetwarch/1269426
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1234852
+    growth: 3진
+    title: 해룡 다라이어던을 알아보자
+    author: 븹븹(climb0599)
+    date: '2025-02-28'
+  - url: https://m.dcinside.com/board/yavetwarch/807812
+    growth: 2진
+    title: 샹크스..너 팔이..!! -해룡 다라이어던-
+    author: 골덕(munyul)
+    date: '2023-01-28'
+- name: 포룡
+  unit: 760
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288637
+    title: 포룡 건듀로스 리뷰
+    author: TripleD(kingddd)
+    date: '2025-06-08'
+- name: 볼네이도
+  unit: 861
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1471808
+    title: 폭룡기왕 선풍기 리뷰
+    author: SLPM(cbceo)
+    date: '2026-07-24'
+  - url: https://m.dcinside.com/board/yavetwarch/1529551
+    title: 폭룡기 볼네이도 추가리뷰(렙업, 장문)
+    author: Junkbig(restroom2233)
+    date: '2026-10-18'
