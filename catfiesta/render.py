@@ -193,7 +193,7 @@ def lineup_target(all_series):
     lnk = "<a class='lnk' href=\"{}\" target='_blank'>{}</a>"
     div = "<div>{} </div>"
     parts = [
-        "<br>" + "".join("<div>" + lnk.format(escape(url, quote=True),
+        "<br>" + "<br>".join("<div>" + lnk.format(escape(url, quote=True),
                                               f'<span style="font-size:22px;">{escape(text)}</span>') + "</div>"
                          for url, text in LINEUP_TOP_LINKS),
         "<br><div>─────────</div>",
