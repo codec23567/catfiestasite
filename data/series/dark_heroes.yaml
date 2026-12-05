@@ -6,6 +6,7 @@ collection: https://m.dcinside.com/board/yavetwarch/1338538
 characters:
 - name: 아키라
   unit: 194
+  collection: https://m.dcinside.com/board/yavetwarch/1544831
   upgrades:
   - {kind: 초본, version: '12.1'}
   posts:
