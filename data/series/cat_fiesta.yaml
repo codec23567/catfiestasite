@@ -2,12 +2,23 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: cat_fiesta
 label: 고축
+collection: https://m.dcinside.com/board/yavetwarch/1169944
 characters:
 - name: 요수 가오
   unit: 269
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1407945
+    title: 그시절 패왕중 패왕의 현황을 알아보자
+    author: anfRhrl(through0405)
+    date: '2026-04-12'
 - name: 흑수
   unit: 333
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1424866
+    title: 흑수 가오우 리뷰
+    author: 소리꾼(whatthefan)
+    date: '2026-05-18'
 - name: 백타마
   unit: 318
 - name: 흑타마
@@ -15,11 +26,26 @@ characters:
   pair: true
 - name: 백타냥
   unit: 380
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1424540
+    title: (국외발신) 당신은 나를 존중 해야한다
+    author: anfRhrl(through0405)
+    date: '2026-05-17'
 - name: 흑타냥
   unit: 441
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1240391
+    title: 범용덱에서의 흑타냥 성능 알아보기
+    author: ㅇㅇ(ansqnddl)
+    date: '2025-03-09'
 - name: 백슬리
   unit: 529
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1346101
+    title: 아침을 여는 백슬리 리뷰
+    author: 내가세상에서제일운없다(aerobics7999)
+    date: '2025-11-21'
 - name: 흑슬리
   unit: 543
   pair: true
@@ -28,28 +54,89 @@ characters:
 - name: 흑제수
   unit: 609
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1287543
+    title: 블아의 수치 흑흑수 리뷰 - 50렙
+    author: 쪼코빈(heoin0329)
+    date: '2025-06-05'
 - name: 백이즈
   unit: 641
 - name: 흑이즈
   unit: 657
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/883653
+    title: 애도의 무희 다크 이즈 60렙 리뷰
+    author: 나나호줘(whgo0410)
+    date: '2023-04-28'
 - name: 포노
   unit: 690
 - name: 흑포노
   unit: 705
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/939737
+    title: 따끈따끈한 신캐 흑포노를 알아보자(리뷰)
+    author: 루비단(juicedre)
+    date: '2023-07-28'
 - name: 백루나
   unit: 779
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1200810
+    title: 요선녀루나 사용평
+    author: ■x(kkang0854)
+    date: '2025-01-01'
+  - url: https://m.dcinside.com/board/yavetwarch/1200948
+    title: 구제의선녀 루나샤 사용평
+    author: ■x(kkang0854)
+    date: '2025-01-01'
 - name: 흑루나
   unit: 787
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1273253
+    title: 흑루나 사용평 + 평가갈리는 이유
+    author: 그뉵맨(vessel4365)
+    date: '2025-05-02'
+  - url: https://m.dcinside.com/board/yavetwarch/1297342
+    title: 적멸의 선녀 다크 루나샤 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-07-01'
 - name: 루노
   unit: 837
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1397911
+    title: 루노 리뷰 모음집
+    author: ㅇㅇ(circus2354)
+    date: '2026-03-24'
 - name: 흑루노
   unit: 859
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1496156
+    title: 흑루노
+    author: ㅇㅇ(circus2354)
+    date: '2026-08-22'
 - name: 이자나기
   unit: 731
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1025461
+    title: 이자나기 리뷰글
+    author: ㅇㅇ(tantaning)
+    date: '2024-01-01'
+  - url: https://m.dcinside.com/board/yavetwarch/1025676
+    title: 이자나기 사용평
+    author: ■x(kkang0854)
+    date: '2024-01-01'
 - name: 이자나미
   unit: 738
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1067093
+    title: 이자나미 사용평
+    author: ■x(kkang0854)
+    date: '2024-04-28'
+  - url: https://m.dcinside.com/board/yavetwarch/1287724
+    title: 이자나미 리뷰
+    author: 평범한뉴비(normalbeginner)
+    date: '2025-06-06'
