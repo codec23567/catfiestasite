@@ -322,6 +322,7 @@ def series_report(series_slug):
     lines.append(f"시리즈 모음집: <{series.collection}>" if series.collection else "시리즈 모음집: 없음")
     for c in series.characters:
         posts = c.live_posts()
+        lines.append("")   # 캐릭터 사이 빈 줄
         line = f"**{c.name}** ({c.unit})"
         if c.upgrades:
             line += " · " + "/".join(f"{u.kind} {u.version}" for u in c.upgrades)
