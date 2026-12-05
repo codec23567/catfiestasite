@@ -19,6 +19,8 @@ UPGRADES_DIR = REPO_DIR / "upgrades"
 LINEUP_URL = "https://m.dcinside.com/board/yavetwarch/1423177"
 LINEUP_TOP_LINK = ("https://m.dcinside.com/board/yavetwarch/1475496", "초본/4진 라인업 정리글")
 LINEUP_BOTTOM_LINK = ("https://m.dcinside.com/board/yavetwarch/1499797", "버전별 초/4 업데이트 목록")
+# 버전별 초/4 업데이트 목록 글 (강화 기록으로 자동 작성)
+VERSIONS_URL = LINEUP_BOTTOM_LINK[0]
 UPGRADES_BY_SERIES = UPGRADES_DIR / "by_series.txt"     # 시리즈별 강화 기록
 UPGRADES_BY_VERSION = UPGRADES_DIR / "by_version.txt"   # 버전별 강화 기록
 

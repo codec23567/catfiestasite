@@ -279,6 +279,48 @@ def lineup_changes(old_body, new_body, all_series=None):
     return result
 
 
+_VERSION = re.compile(r"^\d+\.\d+$")
+
+
+def _version_lines(body):
+    """버전 목록 글 -> [(버전, '이름 (종류)')]."""
+    out, version = [], ""
+    for raw in re.findall(r"<div>([^<]*)</div>", body):
+        text = html.unescape(raw).strip()
+        if _VERSION.match(text):
+            version = text
+        elif text.startswith("•"):
+            out.append((version, text.lstrip("• ").strip()))
+    return out
+
+
+def versions_changes(old_body, new_body, all_series=None):
+    all_series = all_series or model.load_all()
+    canonical = {}
+    for series in all_series:
+        for c in series.characters:
+            for n in c.names():
+                canonical.setdefault(n.replace(" ", ""), c.dc_name)
+
+    def key(version, line):
+        m = re.match(r"(.*) \((.+)\)$", line)
+        name, kind = (m.group(1), m.group(2)) if m else (line, "")
+        return version, canonical.get(name.replace(" ", ""), name), kind
+
+    old = {key(v, l): (v, l) for v, l in _version_lines(old_body)}
+    new = {key(v, l): (v, l) for v, l in _version_lines(new_body)}
+    result = []
+    for k, (v, l) in old.items():
+        if k in new and new[k][1] != l:
+            result.append(f"✏️ {v} {l} → {new[k][1]}")
+        elif k not in new:
+            result.append(f"➖ {v} {l}")
+    result += [f"➕ {v} {l}" for k, (v, l) in new.items() if k not in old]
+    if not result and old_body != new_body:
+        result.append("🔀 순서나 글자 모양만 바뀜")
+    return result
+
+
 def describe(target, all_series=None):
     """대기 모음집 하나의 변경 내용 (문장 목록). 기준을 못 가져오면 그 사실을 적는다."""
     all_series = all_series or model.load_all()
@@ -288,7 +330,9 @@ def describe(target, all_series=None):
         base = load_base(target)
     except Exception as e:  # noqa: BLE001
         return [f"(지금 올라간 글을 가져오지 못해 비교하지 못했어요: {e})"]
-    if target.kind == "lineup":
+    if target.kind == "versions":
+        changes = versions_changes(base, target.body, all_series)
+    elif target.kind == "lineup":
         changes = lineup_changes(base, target.body, all_series)
     elif target.kind == "html":
         changes = series_changes(base, target.body, titles, collections)

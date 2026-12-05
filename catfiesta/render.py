@@ -217,6 +217,32 @@ def lineup_target(all_series):
     return Target(key="lineup", kind="lineup", url=LINEUP_URL, label="초본/4진 라인업 메모", body="".join(parts))
 
 
+def _version_key(version):
+    return tuple(int(x) if x.isdigit() else 0 for x in str(version).split("."))
+
+
+def versions_target(all_series):
+    """버전별 초/4 업데이트 목록 글: 버전마다 '• 이름 (종류)', 큰 버전(12, 13, ...)이 바뀔 때 구분선.
+    같은 버전 안은 시리즈·캐릭터 순서. 큰 버전마다 X.0 줄은 비어 있어도 적는다."""
+    from .config import VERSIONS_URL
+    by_version = {}
+    for series in all_series:
+        for c in series.characters:
+            for u in c.upgrades:
+                by_version.setdefault(u.version, []).append(f"• {c.dc_name} ({u.kind})")
+    majors = sorted({_version_key(v)[0] for v in by_version})
+    for m in majors:
+        by_version.setdefault(f"{m}.0", [])
+    groups = []
+    for m in majors:
+        chunk = []
+        for v in sorted((v for v in by_version if _version_key(v)[0] == m), key=_version_key):
+            chunk.append(f"<br><div>{escape(v)}</div>" + "".join(f"<div>{escape(line)}</div>" for line in by_version[v]))
+        groups.append("".join(chunk))
+    body = "<br><div>─────</div>".join(groups)
+    return Target(key="versions", kind="versions", url=VERSIONS_URL, label="버전별 초/4 업데이트 목록", body=body)
+
+
 def all_targets(all_series, form_counts):
     targets = []
     for series in all_series:
@@ -228,4 +254,5 @@ def all_targets(all_series, form_counts):
             if target:
                 targets.append(target)
     targets.append(lineup_target(all_series))
+    targets.append(versions_target(all_series))
     return targets
