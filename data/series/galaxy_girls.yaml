@@ -72,6 +72,7 @@ characters:
   - {kind: 추가 초본, version: '15.7'}
 - name: 칼리파
   unit: 159
+  collection: https://m.dcinside.com/board/yavetwarch/1544833
   upgrades:
   - {kind: 4진, version: '16.0'}
   posts:
@@ -85,6 +86,11 @@ characters:
     title: 60렙 칼리파 '3진' 리뷰
     author: 돈까스먹으실(laughing9073)
     date: '2026-12-01'
+  - url: https://m.dcinside.com/board/yavetwarch/1539536
+    growth: 4진
+    title: 얼티밋XX칼리파 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-11-15'
 - name: 시시루&코마리
   unit: 351
   collection: https://m.dcinside.com/board/yavetwarch/1196061
