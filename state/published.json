@@ -15,6 +15,10 @@
   "digest": "056772bfb1cb93fc",
   "url": "https://m.dcinside.com/board/yavetwarch/1420112"
  },
+ "character:dark_heroes:194": {
+  "digest": "2a1a7992843defae",
+  "url": "https://m.dcinside.com/board/yavetwarch/1544831"
+ },
  "character:dark_heroes:212": {
   "digest": "585d1a233a659ea6",
   "url": "https://m.dcinside.com/board/yavetwarch/1199696"
@@ -63,9 +67,17 @@
   "digest": "27f7cd15ac400a77",
   "url": "https://m.dcinside.com/board/yavetwarch/1233889"
  },
+ "series:basarazu": {
+  "digest": "df9ce92042e80734",
+  "url": "https://m.dcinside.com/board/yavetwarch/1338535"
+ },
  "series:busters_fiesta": {
   "digest": "441e0a3c12d9ff8b",
   "url": "https://m.dcinside.com/board/yavetwarch/1169943"
+ },
+ "series:dark_heroes": {
+  "digest": "3f38b14a460892d5",
+  "url": "https://m.dcinside.com/board/yavetwarch/1338538"
  },
  "series:dragon_emperors": {
   "digest": "d068ec55fa5e4dbe",
