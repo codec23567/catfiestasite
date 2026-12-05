@@ -51,6 +51,55 @@
     background: #1a1a1a;
     border-color: #4a4d56;
   }
+  .tile {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tile .count {
+    font-size: 0.75rem;
+    font-weight: normal;
+    color: #8a8da0;
+  }
+  h2 {
+    margin: 36px 0 12px;
+    font-size: 1.05rem;
+    color: #cfd2e0;
+    border-bottom: 1px solid #2a2d36;
+    padding-bottom: 6px;
+  }
+  .recent {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .recent li {
+    padding: 8px 2px;
+    border-bottom: 1px solid #1f222a;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .recent a {
+    color: #9ec5ff;
+    text-decoration: none;
+  }
+  .recent a:hover {
+    text-decoration: underline;
+  }
+  .recent .meta {
+    color: #8a8da0;
+    font-size: 0.8rem;
+  }
+  .g {
+    display: inline-block;
+    min-width: 2.6em;
+    padding: 0 5px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: #2a2f3d;
+    color: #cfd2e0;
+    font-size: 0.72rem;
+    text-align: center;
+  }
   @media (max-width: 480px) {
     .grid {
       grid-template-columns: repeat(2, 1fr);
@@ -66,23 +115,47 @@
 
 <main>
   <div class="grid">
-    <a class="tile" href="categories/dynamites.html">다군</a>
-    <a class="tile" href="categories/basarazu.html">바사</a>
-    <a class="tile" href="categories/galaxy_girls.html">갤걸</a>
-    <a class="tile" href="categories/dragon_emperors.html">드엠</a>
-    <a class="tile" href="categories/ultra_souls.html">울소</a>
-    <a class="tile" href="categories/dark_heroes.html">닼히</a>
-    <a class="tile" href="categories/gods.html">갓즈</a>
-    <a class="tile" href="categories/iron_wars.html">아워즈</a>
-    <a class="tile" href="categories/pixies.html">픽시즈</a>
-    <a class="tile" href="categories/girls_monsters.html">걸몬</a>
-    <a class="tile" href="categories/luga_family.html">루가</a>
-    <a class="tile" href="categories/busters_fiesta.html">바스인축</a>
-    <a class="tile" href="categories/season.html">계절</a>
-    <a class="tile" href="categories/cat_fiesta.html">고축</a>
-    <a class="tile" href="categories/legend.html">레레</a>
-    <a class="tile" href="categories/collaboration.html">콜라보</a>
+    <a class="tile" href="categories/dynamites.html">다군<span class="count">리뷰 15</span></a>
+    <a class="tile" href="categories/basarazu.html">바사<span class="count">리뷰 21</span></a>
+    <a class="tile" href="categories/galaxy_girls.html">갤걸<span class="count">리뷰 21</span></a>
+    <a class="tile" href="categories/dragon_emperors.html">드엠<span class="count">리뷰 16</span></a>
+    <a class="tile" href="categories/ultra_souls.html">울소<span class="count">리뷰 10</span></a>
+    <a class="tile" href="categories/dark_heroes.html">닼히<span class="count">리뷰 27</span></a>
+    <a class="tile" href="categories/gods.html">갓즈<span class="count">리뷰 21</span></a>
+    <a class="tile" href="categories/iron_wars.html">아워즈<span class="count">리뷰 14</span></a>
+    <a class="tile" href="categories/pixies.html">픽시즈<span class="count">리뷰 10</span></a>
+    <a class="tile" href="categories/girls_monsters.html">걸몬<span class="count">리뷰 11</span></a>
+    <a class="tile" href="categories/luga_family.html">루가<span class="count">리뷰 7</span></a>
+    <a class="tile" href="categories/busters_fiesta.html">바스인축<span class="count">리뷰 15</span></a>
+    <a class="tile" href="categories/season.html">계절<span class="count">리뷰 12</span></a>
+    <a class="tile" href="categories/cat_fiesta.html">고축<span class="count">리뷰 18</span></a>
+    <a class="tile" href="categories/legend.html">레레<span class="count">리뷰 13</span></a>
+    <a class="tile" href="categories/collaboration.html">콜라보<span class="count">리뷰 0</span></a>
   </div>
+
+  <h2>최근 리뷰</h2>
+  <ul class="recent">
+    <li><span class="g">본능</span><a href="https://m.dcinside.com/board/yavetwarch/1543949" target="_blank" rel="noopener">60렙 칼리파 &#x27;3진&#x27; 리뷰</a><div class="meta">갤걸 · 칼리파 · 돈까스먹으실 · 2026-12-01</div></li>
+    <li><span class="g">4진</span><a href="https://m.dcinside.com/board/yavetwarch/1539536" target="_blank" rel="noopener">얼티밋XX칼리파 리뷰</a><div class="meta">갤걸 · 칼리파 · ㅇㅇ · 2026-11-15</div></li>
+    <li><span class="g">2진</span><a href="https://m.dcinside.com/board/yavetwarch/1539185" target="_blank" rel="noopener">메가 샤크 VS 흰 토끼 리뷰</a><div class="meta">울소 · 흰토끼 · ㅇㅇ · 2026-11-14</div></li>
+    <li><span class="g">3진</span><a href="https://m.dcinside.com/board/yavetwarch/1533441" target="_blank" rel="noopener">아무도 안궁금한 지략의 알1리칸토 리뷰</a><div class="meta">바사 · 알리칸토 · 쌀국수 · 2026-10-29</div></li>
+    <li><span class="g">4진</span><a href="https://m.dcinside.com/board/yavetwarch/1533271" target="_blank" rel="noopener">피카츄 4진은 얼마나 좋을까?</a><div class="meta">픽시즈 · 볼트 · 하하푸 · 2026-10-28</div></li>
+    <li><span class="g">초본</span><a href="https://m.dcinside.com/board/yavetwarch/1533008" target="_blank" rel="noopener">오시발딘새끼 리뷰</a><div class="meta">바사 · 오딘 · 내가세상에서제일운없다 · 2026-10-27</div></li>
+    <li><span class="g">본능</span><a href="https://m.dcinside.com/board/yavetwarch/1529730" target="_blank" rel="noopener">풀본능 아틀란티스 리뷰</a><div class="meta">아워즈 · 아틀란티스 · 잇&#x27; · 2026-10-18</div></li>
+    <li><span class="g">초본</span><a href="https://m.dcinside.com/board/yavetwarch/1529691" target="_blank" rel="noopener">초본 아마테라스 리뷰</a><div class="meta">갓즈 · 아마테라스 · ㅇㅇ · 2026-10-18</div></li>
+    <li><span class="g">4진</span><a href="https://m.dcinside.com/board/yavetwarch/1529647" target="_blank" rel="noopener">풀본 4진 에어린 후기</a><div class="meta">픽시즈 · 에어리 · ㅇㅇ · 2026-10-18</div></li>
+    <li><span class="g">초본</span><a href="https://m.dcinside.com/board/yavetwarch/1529623" target="_blank" rel="noopener">초본 사키에 대해 알아보자</a><div class="meta">닼히 · 사키 · 아시는루가 · 2026-10-18</div></li>
+    <li><span class="g">3진</span><a href="https://m.dcinside.com/board/yavetwarch/1529617" target="_blank" rel="noopener">10라인의 희망이었던 썬더잭에 대해 알아보자</a><div class="meta">닼히 · 썬더잭 · 코레고스자리 · 2026-10-18</div></li>
+    <li><span class="g">2진</span><a href="https://m.dcinside.com/board/yavetwarch/1529597" target="_blank" rel="noopener">인기 축제의 시조, 소녀 고양이 발키리 리뷰</a><div class="meta">바스인축 · 꼬마 발키리 · ㅇㅇ · 2026-10-18</div></li>
+    <li><span class="g">3진</span><a href="https://m.dcinside.com/board/yavetwarch/1529569" target="_blank" rel="noopener">3진 텐구 리뷰</a><div class="meta">다군 · 텐구 · 리볼버 · 2026-10-18</div></li>
+    <li><span class="g">초본</span><a href="https://m.dcinside.com/board/yavetwarch/1529560" target="_blank" rel="noopener">갤에서 하나도 안보이는 하늘나리 초본 리뷰</a><div class="meta">걸몬 · 하늘나리 · ㅇㅇ · 2026-10-18</div></li>
+    <li><span class="g">2진</span><a href="https://m.dcinside.com/board/yavetwarch/1529551" target="_blank" rel="noopener">폭룡기 볼네이도 추가리뷰(렙업, 장문)</a><div class="meta">드엠 · 볼네이도 · Junkbig · 2026-10-18</div></li>
+    <li><span class="g">초본</span><a href="https://m.dcinside.com/board/yavetwarch/1529547" target="_blank" rel="noopener">초본 아키라 리뷰</a><div class="meta">닼히 · 아키라 · 만도우사 · 2026-10-18</div></li>
+    <li><span class="g">2진</span><a href="https://m.dcinside.com/board/yavetwarch/1529537" target="_blank" rel="noopener">냥최미 시사이드 페가사 리뷰</a><div class="meta">계절 · 시사이드 페가사 · 형아더세게 · 2026-10-18</div></li>
+    <li><span class="g">2진</span><a href="https://m.dcinside.com/board/yavetwarch/1529533" target="_blank" rel="noopener">축복의 신 크로노스 리뷰</a><div class="meta">계절 · 축복의 신 크로노스 · ㅇㅇ · 2026-10-18</div></li>
+    <li><span class="g">3진</span><a href="https://m.dcinside.com/board/yavetwarch/1529508" target="_blank" rel="noopener">노올랍게도 리뷰가 없는 엄동 3진 리뷰(장문)</a><div class="meta">울소 · 엄지 동자 · 쌀국수 · 2026-10-18</div></li>
+    <li><span class="g">2진</span><a href="https://m.dcinside.com/board/yavetwarch/1529360" target="_blank" rel="noopener">개추가 2개인 개추녀 단 리뷰</a><div class="meta">다군 · 아카네 · 캐모마일 · 2026-10-18</div></li>
+  </ul>
 </main>
 
 </body>

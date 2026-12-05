@@ -32,7 +32,7 @@ import discord
 from discord import app_commands
 from discord.ext import tasks
 
-from . import forms, gitsync, growth, model, service
+from . import forms, gitsync, growth, model, service, site
 
 log = logging.getLogger("catfiesta.bot")
 
@@ -367,6 +367,10 @@ class Bot(discord.Client):
                 reasons = list(dict.fromkeys(changes))
                 changes.clear()
                 message = reasons[0] if len(reasons) == 1 else f"봇 변경 {len(reasons)}건: " + "; ".join(reasons)
+                try:
+                    await run(site.build, False, lambda *_: None)   # 캐릭터 사이트도 같이 갱신
+                except Exception:  # noqa: BLE001 - 사이트 실패가 데이터 저장을 막지 않게
+                    log.exception("사이트 갱신 실패")
                 await run(gitsync.commit_and_push, message[:200], log.info)
             elif self._ticks % PULL_EVERY == 0 and not publish_lock.locked():
                 await run(gitsync.pull, log.info)

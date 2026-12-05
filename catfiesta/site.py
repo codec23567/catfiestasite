@@ -1,6 +1,7 @@
 """data/ 로 캐릭터 사이트(index.html, categories/*.html)와 upgrades_by_series.txt 를 만든다.
 
-HTML 모양은 예전 build_site.py 와 같다.
+캐릭터 카드마다 진화 사진, 강화 기록, 리뷰 글(육성도·제목·작성자·날짜), 캐릭터 모음집 링크.
+첫 화면에는 시리즈 타일(리뷰 수)과 최근 리뷰.
 """
 
 import html
@@ -12,6 +13,8 @@ from .config import SITE_DIR, UPGRADES_BY_SERIES
 # ============================================================
 # HTML 생성
 # ============================================================
+
+RECENT_COUNT = 20   # 첫 화면 '최근 리뷰' 개수
 
 FONT = '-apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
 
@@ -60,6 +63,55 @@ INDEX_CSS = f"""  body {{
   .tile:hover {{
     background: #1a1a1a;
     border-color: #4a4d56;
+  }}
+  .tile {{
+    flex-direction: column;
+    gap: 4px;
+  }}
+  .tile .count {{
+    font-size: 0.75rem;
+    font-weight: normal;
+    color: #8a8da0;
+  }}
+  h2 {{
+    margin: 36px 0 12px;
+    font-size: 1.05rem;
+    color: #cfd2e0;
+    border-bottom: 1px solid #2a2d36;
+    padding-bottom: 6px;
+  }}
+  .recent {{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }}
+  .recent li {{
+    padding: 8px 2px;
+    border-bottom: 1px solid #1f222a;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }}
+  .recent a {{
+    color: #9ec5ff;
+    text-decoration: none;
+  }}
+  .recent a:hover {{
+    text-decoration: underline;
+  }}
+  .recent .meta {{
+    color: #8a8da0;
+    font-size: 0.8rem;
+  }}
+  .g {{
+    display: inline-block;
+    min-width: 2.6em;
+    padding: 0 5px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: #2a2f3d;
+    color: #cfd2e0;
+    font-size: 0.72rem;
+    text-align: center;
   }}
   @media (max-width: 480px) {{
     .grid {{
@@ -171,6 +223,58 @@ CATEGORY_CSS = f"""  body {{
     .pair {{
       grid-template-columns: 1fr;
     }}
+  }}
+  header .coll {{
+    margin-left: auto;
+    color: #9ec5ff;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }}
+  .card .upg {{
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: #e0b86a;
+  }}
+  .reviews {{
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 6px 0 0;
+    border-top: 1px solid #2a2d36;
+    text-align: left;
+  }}
+  .reviews li {{
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin: 0 0 6px;
+  }}
+  .reviews a, .card .coll {{
+    color: #9ec5ff;
+    text-decoration: none;
+  }}
+  .reviews a:hover, .card .coll:hover, header .coll:hover {{
+    text-decoration: underline;
+  }}
+  .reviews .meta {{
+    color: #8a8da0;
+    font-size: 0.7rem;
+    padding-left: 2px;
+  }}
+  .card .coll {{
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    text-align: right;
+  }}
+  .g {{
+    display: inline-block;
+    min-width: 2.6em;
+    padding: 0 5px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: #2a2f3d;
+    color: #cfd2e0;
+    font-size: 0.7rem;
+    text-align: center;
   }}"""
 
 
@@ -199,11 +303,25 @@ def page(title, css, body, lang_title=None):
 
 
 
-def build_index(pages):
+def build_index(pages, recent=()):
     tiles = "\n".join(
-        f'    <a class="tile" href="categories/{p["slug"]}.html">{esc(p["label"])}</a>'
+        f'    <a class="tile" href="categories/{p["slug"]}.html">{esc(p["label"])}'
+        f'<span class="count">리뷰 {p["reviews"]}</span></a>'
         for p in pages
     )
+    recent_html = ""
+    if recent:
+        items = "\n".join(
+            f'    <li>{_badge(post.growth)}<a href="{esc(post.url)}" target="_blank" rel="noopener">{esc(post.title or post.url)}</a>'
+            f'<div class="meta">{esc(series.label)} · {esc(character.name)} · {esc(_nick(post.author))} · {esc(post.date)}</div></li>'
+            for series, character, post in recent
+        )
+        recent_html = f"""
+
+  <h2>최근 리뷰</h2>
+  <ul class="recent">
+{items}
+  </ul>"""
 
     body = f"""<header>
   <a class="home-btn" href="index.html">catfiesta</a>
@@ -212,13 +330,42 @@ def build_index(pages):
 <main>
   <div class="grid">
 {tiles}
-  </div>
+  </div>{recent_html}
 </main>"""
 
     return page("catfiesta", INDEX_CSS, body)
 
 
-def render_card(name, urls, indent="    "):
+def _nick(author):
+    """'닉(아이디)' -> '닉'."""
+    author = author or ""
+    return author.split("(")[0].strip() or author
+
+
+def _badge(growth_value):
+    return f'<span class="g">{esc(growth_value)}</span>' if growth_value else ""
+
+
+def render_info(info, indent):
+    """카드 아래: 강화 기록, 리뷰 글 목록, 캐릭터 모음집 링크."""
+    if not info:
+        return ""
+    out = []
+    if info.get("upgrades"):
+        out.append(f'{indent}  <div class="upg">{esc(info["upgrades"])}</div>')
+    if info.get("posts"):
+        lis = "\n".join(
+            f'{indent}    <li>{_badge(p.growth)}<a href="{esc(p.url)}" target="_blank" rel="noopener">{esc(p.title or p.url)}</a>'
+            f'<div class="meta">{esc(_nick(p.author))} · {esc(p.date)}</div></li>'
+            for p in info["posts"]
+        )
+        out.append(f'{indent}  <ul class="reviews">\n{lis}\n{indent}  </ul>')
+    if info.get("collection"):
+        out.append(f'{indent}  <a class="coll" href="{esc(info["collection"])}" target="_blank" rel="noopener">캐릭터 모음집 ↗</a>')
+    return "\n" + "\n".join(out) if out else ""
+
+
+def render_card(name, urls, info=None, indent="    "):
     imgs = "\n".join(
         f'{indent}    <img src="{esc(url)}" alt="{esc(name)}" loading="lazy">'
         for url in urls
@@ -227,14 +374,15 @@ def render_card(name, urls, indent="    "):
     return (
         f'{indent}<div class="card">\n'
         f'{indent}  <div class="name">{esc(name)}</div>\n'
-        f'{indent}  <div class="forms">\n{imgs}\n{indent}  </div>\n'
+        f'{indent}  <div class="forms">\n{imgs}\n{indent}  </div>'
+        f'{render_info(info, indent)}\n'
         f'{indent}</div>'
     )
 
 
 def render_pair(left, right):
     slots = [
-        render_card(*side, "      ") if side else '      <div class="slot"></div>'
+        render_card(*side, indent="      ") if side else '      <div class="slot"></div>'
         for side in (left, right)
     ]
     return '    <div class="pair">\n' + "\n".join(slots) + "\n    </div>"
@@ -259,7 +407,7 @@ def render_items(items):
     )
 
 
-def build_category(label, sections):
+def build_category(label, sections, collection=""):
     if sections:
         parts = []
         has_pairs = False
@@ -277,9 +425,13 @@ def build_category(label, sections):
   <p>(내용 준비 중)</p>
 </main>"""
 
+    coll_link = (
+        f'\n  <a class="coll" href="{esc(collection)}" target="_blank" rel="noopener">디시 모음집 ↗</a>'
+        if collection else ""
+    )
     body = f"""<header>
   <a class="home-btn" href="../index.html">◀ catfiesta</a>
-  <h1>{esc(label)}</h1>
+  <h1>{esc(label)}</h1>{coll_link}
 </header>
 
 {main}"""
@@ -301,14 +453,22 @@ def to_pages(all_series, counts):
             title = character.section or None
             if not sections or sections[-1][0] != title:
                 sections.append([title, []])
-            item = (character.name, [forms.image_url(character.unit, i) for i in range(counts.get(character.unit, 0))])
+            info = {
+                "upgrades": ", ".join(f"{u.kind} {u.version}" for u in character.upgrades),
+                "posts": character.live_posts(),
+                "collection": character.collection if len(character.live_posts()) >= 3 else "",
+            }
+            item = (character.name, [forms.image_url(character.unit, i) for i in range(counts.get(character.unit, 0))], info)
             items = sections[-1][1]
             if character.pair and items:
                 left = items.pop()
                 items.append(("pair", left, item))
             else:
                 items.append(item)
-        pages.append({"slug": series.slug, "label": series.label, "sections": sections})
+        pages.append({
+            "slug": series.slug, "label": series.label, "sections": sections, "collection": series.collection,
+            "reviews": sum(len(c.live_posts()) for c in series.characters),
+        })
     return pages
 
 
@@ -351,8 +511,12 @@ def build(refresh_images=False, log=print):
             if not counts.get(c.unit):
                 log(f"[경고] {s.label} {c.name}: 이미지 폴더 {c.unit} 에 이미지가 없습니다")
     pages = to_pages(all_series, counts)
-    write("index.html", build_index(pages))
+    recent = sorted(
+        ((s, c, p) for s in all_series for c in s.characters for p in c.live_posts() if p.date),
+        key=lambda x: (x[2].date, x[2].no), reverse=True,
+    )[:RECENT_COUNT]
+    write("index.html", build_index(pages, recent))
     for p in pages:
-        write(f"categories/{p['slug']}.html", build_category(p["label"], p["sections"]))
+        write(f"categories/{p['slug']}.html", build_category(p["label"], p["sections"], p["collection"]))
     UPGRADES_BY_SERIES.write_text(upgrades_text(all_series), encoding="utf-8")
     log(f"[완료] 사이트 페이지 {len(pages)}개, 캐릭터 {sum(len(s.characters) for s in all_series)}명")
