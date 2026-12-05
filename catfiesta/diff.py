@@ -286,12 +286,12 @@ def lineup_changes(old_body, new_body, all_series=None):
     return result
 
 
-_LINK = re.compile(r"<a [^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", re.S)
+_ANCHOR = re.compile(r"<a [^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", re.S)
 
 
 def _links(body):
     """글 안의 링크 [(주소, 글자)]."""
-    return [(html.unescape(u), html.unescape(re.sub(r"<[^>]+>", "", t)).strip()) for u, t in _LINK.findall(body)]
+    return [(html.unescape(u), html.unescape(re.sub(r"<[^>]+>", "", t)).strip()) for u, t in _ANCHOR.findall(body)]
 
 
 _VERSION = re.compile(r"^\d+\.\d+$")
@@ -336,6 +336,28 @@ def versions_changes(old_body, new_body, all_series=None):
     return result
 
 
+_SERIES_HEAD = re.compile(r'<span style="font-size: ?28px;?">(.*?)</span>\s*<div style="font-size: ?28px;?"><br\s*/?></div>', re.S)
+
+
+def reviews_changes(old_body, new_body, titles, collections, all_series):
+    """리뷰 모음집: 시리즈 머리글 비교 + 캐릭터 줄은 시리즈 모음집과 같은 방식.
+    예전 짧은 이름(베카 등)은 별칭으로 맞춰서 '이름 변경'으로 보여준다."""
+    def heads(body):
+        return [html.unescape(re.sub(r"<[^>]+>", "", h)).strip() for h in _SERIES_HEAD.findall(body)]
+    lines = []
+    old_heads, new_heads = heads(old_body), heads(new_body)
+    if old_heads != new_heads:
+        lines.append(f"✏️ 시리즈 머리글 {' / '.join(old_heads)} → {' / '.join(new_heads)}")
+    canonical = {n.replace(" ", ""): c.dc_name for s in all_series for c in s.characters for n in c.names()}
+    for line in series_changes(_SERIES_HEAD.sub("", old_body), _SERIES_HEAD.sub("", new_body), titles, collections):
+        if line.startswith("✏️ 이름 ") and " → " in line:
+            a, b = line[len("✏️ 이름 "):].split(" → ", 1)
+            if canonical.get(a.replace(" ", "")) == b:
+                line = f"✏️ 이름 {a} → {b} (사이트 이름)"
+        lines.append(line)
+    return lines
+
+
 def describe(target, all_series=None):
     """대기 모음집 하나의 변경 내용 (문장 목록). 기준을 못 가져오면 그 사실을 적는다."""
     all_series = all_series or model.load_all()
@@ -345,7 +367,9 @@ def describe(target, all_series=None):
         base = load_base(target)
     except Exception as e:  # noqa: BLE001
         return [f"(지금 올라간 글을 가져오지 못해 비교하지 못했어요: {e})"]
-    if target.kind == "versions":
+    if target.kind == "reviews":
+        changes = reviews_changes(base, target.body, titles, collections, all_series)
+    elif target.kind == "versions":
         changes = versions_changes(base, target.body, all_series)
     elif target.kind == "lineup":
         changes = lineup_changes(base, target.body, all_series)

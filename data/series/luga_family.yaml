@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: luga_family
 label: 루가
+title: 고양이루가족
 collection: https://m.dcinside.com/board/yavetwarch/1338541
 characters:
 - name: 루가

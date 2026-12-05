@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: iron_wars
 label: 아워즈
+title: 아이언워즈
 collection: https://m.dcinside.com/board/yavetwarch/1338539
 characters:
 - name: 기가파르도

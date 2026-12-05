@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: gods
 label: 갓즈
+title: 기간트제우스
 collection: https://m.dcinside.com/board/yavetwarch/1169935
 characters:
 - name: 제우스

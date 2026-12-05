@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: basarazu
 label: 바사
+title: 초환수바사라즈
 collection: https://m.dcinside.com/board/yavetwarch/1338535
 characters:
 - name: 그리폰

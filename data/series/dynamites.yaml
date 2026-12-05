@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: dynamites
 label: 다군
+title: 다이너마이트군단
 collection: https://m.dcinside.com/board/yavetwarch/1169934
 characters:
 - name: 아이스

@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: busters_fiesta
 label: 바스인축
+title: 바스터즈/인축
 collection: https://m.dcinside.com/board/yavetwarch/1169943
 characters:
 - name: 파이파이

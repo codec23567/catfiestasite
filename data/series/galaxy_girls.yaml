@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: galaxy_girls
 label: 갤걸
+title: 갤럭시걸즈
 collection: https://m.dcinside.com/board/yavetwarch/1338536
 characters:
 - name: 윈디

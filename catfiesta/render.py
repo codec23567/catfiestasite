@@ -218,6 +218,56 @@ def lineup_target(all_series):
     return Target(key="lineup", kind="lineup", url=LINEUP_URL, label="초본/4진 라인업 메모", body="".join(parts))
 
 
+_TOP_GROWTHS = ("초본", "초본a", "4진")
+SERIES_HEADING = ('<br><span style="font-size: 28px;">{}</span>'
+                  '<div style="font-size:28px;"><br></div>')
+
+
+def reviews_target(all_series, form_counts):
+    """초본/4진 리뷰 모음집 글 (예전 시트 수식과 같은 규칙).
+
+    시리즈마다 머리글 <긴 이름> (시리즈 모음집 링크), 그 아래 초본·초본a·4진 리뷰가 있는 캐릭터마다
+    [사진] + [이름 링크]. 사진은 4진 리뷰가 있으면 4진, 아니면 3진.
+    이름 링크: 캐릭터 글이 (육성도 상관없이) 3개 이상이면 캐릭터 모음집,
+    아니면 초본/4진 리뷰가 2개면 '이름1 / 2', 1개면 '이름'.
+    """
+    from .config import REVIEWS_URL
+    parts, warnings, blocked = [], [], False
+    for series in all_series:
+        chunk = []
+        for c in series.characters:
+            top = [p for p in c.live_posts() if p.growth in _TOP_GROWTHS]
+            if not top:
+                continue
+            name = c.dc_name
+            if len(c.live_posts()) >= 3:
+                if c.collection:
+                    inner = _a(c.collection, name)
+                else:
+                    inner = f"<b>{escape(name)}</b> {MISSING_COLLECTION}"
+                    warnings.append(f"{c.name}: 글이 3개 이상이라 캐릭터 모음집 글이 필요해요")
+                    blocked = True
+            elif len(top) == 2:
+                inner = f"{_a(top[0].url, name + '1')} / {_a(top[1].url, '2')}"
+            else:
+                inner = _a(top[0].url, name)
+            count = form_counts.get(c.unit, 0)
+            image = ""
+            if count:
+                image = f'<img src="{image_url(c.unit, collection_form(top[0].growth, count))}">'
+            else:
+                warnings.append(f"{c.name}: 폼 이미지가 없음")
+            chunk.append(f'{image}<br><span style="{LINK_STYLE}">{inner}</span>{SPACER}')
+        if chunk:
+            title = f"<{series.title or series.label}>"
+            head = _a(series.collection, title) if series.collection else f"<b>{escape(title)}</b>"
+            if not series.collection:
+                warnings.append(f"{series.label}: 시리즈 모음집 주소가 없어 머리글에 링크가 없어요")
+            parts.append(SERIES_HEADING.format(head) + "".join(chunk))
+    return Target(key="reviews", kind="reviews", url=REVIEWS_URL, label="초본/4진 리뷰 모음집",
+                  body="".join(parts), warnings=warnings, blocked=blocked)
+
+
 def _version_key(version):
     return tuple(int(x) if x.isdigit() else 0 for x in str(version).split("."))
 
@@ -256,4 +306,5 @@ def all_targets(all_series, form_counts):
                 targets.append(target)
     targets.append(lineup_target(all_series))
     targets.append(versions_target(all_series))
+    targets.append(reviews_target(all_series, form_counts))
     return targets

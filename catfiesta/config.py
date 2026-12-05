@@ -22,6 +22,8 @@ LINEUP_TOP_LINKS = [
     ("https://m.dcinside.com/board/yavetwarch/1537021", "4진, 초본 라인업 정리글2 갓즈~바스터즈 (16.0)"),
 ]
 LINEUP_BOTTOM_LINK = ("https://m.dcinside.com/board/yavetwarch/1499797", "버전별 초/4 업데이트 목록")
+# 초본/4진 리뷰 모음집 글 (초본·초본a·4진 리뷰만 시리즈별로)
+REVIEWS_URL = "https://m.dcinside.com/board/yavetwarch/1397406"
 # 버전별 초/4 업데이트 목록 글 (강화 기록으로 자동 작성)
 VERSIONS_URL = LINEUP_BOTTOM_LINK[0]
 UPGRADES_BY_SERIES = UPGRADES_DIR / "by_series.txt"     # 시리즈별 강화 기록

@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: girls_monsters
 label: 걸몬
+title: 걸즈몬스터즈
 collection: https://m.dcinside.com/board/yavetwarch/1338542
 characters:
 - name: 하늘나리

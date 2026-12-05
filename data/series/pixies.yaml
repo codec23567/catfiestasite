@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: pixies
 label: 픽시즈
+title: 엘레멘탈픽시즈
 collection: https://m.dcinside.com/board/yavetwarch/1338540
 characters:
 - name: 메라란

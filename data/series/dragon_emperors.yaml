@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: dragon_emperors
 label: 드엠
+title: 드래곤엠페러스
 collection: https://m.dcinside.com/board/yavetwarch/1169951
 characters:
 - name: 성룡
