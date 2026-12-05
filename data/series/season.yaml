@@ -2,6 +2,7 @@
 # title/author/date/deleted 는 크롤러가 채운다.
 slug: season
 label: 계절
+collection: https://m.dcinside.com/board/yavetwarch/1169937
 characters:
 - name: 사랑의 여신 쇼콜라디테
   unit: 587
