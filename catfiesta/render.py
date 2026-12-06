@@ -172,6 +172,18 @@ def collection_html(character, form_counts=None):
     """
     count = (form_counts or {}).get(character.unit, 0)
     parts = []
+    if character.collection_plain:
+        # 단순 양식: 사진 하나(collection_image 또는 첫 글 육성도) + 글 목록 (데이터 순서 그대로, 소제목 없음)
+        posts = [p for p in character.posts if not p.deleted]
+        first = character.collection_image or (posts[0].growth if posts else "")
+        if count:
+            parts.append(IMAGE.format(image_url(character.unit, collection_form(first, count))))
+        for post in posts:
+            parts.append(TITLE.format(url=escape(post.url, quote=True), title=escape(post.title or post.url)))
+            parts.append(PLAIN.format(escape(post.author or "작성자 정보 없음")))
+            parts.append(PLAIN.format(escape(post.display_date or "날짜 정보 없음")))
+            parts.append(BLANK)
+        return "".join(parts)
     current = None
     current_form = None
     for post in character.live_posts():

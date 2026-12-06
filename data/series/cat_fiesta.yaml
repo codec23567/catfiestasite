@@ -117,6 +117,8 @@ characters:
 - name: 루노
   unit: 837
   collection: https://m.dcinside.com/board/yavetwarch/1397911
+  collection_plain: true
+  collection_image: 2진
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1362357
     growth: 2진
@@ -124,7 +126,7 @@ characters:
     author: ㅇㅇ(contract6545)
     date: '2026-01-14'
   - url: https://m.dcinside.com/board/yavetwarch/1381676
-    growth: 1진
+    growth: 2진
     title: 약속된 승리의 정령싸게 루노를 알아보자(1진)
     author: 캐모마일(sentence6823)
     date: '2026-02-21'

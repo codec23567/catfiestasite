@@ -81,6 +81,8 @@ class Character:
     posts: list = field(default_factory=list)
     post_name: str = ""       # 디시 글에만 다르게 쓸 이름 (금칙어 피하기 등). 비면 name
     max_growth: str = ""      # 강화 전 최고 단계 (2진/3진/본능). 비면 폼 사진 개수로 (3장 이상이면 3진)
+    collection_plain: bool = False   # 캐릭터 모음집을 단순 양식으로: '이름(육성도)' 줄 없이, 글은 데이터 순서 그대로
+    collection_image: str = ""       # 캐릭터 모음집 맨 위 사진을 이 육성도 사진 하나로 고정 (예: 2진)
 
     @property
     def dc_name(self):
@@ -119,6 +121,10 @@ class Character:
             data["collection"] = self.collection
         if self.max_growth:
             data["max_growth"] = self.max_growth
+        if self.collection_plain:
+            data["collection_plain"] = True
+        if self.collection_image:
+            data["collection_image"] = self.collection_image
         if self.upgrades:
             data["upgrades"] = [{"kind": u.kind, "version": u.version} for u in self.upgrades]
         if self.posts:
@@ -136,6 +142,8 @@ class Character:
             pair=bool(data.get("pair", False)),
             collection=dcurl.canonical(data["collection"]) if data.get("collection") else "",
             max_growth=str(data.get("max_growth", "") or ""),
+            collection_plain=bool(data.get("collection_plain", False)),
+            collection_image=growth.normalize(data.get("collection_image", "")),
             upgrades=[Upgrade(str(u["kind"]), str(u["version"])) for u in data.get("upgrades", []) or []],
             posts=[Post.from_dict(p) for p in data.get("posts", []) or []],
         )
