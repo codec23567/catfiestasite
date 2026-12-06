@@ -36,7 +36,7 @@ import discord
 from discord import app_commands
 from discord.ext import tasks
 
-from . import forms, gitsync, growth, model, service, site
+from . import forms, gitsync, growth, model, nyankodb, service, site
 
 log = logging.getLogger("catfiesta.bot")
 
@@ -332,9 +332,10 @@ class VersionModal(discord.ui.Modal):
 class UpgradeKindView(discord.ui.View):
     """새로 받은 육성도 고르기: 지금 최고 육성도의 다음 단계만 (2진->3진, 3진->본능, 본능->초본·4진, 초본->초본a).
     초본·초본a·4진은 버전 입력 창, 3진·본능은 바로 기록."""
-    def __init__(self, owner_id, series_slug, character_name, next_growths):
+    def __init__(self, owner_id, series_slug, character_name, next_growths, db_info=None):
         super().__init__(timeout=VIEW_TIMEOUT)
         self.owner_id = owner_id
+        self.db_info = db_info
         for value in next_growths:
             button = discord.ui.Button(label=value, style=discord.ButtonStyle.primary)
             button.callback = partial(self.pick, series_slug, character_name, value)
@@ -347,6 +348,26 @@ class UpgradeKindView(discord.ui.View):
         return interaction.user.id == self.owner_id
 
     async def pick(self, series_slug, character_name, value, interaction):
+        """DB 에 없는 육성도면 한 번 더 확인."""
+        if self.db_info and not nyankodb.has(self.db_info, value):
+            confirm = discord.ui.View(timeout=VIEW_TIMEOUT)
+            yes = discord.ui.Button(label=f"그래도 {value} 기록", style=discord.ButtonStyle.danger)
+            yes.callback = partial(self.record, series_slug, character_name, value)
+            no = discord.ui.Button(label="취소", style=discord.ButtonStyle.secondary)
+
+            async def cancel(i):
+                await i.response.edit_message(content="취소했어요", view=None)
+            no.callback = cancel
+            confirm.add_item(yes)
+            confirm.add_item(no)
+            confirm.interaction_check = self.interaction_check
+            await interaction.response.send_message(
+                f"⚠️ nyankodb 에는 {character_name} 의 {value} 가 없어요 ({nyankodb.describe(self.db_info)}).\n"
+                "DB 가 아직 반영 안 했을 수도 있어요. 그래도 기록할까요?", view=confirm)
+            return
+        await self.record(series_slug, character_name, value, interaction)
+
+    async def record(self, series_slug, character_name, value, interaction):
         if value in service.NEEDS_VERSION:
             await interaction.response.send_modal(VersionModal(series_slug, character_name, value))
             return
@@ -377,8 +398,14 @@ async def ask_new_growth(interaction, owner_id, series_slug, character_name, int
     upgrades = ", ".join(f"{u.version} {u.kind}" for u in character.upgrades)
     text = (intro + f"**{character.name}** (번호 {character.unit}) 지금 최고 육성도: **{top}**"
             + (f" (강화: {upgrades})" if upgrades else ""))
+    try:
+        db_info = await run(nyankodb.fetch, character.unit)
+        text += f"\n📚 DB: {nyankodb.describe(db_info)}"
+    except Exception as e:  # noqa: BLE001
+        db_info = None
+        text += f"\n📚 DB 확인 실패 ({str(e)[:80]})"
     text += ("\n👇 새로 받은 육성도를 고르세요" if nexts else "\n더 받을 육성도가 없어요 (사진만 다시 확인할 수 있어요)")
-    await interaction.followup.send(text, view=UpgradeKindView(owner_id, series_slug, character.name, nexts))
+    await interaction.followup.send(text, view=UpgradeKindView(owner_id, series_slug, character.name, nexts, db_info))
 
 
 class PublishView(discord.ui.View):
@@ -540,10 +567,18 @@ class Bot(discord.Client):
         if result["failed"]:
             lines.append(f"⚠️ 확인 실패 {len(result['failed'])}개 (내일 다시 시도해요)")
         lines += await refresh_link_titles()
+        db_note = ""
+        try:
+            db_lines, db_ongoing = await run(service.check_db, log.info)
+            lines += db_lines
+            if db_ongoing:
+                db_note = f", DB와 다른 캐릭터 {db_ongoing}명 (전에 알린 것)"
+        except Exception as e:  # noqa: BLE001
+            lines.append(f"⚠️ DB 육성도 확인 실패: {e}")
         pending = await run(service.targets)
         if (result["deleted"] or any(l.startswith("🔗") for l in lines)) and pending:
             lines.append(await run(pending_summary))
-        summary = f"{result['checked']}개 확인, 바뀐 글 {result['changed']}개"
+        summary = f"{result['checked']}개 확인, 바뀐 글 {result['changed']}개{db_note}"
         if lines:
             await self.notify(f"🌅 매일 점검 ({summary})\n" + "\n\n".join(lines))
         else:

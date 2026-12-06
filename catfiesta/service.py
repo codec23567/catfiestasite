@@ -4,8 +4,8 @@ import json
 import re
 from dataclasses import dataclass
 
-from . import crawl, dcurl, forms, growth, livecheck, model, render
-from .config import PREVIEW_DIR, PUBLISHED_FILE
+from . import crawl, dcurl, forms, growth, livecheck, model, nyankodb, render
+from .config import PREVIEW_DIR, PUBLISHED_FILE, STATE_DIR
 
 
 # ------------------------------------------------------------
@@ -448,3 +448,24 @@ def character_report(series_slug, character_name):
     if not character.posts:
         lines.append("등록된 글 없음")
     return "\n".join(lines)
+
+
+DB_DIFFS_FILE = STATE_DIR / "db_diffs.json"   # 이미 알린 DB 와 다른 육성도
+
+
+def check_db(log=print):
+    """매일 점검: 모든 캐릭터 육성도를 nyankodb 와 비교. 자동으로 바꾸지는 않는다.
+    (새로 생긴 차이 알림 줄들, 전에 알렸고 아직 남은 차이 수)."""
+    all_series = model.load_all()
+    counts = forms.ensure([c.unit for s in all_series for c in s.characters])
+    diffs, failed = nyankodb.compare_all(all_series, counts, log=log)
+    known = set(json.loads(DB_DIFFS_FILE.read_text())) if DB_DIFFS_FILE.exists() else set()
+    new = [text for key, text in diffs if key not in known]
+    DB_DIFFS_FILE.write_text(json.dumps(sorted(k for k, _ in diffs), ensure_ascii=False, indent=1))
+    lines = []
+    if new:
+        lines.append("📚 nyankodb 와 육성도가 달라진 캐릭터 (자동으로 안 바꿔요, 맞으면 /강화추가):\n"
+                     + "\n".join(f"- {t}" for t in new))
+    if failed:
+        lines.append(f"⚠️ DB 확인 실패 {failed}명")
+    return lines, len(diffs) - len(new)
