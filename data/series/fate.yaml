@@ -11,19 +11,29 @@ notes:
 characters:
 - name: 세이버
   unit: 362
+  collection: https://m.dcinside.com/board/yavetwarch/1436152
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/808820
+    growth: 3진
     title: 하늘을 가르는 검  -세이버-
     author: 골덕(munyul)
     date: '2023-01-29'
   - url: https://m.dcinside.com/board/yavetwarch/886533
+    growth: 3진
     title: 세이버 리뷰글
     author: ㅇㅇ(211.250)
     date: '2023-05-01'
-  - url: https://m.dcinside.com/board/yavetwarch/1436152
-    title: 세이버
-    author: ㅇㅇ(circus2354)
+  - url: https://m.dcinside.com/board/yavetwarch/1436118
+    growth: 본능
+    title: 세이버 본능 리뷰(고대종)
+    author: 마녀셀렌(nainiota)
     date: '2026-06-10'
+  - url: https://m.dcinside.com/board/yavetwarch/1479153
+    growth: 본능
+    title: 본능 세이버 리뷰 & 실전
+    author: ㅇㅇ(multiply6799)
+    date: '2026-07-31'
 - name: 진어쌔신
   unit: 865
   posts:
