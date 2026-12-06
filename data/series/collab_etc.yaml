@@ -16,6 +16,7 @@ notes:
 characters:
 - name: 소우마
   unit: 482
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/726494
     title: 콜랍캐 후기 - 행복을 바란 소년 소우마

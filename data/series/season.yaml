@@ -26,6 +26,7 @@ characters:
   unit: 786
 - name: 봄의 사라만다
   unit: 330
+  max_growth: 본능
 - name: 클라운 에그덕
   unit: 331
 - name: 춘룡 카무쿠라
@@ -131,6 +132,7 @@ characters:
   unit: 230
 - name: 고양이 아이스 고스트
   unit: 302
+  max_growth: 본능
 - name: 용기사 스컬 바르스
   unit: 570
   posts:
@@ -151,16 +153,19 @@ characters:
     date: '2025-06-08'
 - name: 스노우맨의 스노우 카이
   unit: 241
+  max_growth: 본능
 - name: 산타의 메리 쿠우
   unit: 242
 - name: 성야의 시스터 갓파
   unit: 243
 - name: 고양이 간호사 캔들
   unit: 310
+  max_growth: 본능
 - name: 겨울 천사 시시루와 코마리
   unit: 526
 - name: 산타 백호
   unit: 584
+  max_growth: 본능
 - name: 사슴뿔 테룬
   unit: 687
 - name: 동장군 미네르바

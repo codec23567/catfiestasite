@@ -16,6 +16,7 @@ characters:
   unit: 119
 - name: 하루슈토
   unit: 185
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/162698
     title: 하루슈토 리뷰
@@ -41,10 +42,12 @@ characters:
     date: '2026-10-18'
 - name: 미세리아
   unit: 345
+  max_growth: 본능
 - name: 토도메키
   unit: 346
 - name: 아이월츠
   unit: 506
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/824307
     title: 아이월츠 성능 소개 및 그래서 뽑아야하는가
