@@ -1,0 +1,35 @@
+# 페이트 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: fate
+label: 페이트
+collection: https://m.dcinside.com/board/yavetwarch/1170058
+group: 콜라보
+banner: '805'
+notes:
+- url: https://m.dcinside.com/board/yavetwarch/802143
+  title: 페이트 울슈레 정리
+characters:
+- name: 세이버
+  unit: 362
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/808820
+    title: 하늘을 가르는 검  -세이버-
+    author: 골덕(munyul)
+    date: '2023-01-29'
+  - url: https://m.dcinside.com/board/yavetwarch/886533
+    title: 세이버 리뷰글
+    author: ㅇㅇ(211.250)
+    date: '2023-05-01'
+  - url: https://m.dcinside.com/board/yavetwarch/1436152
+    title: 세이버
+    author: ㅇㅇ(circus2354)
+    date: '2026-06-10'
+- name: 진어쌔신
+  unit: 865
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1436744
+    title: 진 어새신 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-06-11'
+- name: 마토 사쿠라
+  unit: 456

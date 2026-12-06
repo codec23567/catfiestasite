@@ -1,0 +1,42 @@
+# 메르크스토리아 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: merc_storia
+label: 메르크스토리아
+title: 메르크 스토리아
+collection: https://m.dcinside.com/board/yavetwarch/1170057
+group: 콜라보
+banner: '925'
+notes:
+- url: https://m.dcinside.com/board/yavetwarch/557471
+  title: 메르크 울슈레 짧막 리뷰
+- url: https://m.dcinside.com/board/yavetwarch/1044573
+  title: 메르크 모든 울레 평가
+characters:
+- name: 하루슈토
+  unit: 185
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/162698
+    title: 하루슈토 리뷰
+    author: ㅇㅇ(182.219)
+    date: '2020-03-10'
+- name: 유벤스
+  unit: 187
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/837997
+    title: 돌아오는 메르크 콜라보를 위한 유벤스 성능리뷰
+    author: ㅇㅇ(webui)
+    date: '2023-02-27'
+- name: 아이월츠
+  unit: 506
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/824307
+    title: 아이월츠 성능 소개 및 그래서 뽑아야하는가
+    author: ■x(kkang0854)
+    date: '2023-02-16'
+- name: 타이텐키
+  unit: 768
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1286993
+    title: 메르크 - 타이텐키 리뷰
+    author: ㅇㅇ(whole7001)
+    date: '2025-06-04'

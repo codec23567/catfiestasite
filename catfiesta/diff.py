@@ -7,7 +7,7 @@
 import html
 import re
 
-from . import livecheck, model
+from . import dcurl, livecheck, model
 from .config import STATE_DIR
 
 BASE_DIR = STATE_DIR / "published"
@@ -83,6 +83,8 @@ def _series_entries(body):
         if m := _UNIT.search(img.group(1)):
             unit, form = int(m.group(1)), int(m.group(2))
         links = [(url, html.unescape(text)) for url, text in _LINK.findall(chunk)]
+        if not links and "모음집 링크를 입력해주세요" not in chunk:
+            continue   # 링크 없는 사진 (시리즈 소개 배너 등)
         name = links[0][1] if links else ""
         if len(links) >= 2 and name.endswith("1"):
             name = name[:-1]
@@ -358,6 +360,42 @@ def reviews_changes(old_body, new_body, titles, collections, all_series):
     return lines
 
 
+def _is_post(url):
+    try:
+        dcurl.post_no(url)
+        return True
+    except ValueError:
+        return False
+
+
+def _drop_links(body, post_nos):
+    """정리글처럼 캐릭터가 아닌 링크를 본문에서 지운다 (시리즈 글 비교용)."""
+    if not post_nos:
+        return body
+    pattern = "|".join(str(n) for n in post_nos)
+    return re.sub(rf'<a [^>]*href="[^"]*/(?:{pattern})"[^>]*>.*?</a>', "", body, flags=re.S)
+
+
+def collab_changes(old_body, new_body):
+    """콜라보 리뷰 모음집: 시리즈 링크 추가·삭제·이름 변경, 배너 사진 수."""
+    old, new = _links(old_body), _links(new_body)
+    old_by = {u: t for u, t in old}
+    new_by = {u: t for u, t in new}
+    lines = []
+    for u, t in new:
+        if u not in old_by:
+            lines.append(f"➕ {t}")
+        elif old_by[u] != t:
+            lines.append(f"✏️ {old_by[u]} → {t}")
+    lines += [f"➖ {t}" for u, t in old if u not in new_by]
+    if [u for u, _ in old if u in new_by] != [u for u, _ in new if u in old_by]:
+        lines.append("🔀 순서 바뀜")
+    o, n = _IMG.findall(old_body), _IMG.findall(new_body)
+    if o != n:
+        lines.append(f"🖼️ 배너 사진 바뀜 ({len(o)}장 → {len(n)}장)")
+    return lines
+
+
 def describe(target, all_series=None):
     """대기 모음집 하나의 변경 내용 (문장 목록). 기준을 못 가져오면 그 사실을 적는다."""
     all_series = all_series or model.load_all()
@@ -373,8 +411,17 @@ def describe(target, all_series=None):
         changes = versions_changes(base, target.body, all_series)
     elif target.kind == "lineup":
         changes = lineup_changes(base, target.body, all_series)
+    elif target.kind == "collab":
+        changes = collab_changes(base, target.body)
     elif target.kind == "html":
-        changes = series_changes(base, target.body, titles, collections)
+        series = next((s for s in all_series if f"series:{s.slug}" == target.key), None)
+        notes = {dcurl.post_no(n["url"]): n["title"] for n in (series.notes if series else [])}
+        old_body, new_body = _drop_links(base, notes), _drop_links(target.body, notes)
+        changes = series_changes(old_body, new_body, titles, collections)
+        old_notes = {dcurl.post_no(u) for u, _ in _links(base) if _is_post(u)} & set(notes)
+        for no, title in notes.items():
+            if no not in old_notes:
+                changes.append(f"📎 정리글 추가: {title}")
     else:
         changes = list_changes(base, target.body, titles)
     return changes or ["✏️ 글자 모양만 바뀜 (손으로 넣은 꾸밈이나 디시콘은 사라져요)"]

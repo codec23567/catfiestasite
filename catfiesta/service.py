@@ -263,6 +263,47 @@ def _forms_text(count):
     return "사진 " + "·".join(_FORM_NAMES[i] if i < len(_FORM_NAMES) else f"{i + 1}폼" for i in range(count))
 
 
+def add_series(label, collection_url, banner="", collab=True, title=""):
+    """새 시리즈. 콜라보면 맨 끝(콜라보 리뷰 모음집에도 들어감), 아니면 콜라보 시리즈들 앞에."""
+    import requests
+    from .config import HTTP_TIMEOUT
+    label = str(label).strip()
+    if not label:
+        raise ValueError("이름이 비었어요")
+    url = dcurl.canonical(collection_url) if collection_url else ""
+    banner = str(banner or "").strip()
+    series = model.Series(slug="", label=label, title=str(title or "").strip(), collection=url,
+                          group="콜라보" if collab else "", banner=banner)
+    if banner and not banner.startswith("assets/"):
+        check = requests.head(series.banner_url, timeout=HTTP_TIMEOUT, allow_redirects=True)
+        if check.status_code != 200:
+            raise ValueError(f"배너 사진이 없어요 ({check.status_code}): {series.banner_url}")
+    with model.locked():
+        all_series = model.load_all()
+        for s in all_series:
+            if s.label.replace(" ", "") == label.replace(" ", ""):
+                raise ValueError(f"이미 있는 시리즈예요: {s.label}")
+            if url and s.collection == url:
+                raise ValueError(f"그 글은 이미 {s.label} 시리즈 글이에요")
+        slugs = {s.slug for s in all_series}
+        prefix = "collab" if collab else "series"
+        n = 1
+        while f"{prefix}_{n}" in slugs:
+            n += 1
+        series.slug = f"{prefix}_{n}"
+        model.save(series)
+        order = [s.slug for s in all_series]
+        if collab:
+            order.append(series.slug)
+        else:
+            first_collab = next((i for i, s in enumerate(all_series) if s.group), len(order))
+            order.insert(first_collab, series.slug)
+        model.save_order(order)
+    where = "콜라보 맨 끝 (콜라보 리뷰 모음집에도 들어가요)" if collab else "콜라보 앞"
+    return (f"시리즈 **{label}** 추가 — {where}\n시리즈 글: {url or '없음'}\n배너: {series.banner_url or '없음'}\n"
+            f"이제 /캐릭터추가 로 캐릭터를 넣으세요")
+
+
 def existing_character(name, unit):
     """같은 번호(또는 같은 이름)의 캐릭터가 있으면 (시리즈, 캐릭터). 이름과 번호가 서로 다른 캐릭터를 가리키면 오류."""
     all_series = model.load_all()

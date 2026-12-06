@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메르크스토리아 - catfiesta</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #111318;
+    color: #eaeaf0;
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #2a2d36;
+  }
+  .home-btn {
+    color: #eaeaf0;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 6px 12px;
+    border: 1px solid #3a3d46;
+    border-radius: 8px;
+  }
+  .home-btn:hover {
+    background: #1c1f27;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #cfd2e0;
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+  main.empty {
+    max-width: 700px;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  main p {
+    color: #9a9db0;
+    line-height: 1.6;
+  }
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.1rem;
+    color: #cfd2e0;
+    border-bottom: 1px solid #2a2d36;
+    padding-bottom: 6px;
+  }
+  h2:first-child {
+    margin-top: 0;
+  }
+  .chars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: #1a1d24;
+    border: 1px solid #2a2d36;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .card .name {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #eaeaf0;
+    margin-bottom: 8px;
+    word-break: keep-all;
+  }
+  .forms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+  }
+  .forms img {
+    width: 64px;
+    height: auto;
+    border-top: 2px solid transparent;
+    padding-top: 3px;
+  }
+  .forms img.sel {
+    border-top-color: #ffffff;
+  }
+  main.wide {
+    max-width: 1100px;
+  }
+  .pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 12px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 6px;
+    background: #15181e;
+    border-radius: 12px;
+  }
+  @media (max-width: 560px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }
+  header .coll {
+    margin-left: auto;
+    color: #9ec5ff;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .card .top {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #b8bfcc;
+  }
+  .card .top b {
+    color: #ffffff;
+  }
+  .card .upg {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: #e0b86a;
+  }
+  .reviews {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 6px 0 0;
+    border-top: 1px solid #2a2d36;
+    text-align: left;
+  }
+  .reviews li {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin: 0 0 6px;
+  }
+  .reviews a, .card .coll {
+    color: #9ec5ff;
+    text-decoration: none;
+  }
+  .reviews a:hover, .card .coll:hover, header .coll:hover {
+    text-decoration: underline;
+  }
+  .reviews .meta {
+    color: #8a8da0;
+    font-size: 0.7rem;
+    padding-left: 2px;
+  }
+  .card .coll {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    text-align: right;
+  }
+  .g {
+    display: inline-block;
+    min-width: 2.6em;
+    padding: 0 5px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: #2a2f3d;
+    color: #cfd2e0;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="home-btn" href="../index.html">◀ catfiesta</a>
+  <h1>메르크스토리아</h1>
+  <a class="coll" href="https://m.dcinside.com/board/yavetwarch/1170057" target="_blank" rel="noopener">디시 모음집 ↗</a>
+</header>
+
+<main>
+  <div class="chars">
+    <div class="card">
+      <div class="name">하루슈토</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/185/0.png" alt="하루슈토" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/185/1.png" alt="하루슈토" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/185/2.png" alt="하루슈토" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>3진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/162698" target="_blank" rel="noopener">하루슈토 리뷰</a><div class="meta">ㅇㅇ · 2020-03-10</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">유벤스</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/187/0.png" alt="유벤스" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/187/1.png" alt="유벤스" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/187/2.png" alt="유벤스" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>3진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/837997" target="_blank" rel="noopener">돌아오는 메르크 콜라보를 위한 유벤스 성능리뷰</a><div class="meta">ㅇㅇ · 2023-02-27</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">아이월츠</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/506/0.png" alt="아이월츠" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/506/1.png" alt="아이월츠" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/506/2.png" alt="아이월츠" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>3진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/824307" target="_blank" rel="noopener">아이월츠 성능 소개 및 그래서 뽑아야하는가</a><div class="meta">■x · 2023-02-16</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">타이텐키</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/768/0.png" alt="타이텐키" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/768/1.png" alt="타이텐키" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1286993" target="_blank" rel="noopener">메르크 - 타이텐키 리뷰</a><div class="meta">ㅇㅇ · 2025-06-04</div></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

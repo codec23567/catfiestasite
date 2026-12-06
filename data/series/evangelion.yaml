@@ -1,0 +1,64 @@
+# 에반게리온 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: evangelion
+label: 에반게리온
+collection: https://m.dcinside.com/board/yavetwarch/1170060
+group: 콜라보
+banner: '820'
+characters:
+- name: 0호기
+  unit: 412
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1305648
+    title: 에바 0호기 리뷰
+    author: 청량한리코더(jelebagi0808)
+    date: '2025-07-16'
+- name: 초호기
+  unit: 413
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/690032
+    title: '울레 분석: 에바 초호기편'
+    author: 카라멜콘땅콩(allot)
+    date: '2022-09-19'
+- name: 2호기
+  unit: 414
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/960447
+    title: 65레벨 에바 2호기 리뷰
+    author: Umaster(sinjy1104)
+    date: '2023-08-14'
+- name: 6사도
+  unit: 549
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1204987
+    title: 6사도 리뷰모음
+    author: ㅇㅇ(circus2354)
+    date: '2025-01-09'
+- name: 10사도
+  unit: 550
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/976864
+    title: 귀여운 10사도 리뷰
+    author: ㅇㅇ(3mmo32gk5n4v)
+    date: '2023-09-10'
+- name: 아스카
+  unit: 709
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1197373
+    title: 아스카 리뷰 모음집
+    author: ㅇㅇ(circus2354)
+    date: '2024-12-24'
+- name: 분더
+  unit: 488
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288490
+    title: 분더리뷰모음
+    author: ㅇㅇ(circus2354)
+    date: '2025-06-08'
+- name: 카오루
+  unit: 815
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1350984
+    title: 낙월의 사자 카오루 리뷰
+    author: ㅇㅇ(premonition64)
+    date: '2025-12-09'

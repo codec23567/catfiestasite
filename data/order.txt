@@ -14,4 +14,11 @@ busters_fiesta
 season
 cat_fiesta
 legend
-collaboration
+merc_storia
+fate
+evangelion
+street_fighter
+metal_slug
+baki
+kimetsu
+collab_etc

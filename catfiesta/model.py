@@ -148,6 +148,22 @@ class Series:
     title: str = ""           # 긴 이름
     collection: str = ""      # 시리즈 모음집 게시글
     characters: list = field(default_factory=list)
+    group: str = ""           # "콜라보" 면 콜라보 리뷰 모음집 글에 들어간다
+    banner: str = ""          # 배너 사진: nyankodb 배너 번호(예: 925) 또는 사진 주소 / assets/ 경로
+    intro: list = field(default_factory=list)   # 시리즈 글 맨 위 소개 (배너 사진 + 이 줄들). 비면 소개 없음
+    notes: list = field(default_factory=list)   # 시리즈 글 맨 아래 정리글 [{url, title}]
+
+    @property
+    def banner_url(self):
+        from .config import BANNER_URL, REPO_RAW_URL
+        b = str(self.banner or "").strip()
+        if not b:
+            return ""
+        if b.isdigit():
+            return BANNER_URL.format(n=b)
+        if b.startswith("assets/"):
+            return REPO_RAW_URL.format(path=b)
+        return b
 
     def to_dict(self):
         data = {"slug": self.slug, "label": self.label}
@@ -155,6 +171,14 @@ class Series:
             data["title"] = self.title
         if self.collection:
             data["collection"] = self.collection
+        if self.group:
+            data["group"] = self.group
+        if self.banner:
+            data["banner"] = self.banner
+        if self.intro:
+            data["intro"] = list(self.intro)
+        if self.notes:
+            data["notes"] = [dict(n) for n in self.notes]
         data["characters"] = [c.to_dict() for c in self.characters]
         return data
 
@@ -166,6 +190,10 @@ class Series:
             title=str(data.get("title", "") or ""),
             collection=dcurl.canonical(data["collection"]) if data.get("collection") else "",
             characters=[Character.from_dict(c) for c in data.get("characters", []) or []],
+            group=str(data.get("group", "") or ""),
+            banner=str(data.get("banner", "") or ""),
+            intro=[str(x) for x in data.get("intro", []) or []],
+            notes=[{"url": dcurl.canonical(n["url"]), "title": str(n.get("title", ""))} for n in data.get("notes", []) or []],
         )
 
     def find(self, name):

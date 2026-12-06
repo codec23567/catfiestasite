@@ -1,0 +1,69 @@
+# 귀멸의칼날 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: kimetsu
+label: 귀멸의칼날
+collection: https://m.dcinside.com/board/yavetwarch/1394606
+group: 콜라보
+banner: '1050'
+characters:
+- name: 탄지로
+  unit: 840
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1391882
+    title: 누구보다 빠른 탄지로 리뷰
+    author: 캐모마일(sentence6823)
+    date: '2026-03-13'
+  - url: https://m.dcinside.com/board/yavetwarch/1368014
+    title: 탄지로 리뷰
+    author: 흑룐(trawman)
+    date: '2026-01-30'
+- name: 네즈코
+  unit: 841
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1396558
+    title: 카마도 네즈코 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-03-23'
+  - url: https://m.dcinside.com/board/yavetwarch/1397839
+    title: 일단 쓰는 네즈코 리뷰
+    author: 78352(kim306741)
+    date: '2026-03-24'
+- name: 젠이츠
+  unit: 842
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1392046
+    title: 아가츠마 젠이츠 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-03-13'
+  - url: https://m.dcinside.com/board/yavetwarch/1392160
+    title: 젠이츠 리뷰
+    author: ㅇㅇ(premonition64)
+    date: '2026-03-13'
+- name: 이노스케
+  unit: 843
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1391967
+    title: 귀칼 최고 지뢰 이노스케에 대해 알아보자
+    author: Manami(witness4538)
+    date: '2026-03-13'
+- name: 기유
+  unit: 844
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1391912
+    title: 또미오카 기유 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-03-13'
+- name: 시노부
+  unit: 845
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1393191
+    title: 코초우 시노부 리뷰
+    author: Ranni(nainiota)
+    date: '2026-03-15'
+- name: 렌고쿠
+  unit: 846
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1391907
+    title: 화염의 호흡 렌고쿠 쿄쥬로 리뷰
+    author: 킹뚜껑(imitate6185)
+    date: '2026-03-13'

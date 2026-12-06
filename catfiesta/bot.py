@@ -8,6 +8,7 @@
     /올리기    고른 모음집을 디시에 올리기
     /조회      캐릭터에 등록된 글 보기 (캐릭터를 비우면 시리즈 전체 요약)
     /모음집    캐릭터 모음집 주소 등록
+    /시리즈추가  새 시리즈 (이름, 글 주소, 배너 번호, 콜라보 여부)
     /캐릭터추가  시리즈 맨 끝에 새 캐릭터 (시리즈, 이름, 번호). 이미 있으면 새로 받은 육성도를 물어봄
     /강화추가  새로 받은 육성도 (2진->3진, 3진->본능, 본능->초본·4진, 초본->초본a). 초본·4진은 버전도
     /서버비번  서버 SSH 비밀번호 로그인 켜기/끄기/상태 (켜기는 N분 뒤 자동 끄기 가능)
@@ -667,6 +668,20 @@ def register_commands(bot):
                 return
             result = await run(service.add_character, 시리즈, 이름, 번호)
             mark_changed(f"캐릭터 추가: {이름}")
+            text = "✅ " + result
+        except Exception as e:  # noqa: BLE001
+            text = f"❌ {e}"
+        await interaction.followup.send(text[:2000])
+
+    @tree.command(name="시리즈추가", description="새 시리즈 추가 (콜라보면 콜라보 리뷰 모음집에도 들어감)")
+    @app_commands.describe(이름="시리즈 이름 (사이트·봇 메뉴·모음집 글에 쓰임)", 글주소="이 시리즈 모음집 게시글 주소",
+                           배너="nyankodb 배너 번호 (gatya_bnr 뒤 숫자) 또는 사진 주소", 콜라보="콜라보 시리즈인지 (기본: 예)")
+    @app_commands.check(owner_only)
+    async def add_series(interaction: discord.Interaction, 이름: str, 글주소: str, 배너: str | None = None, 콜라보: bool = True):
+        await interaction.response.defer(thinking=True)
+        try:
+            result = await run(service.add_series, 이름, 글주소, 배너 or "", 콜라보)
+            mark_changed(f"시리즈 추가: {이름}")
             text = "✅ " + result
         except Exception as e:  # noqa: BLE001
             text = f"❌ {e}"

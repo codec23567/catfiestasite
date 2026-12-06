@@ -1,0 +1,36 @@
+# 메탈슬러그 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: metal_slug
+label: 메탈슬러그
+collection: https://m.dcinside.com/board/yavetwarch/1296159
+group: 콜라보
+banner: '927'
+characters:
+- name: 휴즈 허미트
+  unit: 222
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1296310
+    title: 삘받아서 써보는 골-든 허미트 리뷰
+    author: 밧줄(groom1402)
+    date: '2025-06-29'
+- name: 주피터킹
+  unit: 223
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1287963
+    title: 아무도 관심조차 안 갖는 주피터 킹 리뷰
+    author: 밧줄(groom1402)
+    date: '2025-06-06'
+- name: 모덴원수
+  unit: 224
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1295932
+    title: 다 죽은 갤에 골든 모덴 리-뷰 투척
+    author: 밧줄(groom1402)
+    date: '2025-06-28'
+- name: 솔 데 로카
+  unit: 727
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1342883
+    title: 진짜 개망해버린갤에 올리는 솔데로카 리뷰
+    author: 밧줄(groom1402)
+    date: '2025-11-09'

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>귀멸의칼날 - catfiesta</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #111318;
+    color: #eaeaf0;
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #2a2d36;
+  }
+  .home-btn {
+    color: #eaeaf0;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 6px 12px;
+    border: 1px solid #3a3d46;
+    border-radius: 8px;
+  }
+  .home-btn:hover {
+    background: #1c1f27;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #cfd2e0;
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+  main.empty {
+    max-width: 700px;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  main p {
+    color: #9a9db0;
+    line-height: 1.6;
+  }
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 1.1rem;
+    color: #cfd2e0;
+    border-bottom: 1px solid #2a2d36;
+    padding-bottom: 6px;
+  }
+  h2:first-child {
+    margin-top: 0;
+  }
+  .chars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: #1a1d24;
+    border: 1px solid #2a2d36;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .card .name {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #eaeaf0;
+    margin-bottom: 8px;
+    word-break: keep-all;
+  }
+  .forms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+  }
+  .forms img {
+    width: 64px;
+    height: auto;
+    border-top: 2px solid transparent;
+    padding-top: 3px;
+  }
+  .forms img.sel {
+    border-top-color: #ffffff;
+  }
+  main.wide {
+    max-width: 1100px;
+  }
+  .pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 12px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 6px;
+    background: #15181e;
+    border-radius: 12px;
+  }
+  @media (max-width: 560px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }
+  header .coll {
+    margin-left: auto;
+    color: #9ec5ff;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .card .top {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #b8bfcc;
+  }
+  .card .top b {
+    color: #ffffff;
+  }
+  .card .upg {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: #e0b86a;
+  }
+  .reviews {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 6px 0 0;
+    border-top: 1px solid #2a2d36;
+    text-align: left;
+  }
+  .reviews li {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin: 0 0 6px;
+  }
+  .reviews a, .card .coll {
+    color: #9ec5ff;
+    text-decoration: none;
+  }
+  .reviews a:hover, .card .coll:hover, header .coll:hover {
+    text-decoration: underline;
+  }
+  .reviews .meta {
+    color: #8a8da0;
+    font-size: 0.7rem;
+    padding-left: 2px;
+  }
+  .card .coll {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    text-align: right;
+  }
+  .g {
+    display: inline-block;
+    min-width: 2.6em;
+    padding: 0 5px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: #2a2f3d;
+    color: #cfd2e0;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="home-btn" href="../index.html">◀ catfiesta</a>
+  <h1>귀멸의칼날</h1>
+  <a class="coll" href="https://m.dcinside.com/board/yavetwarch/1394606" target="_blank" rel="noopener">디시 모음집 ↗</a>
+</header>
+
+<main>
+  <div class="chars">
+    <div class="card">
+      <div class="name">탄지로</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/840/0.png" alt="탄지로" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/840/1.png" alt="탄지로" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1368014" target="_blank" rel="noopener">탄지로 리뷰</a><div class="meta">흑룐 · 2026-01-30</div></li>
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1391882" target="_blank" rel="noopener">누구보다 빠른 탄지로 리뷰</a><div class="meta">캐모마일 · 2026-03-13</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">네즈코</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/841/0.png" alt="네즈코" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/841/1.png" alt="네즈코" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1396558" target="_blank" rel="noopener">카마도 네즈코 리뷰</a><div class="meta">ㅇㅇ · 2026-03-23</div></li>
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1397839" target="_blank" rel="noopener">일단 쓰는 네즈코 리뷰</a><div class="meta">78352 · 2026-03-24</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">젠이츠</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/842/0.png" alt="젠이츠" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/842/1.png" alt="젠이츠" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1392046" target="_blank" rel="noopener">아가츠마 젠이츠 리뷰</a><div class="meta">ㅇㅇ · 2026-03-13</div></li>
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1392160" target="_blank" rel="noopener">젠이츠 리뷰</a><div class="meta">ㅇㅇ · 2026-03-13</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">이노스케</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/843/0.png" alt="이노스케" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/843/1.png" alt="이노스케" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1391967" target="_blank" rel="noopener">귀칼 최고 지뢰 이노스케에 대해 알아보자</a><div class="meta">Manami · 2026-03-13</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">기유</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/844/0.png" alt="기유" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/844/1.png" alt="기유" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1391912" target="_blank" rel="noopener">또미오카 기유 리뷰</a><div class="meta">ㅇㅇ · 2026-03-13</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">시노부</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/845/0.png" alt="시노부" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/845/1.png" alt="시노부" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1393191" target="_blank" rel="noopener">코초우 시노부 리뷰</a><div class="meta">Ranni · 2026-03-15</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="name">렌고쿠</div>
+      <div class="forms">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/846/0.png" alt="렌고쿠" loading="lazy">
+        <img src="https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/846/1.png" alt="렌고쿠" loading="lazy" class="sel">
+      </div>
+      <div class="top"><b>2진</b></div>
+      <ul class="reviews">
+        <li><a href="https://m.dcinside.com/board/yavetwarch/1391907" target="_blank" rel="noopener">화염의 호흡 렌고쿠 쿄쥬로 리뷰</a><div class="meta">킹뚜껑 · 2026-03-13</div></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

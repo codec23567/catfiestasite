@@ -316,12 +316,22 @@ def page(title, css, body, lang_title=None):
 
 
 
-def build_index(pages, recent=()):
-    tiles = "\n".join(
+def _tiles(pages):
+    return "\n".join(
         f'    <a class="tile" href="categories/{p["slug"]}.html">{esc(p["label"])}'
         f'<span class="count">리뷰 {p["reviews"]}</span></a>'
         for p in pages
     )
+
+
+def build_index(pages, recent=()):
+    tiles = _tiles([p for p in pages if not p.get("group")])
+    groups = {}
+    for p in pages:
+        if p.get("group"):
+            groups.setdefault(p["group"], []).append(p)
+    for name, members in groups.items():
+        tiles += f'\n  </div>\n\n  <h2>{esc(name)}</h2>\n  <div class="grid">\n' + _tiles(members)
     recent_html = ""
     if recent:
         items = "\n".join(
@@ -488,6 +498,7 @@ def to_pages(all_series, counts):
                 items.append(item)
         pages.append({
             "slug": series.slug, "label": series.label, "sections": sections, "collection": series.collection,
+            "group": series.group, "banner": series.banner_url,
             "reviews": sum(len(c.live_posts()) for c in series.characters),
         })
     return pages

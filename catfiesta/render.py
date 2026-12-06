@@ -81,8 +81,38 @@ def image_html(character, form_counts):
     return html, (f"{character.name}: {warning}" if warning else None)
 
 
+def banner_problem(series):
+    """배너가 저장소 사진(assets/...)인데 아직 안 올라왔으면 경고 문구."""
+    from .config import REPO_DIR
+    b = str(series.banner or "")
+    if b.startswith("assets/") and not (REPO_DIR / b).exists():
+        return f"{series.label}: 배너 사진 {b} 을 저장소에 올려 주세요"
+    return None
+
+
+NOTE_STYLE = LINK_STYLE
+
+
+def intro_html(series):
+    """시리즈 글 맨 위 소개: 배너 사진 + 소개 줄 (intro 가 있을 때만)."""
+    if not series.intro:
+        return ""
+    lines = "".join(f'<p style="line-height:1.2;"><span style="font-size:16px;">{escape(line)}</span></p>'
+                    for line in series.intro)
+    image = f'<p><img src="{escape(series.banner_url, quote=True)}"></p>' if series.banner_url else ""
+    return image + '<p><br></p>' + lines + '<p><br></p>'
+
+
+def notes_html(series):
+    """시리즈 글 맨 아래 정리글 링크."""
+    return "".join(f'<br><span style="{NOTE_STYLE}">{_a(n["url"], n["title"])}</span>{SPACER}' for n in series.notes)
+
+
 def series_target(series, form_counts):
-    parts, warnings, blocked = [], [], False
+    parts, warnings, blocked = [intro_html(series)], [], False
+    if series.intro and (problem := banner_problem(series)):
+        warnings.append(problem)
+        blocked = True
     for character in series.characters:
         links, warning = link_html(character)
         if not links:
@@ -94,6 +124,7 @@ def series_target(series, form_counts):
         if image_warning:
             warnings.append(image_warning)
         parts.append(image + links)
+    parts.append(notes_html(series))
     if not series.collection:
         warnings.append("시리즈 모음집 주소가 없어 올릴 수 없어요")
         blocked = True
@@ -279,6 +310,27 @@ def reviews_target(all_series, form_counts):
                   body="".join(parts), warnings=warnings, blocked=blocked)
 
 
+def collab_target(all_series):
+    """콜라보 리뷰 모음집 글: 콜라보 시리즈마다 [배너] + 시리즈 글 링크 (24px)."""
+    from .config import COLLAB_URL
+    parts, warnings, blocked = [], [], False
+    for series in all_series:
+        if series.group != "콜라보":
+            continue
+        if not series.collection:
+            warnings.append(f"{series.label}: 시리즈 글 주소가 없어 빠졌어요")
+            continue
+        if problem := banner_problem(series):
+            warnings.append(problem)
+            blocked = True
+        image = f'<img src="{escape(series.banner_url, quote=True)}">' if series.banner_url else ""
+        if not series.banner_url:
+            warnings.append(f"{series.label}: 배너가 없어요")
+        parts.append(f'{image}<br><span style="font-size: 24px;">{_a(series.collection, series.title or series.label)}</span>{SPACER}')
+    return Target(key="collab", kind="collab", url=COLLAB_URL, label="콜라보 리뷰 모음집",
+                  body="".join(parts), warnings=warnings, blocked=blocked)
+
+
 def _version_key(version):
     return tuple(int(x) if x.isdigit() else 0 for x in str(version).split("."))
 
@@ -318,4 +370,5 @@ def all_targets(all_series, form_counts):
     targets.append(lineup_target(all_series))
     targets.append(versions_target(all_series))
     targets.append(reviews_target(all_series, form_counts))
+    targets.append(collab_target(all_series))
     return targets

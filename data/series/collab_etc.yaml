@@ -1,0 +1,97 @@
+# 기타등등 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: collab_etc
+label: 기타등등
+collection: https://m.dcinside.com/board/yavetwarch/1373273
+group: 콜라보
+banner: assets/banners/etc.png
+intro:
+- 오래된 희귀한 시리즈
+- 또는 아직 리뷰가 쌓이지 않은 시리즈들
+notes:
+- url: https://m.dcinside.com/board/yavetwarch/704449
+  title: 란마 시리즈 평가
+- url: https://m.dcinside.com/board/yavetwarch/1052931
+  title: 미쿠시리즈성능
+characters:
+- name: 소우마
+  unit: 482
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/726494
+    title: 콜랍캐 후기 - 행복을 바란 소년 소우마
+    author: 무무(jihe0331)
+    date: '2022-10-27'
+- name: 마도카
+  unit: 288
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288300
+    title: 마도갓 리뷰
+    author: MGCA(plant9121)
+    date: '2025-06-07'
+  - url: https://m.dcinside.com/board/yavetwarch/1215414
+    title: 얼티밋 마도카 사용평
+    author: ■x(kkang0854)
+    date: '2025-01-28'
+- name: 텐도 아카네
+  unit: 597
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/711665
+    title: 아카네 리뷰
+    author: ㅇㅇ(saracenia)
+    date: '2022-10-10'
+- name: 무스
+  unit: 600
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/973891
+    title: 흙슬리 리뷰
+    author: ㅇㅇ(a34uqh1zaoek)
+    date: '2023-09-04'
+- name: 너클즈
+  unit: 805
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1315647
+    title: 너클즈 리뷰
+    author: ㅇㅇ(premonition64)
+    date: '2025-08-09'
+- name: 섀도우
+  unit: 806
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1315914
+    title: 섀도우 리뷰
+    author: ㅇㅇ(premonition64)
+    date: '2025-08-10'
+- name: 헤라클
+  unit: 471
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/793151
+    title: 헤라클 리뷰
+    author: 재앙의캐슬리(jjjonj)
+    date: '2023-01-13'
+- name: 니무에
+  unit: 89
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1370493
+    title: 니무에 리뷰) 냥코 최초의 콜라보 울슈레 니무에를 알아보자
+    author: Manami(witness4538)
+    date: '2026-02-05'
+- name: 뫼비우스
+  unit: 326
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288645
+    title: 내 첫 울슈레 리뷰
+    author: 1055821(jjjonj)
+    date: '2025-06-08'
+- name: 해피
+  unit: 328
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1346054
+    title: 갑자기 행복 연쇄소녀 해피 100 리뷰
+    author: 밧줄(groom1402)
+    date: '2025-11-21'
+- name: 플레이트
+  unit: 348
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/698102
+    title: 구데타마 플레이트에 대해.araboja
+    author: Allblue(yahoqwert)
+    date: '2022-09-26'

@@ -1,0 +1,57 @@
+# 스트리트파이터 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: street_fighter
+label: 스트리트파이터
+collection: https://m.dcinside.com/board/yavetwarch/1170059
+group: 콜라보
+banner: '778'
+notes:
+- url: https://m.dcinside.com/board/yavetwarch/307458
+  title: 스파 콜라보 정리
+characters:
+- name: 가일
+  unit: 513
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/777925
+    title: 콜랍캐 분석-가일을 araboza (장문)
+    author: ㅇㅇ(211.38)
+    date: '2022-12-23'
+- name: 블랑카
+  unit: 515
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/689293
+    title: '울레 분석: 블랑카편'
+    author: 카라멜콘땅콩(allot)
+    date: '2022-09-18'
+- name: e혼다
+  unit: 571
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1288523
+    title: 천사 1황 혼다 리뷰
+    author: ㅇㅇ(wander4120)
+    date: '2025-06-08'
+- name: 발로그
+  unit: 573
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/894939
+    title: 발로그 리뷰
+    author: 냥정자(tmstkd11)
+    date: '2023-05-18'
+- name: 한주리
+  unit: 827
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1334429
+    title: 한주리 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-10-14'
+  - url: https://m.dcinside.com/board/yavetwarch/1360816
+    title: 주리 리뷰
+    author: ㅇㅇ(carton5580)
+    date: '2026-01-09'
+- name: 고우키
+  unit: 510
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/956839
+    title: 없어서써보는고우키리뷰
+    author: ㅇㅇ(guuuaaakk11)
+    date: '2023-08-11'

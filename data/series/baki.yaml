@@ -1,0 +1,36 @@
+# 한마바키 — 직접 고쳐도 되고, 봇이 고치기도 한다.
+# title/author/date/deleted 는 크롤러가 채운다.
+slug: baki
+label: 한마바키
+collection: https://m.dcinside.com/board/yavetwarch/1287577
+group: 콜라보
+banner: '978'
+characters:
+- name: 한마 바키
+  unit: 789
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1284485
+    title: 바키 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-05-28'
+- name: 레츠 카이오
+  unit: 790
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1286781
+    title: 레츠 카이오 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-06-04'
+- name: 하나야마 카오루
+  unit: 791
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1286242
+    title: 하나야마 카오루 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2025-06-02'
+- name: 잭 한마
+  unit: 793
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1287613
+    title: 잭 한마 리뷰
+    author: ㅇㅇ(alvarez0324)
+    date: '2025-06-06'

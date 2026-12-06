@@ -33,6 +33,10 @@ UPGRADES_BY_VERSION = UPGRADES_DIR / "by_version.txt"   # 버전별 강화 기�
 
 GALLERY_ID = "yavetwarch"
 
+BANNER_URL = "https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/bnr/gatya_bnr{n}.png"
+REPO_RAW_URL = "https://raw.githubusercontent.com/codec23567/catfiestasite/main/{path}"   # 저장소에 올린 사진 (assets/...)
+# 콜라보 리뷰 모음집 글 (group: 콜라보 인 시리즈마다 배너 + 시리즈 글 링크)
+COLLAB_URL = "https://m.dcinside.com/board/yavetwarch/1170066"
 IMAGE_URL = "https://raw.githubusercontent.com/shadowgao42/nyankodb/main/img/u/{unit}/{form}.png"
 MAX_FORMS = 10
 
