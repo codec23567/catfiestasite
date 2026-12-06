@@ -327,6 +327,7 @@ class UpgradeKindView(discord.ui.View):
         await interaction.response.defer(thinking=True)
         try:
             text = "🖼️ " + await run(service.recount_forms, series_slug, character_name)
+            mark_changed(f"사진 다시 확인: {character_name}")   # 사이트 사진도 갱신
             text += "\n\n" + await run(pending_summary, False)
         except Exception as e:  # noqa: BLE001
             text = f"❌ {e}"
