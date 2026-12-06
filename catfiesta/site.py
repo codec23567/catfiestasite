@@ -7,7 +7,7 @@
 import html
 import os
 
-from . import forms, model
+from . import forms, growth, model
 from .config import SITE_DIR, UPGRADES_BY_SERIES, UPGRADES_BY_VERSION, UPGRADES_DIR
 
 # ============================================================
@@ -202,6 +202,11 @@ CATEGORY_CSS = f"""  body {{
   .forms img {{
     width: 64px;
     height: auto;
+    border-top: 2px solid transparent;
+    padding-top: 3px;
+  }}
+  .forms img.sel {{
+    border-top-color: #ffffff;
   }}
   main.wide {{
     max-width: 1100px;
@@ -376,9 +381,10 @@ def render_info(info, indent):
 
 
 def render_card(name, urls, info=None, indent="    "):
+    sel = (info or {}).get("sel")
     imgs = "\n".join(
-        f'{indent}    <img src="{esc(url)}" alt="{esc(name)}" loading="lazy">'
-        for url in urls
+        f'{indent}    <img src="{esc(url)}" alt="{esc(name)}" loading="lazy"{" class=\"sel\"" if i == sel else ""}>'
+        for i, url in enumerate(urls)
     )
 
     return (
@@ -463,7 +469,11 @@ def to_pages(all_series, counts):
             title = character.section or None
             if not sections or sections[-1][0] != title:
                 sections.append([title, []])
+            posts = character.live_posts()
+            count = counts.get(character.unit, 0)
             info = {
+                # 시리즈 모음집 글에 쓰는 사진 (글 기준 최고 육성도의 폼) — 카드에서 그 사진 위에 흰 줄
+                "sel": growth.form_index(posts[0].growth, count)[0] if posts and count else None,
                 "top": character.top_growth(counts.get(character.unit)),
                 "upgrades": ", ".join(f"{u.kind} {u.version}" for u in character.upgrades),
                 "posts": character.live_posts(),
