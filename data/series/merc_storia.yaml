@@ -32,6 +32,13 @@ characters:
     date: '2023-02-27'
 - name: 미스티카
   unit: 188
+  max_growth: 본능
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1529552
+    growth: 3진
+    title: 프사 1티어 미스티카 리뷰
+    author: ㅇㅇ(storm4345)
+    date: '2026-10-18'
 - name: 미세리아
   unit: 345
 - name: 토도메키
