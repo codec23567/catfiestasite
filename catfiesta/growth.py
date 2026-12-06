@@ -61,8 +61,12 @@ def next_growths(max_growth="", form_count=None, upgrade_kinds=()):
 def available(upgrade_kinds, form_count=None, max_growth=""):
     """글 등록 때 고를 수 있는 육성도: 1진부터 강화 전 최고 단계까지 + 받은 강화."""
     kinds = set(upgrade_kinds)
-    limit = BASE_GROWTHS.index(base(max_growth, form_count, kinds))
-    result = BASE_GROWTHS[:limit + 1]
+    top_base = base(max_growth, form_count, kinds)
+    if top_base == "2진":
+        result = ["2진"]   # 사진 2장(2진이 최고)인 캐릭터의 글은 항상 2진
+    else:
+        limit = BASE_GROWTHS.index(top_base)
+        result = BASE_GROWTHS[:limit + 1]
     result += [g for g in ("초본", "초본a", "4진") if _UPGRADE_KIND[g] in kinds]
     return result
 
