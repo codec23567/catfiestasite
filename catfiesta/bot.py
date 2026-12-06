@@ -16,7 +16,7 @@
 
 자동 작업
     데이터가 바뀌면 1분 안에 GitHub 에 커밋·푸시 (사이트·백업용)
-    매일 04:37 모든 글 다시 확인, 새로 삭제된 글이나 올리기 대기가 있으면 DM
+    매일 04:37 모든 글 다시 확인, 끝나면 DM (이상 없음 또는 삭제·실패·링크 제목 변경)
     서버에서 올리기가 실패하면 'GitHub Actions 로 다시 시도' 버튼
 
 봇 주인(디스코드 개발자 포털의 애플리케이션 소유자)만 쓸 수 있다.
@@ -518,8 +518,11 @@ class Bot(discord.Client):
         pending = await run(service.targets)
         if (result["deleted"] or any(l.startswith("🔗") for l in lines)) and pending:
             lines.append(await run(pending_summary))
+        summary = f"{result['checked']}개 확인, 바뀐 글 {result['changed']}개"
         if lines:
-            await self.notify("🌅 매일 점검\n" + "\n\n".join(lines))
+            await self.notify(f"🌅 매일 점검 ({summary})\n" + "\n\n".join(lines))
+        else:
+            await self.notify(f"🌅 매일 점검 이상 없음 ✅ ({summary})")
 
     @daily_check.before_loop
     async def before_daily(self):
