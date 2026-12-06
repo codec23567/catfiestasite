@@ -19,6 +19,7 @@ characters:
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/162698
+    growth: 3진
     title: 하루슈토 리뷰
     author: ㅇㅇ(182.219)
     date: '2020-03-10'
@@ -28,6 +29,7 @@ characters:
   unit: 187
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/837997
+    growth: 3진
     title: 돌아오는 메르크 콜라보를 위한 유벤스 성능리뷰
     author: ㅇㅇ(webui)
     date: '2023-02-27'
@@ -50,6 +52,7 @@ characters:
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/824307
+    growth: 3진
     title: 아이월츠 성능 소개 및 그래서 뽑아야하는가
     author: ■x(kkang0854)
     date: '2023-02-16'
@@ -57,6 +60,7 @@ characters:
   unit: 768
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1286993
+    growth: 2진
     title: 메르크 - 타이텐키 리뷰
     author: ㅇㅇ(whole7001)
     date: '2025-06-04'

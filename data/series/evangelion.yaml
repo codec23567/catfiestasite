@@ -10,6 +10,7 @@ characters:
   unit: 412
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1305648
+    growth: 2진
     title: 에바 0호기 리뷰
     author: 청량한리코더(jelebagi0808)
     date: '2025-07-16'
@@ -17,6 +18,7 @@ characters:
   unit: 413
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/690032
+    growth: 2진
     title: '울레 분석: 에바 초호기편'
     author: 카라멜콘땅콩(allot)
     date: '2022-09-19'
@@ -24,6 +26,7 @@ characters:
   unit: 414
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/960447
+    growth: 3진
     title: 65레벨 에바 2호기 리뷰
     author: Umaster(sinjy1104)
     date: '2023-08-14'
@@ -37,28 +40,49 @@ characters:
   unit: 416
 - name: 분더
   unit: 488
+  collection: https://m.dcinside.com/board/yavetwarch/1288490
   posts:
-  - url: https://m.dcinside.com/board/yavetwarch/1288490
-    title: 분더리뷰모음
-    author: ㅇㅇ(circus2354)
-    date: '2025-06-08'
+  - url: https://m.dcinside.com/board/yavetwarch/959732
+    growth: 3진
+    title: 분더 3진을 알아보자 (리뷰)
+    author: 루비단(juicedre)
+    date: '2023-08-14'
+  - url: https://m.dcinside.com/board/yavetwarch/1288267
+    growth: 3진
+    title: 살신의 선함 NNN 고양이 분더 리뷰
+    author: 우한코로스(swallow199)
+    date: '2025-06-07'
 - name: 백야 공주 레이
   unit: 547
 - name: 아스카
   unit: 709
+  collection: https://m.dcinside.com/board/yavetwarch/1197373
   posts:
-  - url: https://m.dcinside.com/board/yavetwarch/1197373
-    title: 아스카 리뷰 모음집
-    author: ㅇㅇ(circus2354)
-    date: '2024-12-24'
+  - url: https://m.dcinside.com/board/yavetwarch/905417
+    growth: 2진
+    title: 아슬리 리뷰
+    author: 7777(hyeok12)
+    date: '2023-06-03'
+  - url: https://m.dcinside.com/board/yavetwarch/1211651
+    growth: 2진
+    title: 신의 모조품 아슬리를 알아보자
+    author: 내가세상에서제일운없다(aerobics7999)
+    date: '2025-01-22'
 - name: 4사도
   unit: 548
 - name: 6사도
   unit: 549
+  collection: https://m.dcinside.com/board/yavetwarch/1204987
   posts:
-  - url: https://m.dcinside.com/board/yavetwarch/1204987
-    title: 6사도 리뷰모음
-    author: ㅇㅇ(circus2354)
+  - url: https://m.dcinside.com/board/yavetwarch/937049
+    growth: 2진
+    title: 사도 시리즈 원탑 6사도를 알아보자(리뷰)
+    author: 루비단(juicedre)
+    date: '2023-07-26'
+  - url: https://m.dcinside.com/board/yavetwarch/1204947
+    growth: 2진
+    title: 제6사도를 알아보자
+    author: grid(disagree6497)
     date: '2025-01-09'
 - name: 9사도
   unit: 551
@@ -66,6 +90,7 @@ characters:
   unit: 550
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/976864
+    growth: 2진
     title: 귀여운 10사도 리뷰
     author: ㅇㅇ(3mmo32gk5n4v)
     date: '2023-09-10'
@@ -75,6 +100,7 @@ characters:
   unit: 815
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1350984
+    growth: 2진
     title: 낙월의 사자 카오루 리뷰
     author: ㅇㅇ(premonition64)
     date: '2025-12-09'
