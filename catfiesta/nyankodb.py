@@ -71,24 +71,36 @@ def same(record_top, db_top):
     return ("초본" if record_top == "초본a" else record_top) == db_top
 
 
-def compare_all(all_series, counts, delay=0.3, log=print):
-    """모든 캐릭터를 DB 와 비교. (다른 것 [(키, 설명)], 확인 실패 수)."""
-    diffs, failed = [], 0
+def fetch_all(all_series, delay=0.3, log=print):
+    """모든 캐릭터의 DB 정보. ({번호: info}, 확인 실패 수)."""
+    infos, failed = {}, 0
     session = requests.Session()
     for series in all_series:
         for character in series.characters:
+            if character.unit in infos:
+                continue
             try:
-                info = fetch(character.unit, session)
+                infos[character.unit] = fetch(character.unit, session)
             except Exception as e:  # noqa: BLE001
                 failed += 1
                 log(f"[DB] {series.label} {character.name}: {e}")
-                continue
             finally:
                 time.sleep(delay)
+    return infos, failed
+
+
+def compare(all_series, counts, infos):
+    """기록과 DB 가 다른 캐릭터 [(키, 설명)]."""
+    diffs = []
+    for series in all_series:
+        for character in series.characters:
+            info = infos.get(character.unit)
+            if info is None:
+                continue
             record = character.top_growth(counts.get(character.unit))
             db = top(info)
             if not same(record, db):
                 key = f"{series.slug}/{character.name}:{record}->{db}"
                 diffs.append((key, f"{series.label} · {character.name}: 기록 {record} / DB {db}"
                                    f"  <{SITE_URL.format(unit=character.unit)}>"))
-    return diffs, failed
+    return diffs

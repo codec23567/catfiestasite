@@ -454,18 +454,40 @@ DB_DIFFS_FILE = STATE_DIR / "db_diffs.json"   # 이미 알린 DB 와 다른 육�
 
 
 def check_db(log=print):
-    """매일 점검: 모든 캐릭터 육성도를 nyankodb 와 비교. 자동으로 바꾸지는 않는다.
-    (새로 생긴 차이 알림 줄들, 전에 알렸고 아직 남은 차이 수)."""
+    """매일 점검: 모든 캐릭터 육성도를 nyankodb 와 비교. 육성도는 자동으로 바꾸지 않는다.
+    육성도가 다르거나 DB 단계 수보다 사진이 적은 캐릭터는 사진 개수를 다시 확인한다 (늘었으면 반영).
+    (알림 줄들, 전에 알렸고 아직 남은 차이 수, 사진이 바뀌었는지)."""
     all_series = model.load_all()
-    counts = forms.ensure([c.unit for s in all_series for c in s.characters])
-    diffs, failed = nyankodb.compare_all(all_series, counts, log=log)
+    units = [c.unit for s in all_series for c in s.characters]
+    counts = forms.ensure(units)
+    infos, failed = nyankodb.fetch_all(all_series, log=log)
+
+    # 사진 다시 확인
+    growth_diff = {key.split(":")[0] for key, _ in nyankodb.compare(all_series, counts, infos)}
+    recheck = sorted({
+        c.unit for s in all_series for c in s.characters
+        if c.unit in infos and (infos[c.unit]["forms"] > counts.get(c.unit, 0) or f"{s.slug}/{c.name}" in growth_diff)
+    })
+    photo_lines = []
+    if recheck:
+        before = dict(counts)
+        counts = forms.ensure(recheck, refresh=True)
+        for s in all_series:
+            for c in s.characters:
+                if c.unit in recheck and counts.get(c.unit) != before.get(c.unit):
+                    photo_lines.append(f"- {s.label} · {c.name}: 사진 {before.get(c.unit, 0)}장 → {counts.get(c.unit)}장")
+                    log(f"[DB] 사진 바뀜 {c.name} {before.get(c.unit)} -> {counts.get(c.unit)}")
+
+    diffs = nyankodb.compare(all_series, counts, infos)
     known = set(json.loads(DB_DIFFS_FILE.read_text())) if DB_DIFFS_FILE.exists() else set()
     new = [text for key, text in diffs if key not in known]
     DB_DIFFS_FILE.write_text(json.dumps(sorted(k for k, _ in diffs), ensure_ascii=False, indent=1))
     lines = []
+    if photo_lines:
+        lines.append("🖼️ nyankodb 에 사진이 추가돼서 반영했어요 (사이트·모음집 사진):\n" + "\n".join(photo_lines))
     if new:
         lines.append("📚 nyankodb 와 육성도가 달라진 캐릭터 (자동으로 안 바꿔요, 맞으면 /강화추가):\n"
                      + "\n".join(f"- {t}" for t in new))
     if failed:
         lines.append(f"⚠️ DB 확인 실패 {failed}명")
-    return lines, len(diffs) - len(new)
+    return lines, len(diffs) - len(new), bool(photo_lines)

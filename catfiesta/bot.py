@@ -569,14 +569,16 @@ class Bot(discord.Client):
         lines += await refresh_link_titles()
         db_note = ""
         try:
-            db_lines, db_ongoing = await run(service.check_db, log.info)
+            db_lines, db_ongoing, photos_changed = await run(service.check_db, log.info)
             lines += db_lines
+            if photos_changed:
+                mark_changed("매일 점검: nyankodb 사진 추가 반영")
             if db_ongoing:
                 db_note = f", DB와 다른 캐릭터 {db_ongoing}명 (전에 알린 것)"
         except Exception as e:  # noqa: BLE001
             lines.append(f"⚠️ DB 육성도 확인 실패: {e}")
         pending = await run(service.targets)
-        if (result["deleted"] or any(l.startswith("🔗") for l in lines)) and pending:
+        if (result["deleted"] or any(l.startswith(("🔗", "🖼️")) for l in lines)) and pending:
             lines.append(await run(pending_summary))
         summary = f"{result['checked']}개 확인, 바뀐 글 {result['changed']}개{db_note}"
         if lines:
