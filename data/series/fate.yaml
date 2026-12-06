@@ -48,6 +48,7 @@ characters:
   unit: 368
 - name: 마토 사쿠라
   unit: 456
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1521533
     growth: 3진
