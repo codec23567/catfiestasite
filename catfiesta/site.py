@@ -513,7 +513,7 @@ def to_pages(all_series, counts):
             count = counts.get(character.unit, 0)
             info = {
                 # 시리즈 모음집 글에 쓰는 사진 (글 기준 최고 육성도의 폼) — 카드에서 그 사진 위에 흰 줄
-                "sel": growth.form_index(posts[0].growth, count)[0] if posts and count else None,
+                "sel": growth.form_index(max((p.growth for p in posts), key=growth.rank), count)[0] if posts and count else None,
                 "top": character.top_growth(counts.get(character.unit)),
                 "upgrades": ", ".join(f"{u.kind} {u.version}" for u in character.upgrades),
                 "posts": character.live_posts(),

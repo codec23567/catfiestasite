@@ -83,6 +83,7 @@ class Character:
     max_growth: str = ""      # 강화 전 최고 단계 (2진/3진/본능). 비면 폼 사진 개수로 (3장 이상이면 3진)
     collection_plain: bool = False   # 캐릭터 모음집을 단순 양식으로: '이름(육성도)' 줄 없이, 글은 데이터 순서 그대로
     collection_image: str = ""       # 캐릭터 모음집 맨 위 사진을 이 육성도 사진 하나로 고정 (예: 2진)
+    keep_order: bool = False         # 글 순서를 육성도로 정렬하지 않고 데이터 순서 그대로 (시리즈·캐릭터 모음집·사이트)
 
     @property
     def dc_name(self):
@@ -103,8 +104,10 @@ class Character:
         return growth.available([u.kind for u in self.upgrades], form_count, self.max_growth)
 
     def live_posts(self):
-        """삭제되지 않은 글. 육성도 높은 순, 같은 육성도는 오래된 글 먼저."""
+        """삭제되지 않은 글. 육성도 높은 순, 같은 육성도는 오래된 글 먼저 (keep_order 면 데이터 순서 그대로)."""
         posts = [p for p in self.posts if not p.deleted]
+        if self.keep_order:
+            return posts
         return sorted(posts, key=lambda p: (-growth.rank(p.growth), p.date or "9999", p.no))
 
     def to_dict(self):
@@ -125,6 +128,8 @@ class Character:
             data["collection_plain"] = True
         if self.collection_image:
             data["collection_image"] = self.collection_image
+        if self.keep_order:
+            data["keep_order"] = True
         if self.upgrades:
             data["upgrades"] = [{"kind": u.kind, "version": u.version} for u in self.upgrades]
         if self.posts:
@@ -144,6 +149,7 @@ class Character:
             max_growth=str(data.get("max_growth", "") or ""),
             collection_plain=bool(data.get("collection_plain", False)),
             collection_image=growth.normalize(data.get("collection_image", "")),
+            keep_order=bool(data.get("keep_order", False)),
             upgrades=[Upgrade(str(u["kind"]), str(u["version"])) for u in data.get("upgrades", []) or []],
             posts=[Post.from_dict(p) for p in data.get("posts", []) or []],
         )

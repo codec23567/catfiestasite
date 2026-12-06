@@ -72,7 +72,7 @@ def link_html(character):
 def image_html(character, form_counts):
     """(html, 경고 또는 None)."""
     posts = character.live_posts()
-    top = posts[0].growth if posts else ""
+    top = max((p.growth for p in posts), key=growth.rank) if posts else ""
     count = form_counts.get(character.unit, 0)
     index, warning = growth.form_index(top, count)
     if index is None:
