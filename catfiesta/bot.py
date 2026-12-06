@@ -52,6 +52,18 @@ publish_lock = asyncio.Lock()
 changes = []               # 아직 GitHub 에 올리지 않은 변경 설명
 
 
+async def refresh_link_titles():
+    """라인업 메모 맨 위 링크 글 제목 다시 가져오기. 바뀐 줄 목록 (실패는 조용히 넘어감)."""
+    try:
+        changes = await run(service.refresh_link_titles, log.info)
+    except Exception:  # noqa: BLE001
+        log.exception("링크 제목 갱신 실패")
+        return []
+    if changes:
+        mark_changed("링크 제목: " + ", ".join(new for _, new in changes))
+    return [f"🔗 링크 제목 바뀜: {old} → {new}" for old, new in changes]
+
+
 def mark_changed(reason):
     changes.append(reason)
 
@@ -502,8 +514,9 @@ class Bot(discord.Client):
             lines.append("🗑️ 새로 삭제된 글:\n" + "\n".join(f"- <{u}>" for u in result["deleted"]))
         if result["failed"]:
             lines.append(f"⚠️ 확인 실패 {len(result['failed'])}개 (내일 다시 시도해요)")
+        lines += await refresh_link_titles()
         pending = await run(service.targets)
-        if result["deleted"] and pending:
+        if (result["deleted"] or any(l.startswith("🔗") for l in lines)) and pending:
             lines.append(await run(pending_summary))
         if lines:
             await self.notify("🌅 매일 점검\n" + "\n\n".join(lines))
@@ -573,6 +586,7 @@ def register_commands(bot):
     async def status(interaction: discord.Interaction):
         await interaction.response.defer(thinking=True)
         from . import checks
+        await refresh_link_titles()
         text = await run(pending_summary)
         warnings = [w for w in await run(checks.warnings) if "캐릭터 모음집 글이 필요" not in w]
         if warnings:
@@ -599,6 +613,7 @@ def register_commands(bot):
     @app_commands.check(owner_only)
     async def publish(interaction: discord.Interaction):
         await interaction.response.defer(thinking=True)
+        await refresh_link_titles()
         targets = await run(service.targets)
         if not targets:
             await interaction.followup.send("올릴 것이 없어요 ✨")

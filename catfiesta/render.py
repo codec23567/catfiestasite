@@ -187,6 +187,17 @@ def edited_at_now():
     return f"{now.year}. {now.month}. {now.day} {now.hour}시 {now.minute}분"
 
 
+def link_titles(links):
+    """[(주소, 글자)] -> 저장해 둔 실제 글 제목이 있으면 그걸로."""
+    import json
+    from .config import LINK_TITLES_FILE
+    try:
+        saved = json.loads(LINK_TITLES_FILE.read_text())
+    except (OSError, ValueError):
+        saved = {}
+    return [(url, saved.get(url) or text) for url, text in links]
+
+
 def lineup_target(all_series):
     """초본/4진 라인업 메모 글: 시리즈별로 강화받은 캐릭터 (4진이면 '(4진)'), 끝에 개수."""
     from .config import LINEUP_BOTTOM_LINK, LINEUP_TOP_LINKS, LINEUP_URL
@@ -195,7 +206,7 @@ def lineup_target(all_series):
     parts = [
         "<br>" + "<br>".join("<div>" + lnk.format(escape(url, quote=True),
                                               f'<span style="font-size:22px;">{escape(text)}</span>') + "</div>"
-                         for url, text in LINEUP_TOP_LINKS),
+                         for url, text in link_titles(LINEUP_TOP_LINKS)),
         "<br><div>─────────</div>",
         "<br>" + div.format(f"{EDITED_AT} 수정"),
     ]

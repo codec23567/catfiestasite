@@ -122,6 +122,31 @@ def add_post(url, series_slug, character_name, growth_value, info=None):
 # 미리보기 / 올리기 대상
 # ------------------------------------------------------------
 
+def refresh_link_titles(log=print):
+    """라인업 메모 맨 위 링크 글들의 실제 제목을 가져와 저장. 바뀐 것 [(옛 제목, 새 제목)]."""
+    from .config import LINEUP_TOP_LINKS, LINK_TITLES_FILE
+    try:
+        saved = json.loads(LINK_TITLES_FILE.read_text())
+    except (OSError, ValueError):
+        saved = {}
+    changes = []
+    for url, fallback in LINEUP_TOP_LINKS:
+        info = crawl.fetch(url)
+        if not info.ok or info.deleted or not info.title:
+            log(f"링크 제목 못 가져옴 {url}: {info.error or '삭제됨'}")
+            continue
+        old = saved.get(url) or fallback
+        if info.title != saved.get(url):
+            saved[url] = info.title
+            if info.title != old:
+                changes.append((old, info.title))
+    LINK_TITLES_FILE.parent.mkdir(parents=True, exist_ok=True)
+    LINK_TITLES_FILE.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n")
+    for old, new in changes:
+        log(f"링크 제목 바뀜: {old} -> {new}")
+    return changes
+
+
 def load_published():
     if PUBLISHED_FILE.exists():
         return json.loads(PUBLISHED_FILE.read_text())
