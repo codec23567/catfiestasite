@@ -43,6 +43,10 @@
   "digest": "7961c65b13c5149d",
   "url": "https://m.dcinside.com/board/yavetwarch/1220747"
  },
+ "character:fate:362": {
+  "digest": "495b83dfd7934d0a",
+  "url": "https://m.dcinside.com/board/yavetwarch/1436152"
+ },
  "character:galaxy_girls:159": {
   "digest": "62e1d968c466582d",
   "url": "https://m.dcinside.com/board/yavetwarch/1544833"
@@ -79,6 +83,10 @@
   "digest": "27f7cd15ac400a77",
   "url": "https://m.dcinside.com/board/yavetwarch/1233889"
  },
+ "collab": {
+  "digest": "c5d9c8d666fd0576",
+  "url": "https://m.dcinside.com/board/yavetwarch/1170066"
+ },
  "lineup": {
   "digest": "5de683dff7e70473",
   "url": "https://m.dcinside.com/board/yavetwarch/1423177"
@@ -86,6 +94,10 @@
  "reviews": {
   "digest": "18822243cbddc3c6",
   "url": "https://m.dcinside.com/board/yavetwarch/1397406"
+ },
+ "series:baki": {
+  "digest": "65c598e7e99ffdd6",
+  "url": "https://m.dcinside.com/board/yavetwarch/1287577"
  },
  "series:basarazu": {
   "digest": "95ef9fedabb40b9c",
@@ -99,6 +111,10 @@
   "digest": "8722c3aee3ace198",
   "url": "https://m.dcinside.com/board/yavetwarch/1169944"
  },
+ "series:collab_etc": {
+  "digest": "3194d444a89fb88c",
+  "url": "https://m.dcinside.com/board/yavetwarch/1373273"
+ },
  "series:dark_heroes": {
   "digest": "1af7585f7ff37852",
   "url": "https://m.dcinside.com/board/yavetwarch/1338538"
@@ -110,6 +126,14 @@
  "series:dynamites": {
   "digest": "5b28e69b275f02ff",
   "url": "https://m.dcinside.com/board/yavetwarch/1169934"
+ },
+ "series:evangelion": {
+  "digest": "5245c4f4a60451b9",
+  "url": "https://m.dcinside.com/board/yavetwarch/1170060"
+ },
+ "series:fate": {
+  "digest": "516738b8312dc17d",
+  "url": "https://m.dcinside.com/board/yavetwarch/1170058"
  },
  "series:galaxy_girls": {
   "digest": "19232569d548d5b1",
@@ -127,6 +151,10 @@
   "digest": "44eb51c8eac98810",
   "url": "https://m.dcinside.com/board/yavetwarch/1338539"
  },
+ "series:kimetsu": {
+  "digest": "78d0c3a8b76e8b81",
+  "url": "https://m.dcinside.com/board/yavetwarch/1394606"
+ },
  "series:legend": {
   "digest": "7ad38b3c6cc18b00",
   "url": "https://m.dcinside.com/board/yavetwarch/1169941"
@@ -135,6 +163,14 @@
   "digest": "c02598f64ebe0ec1",
   "url": "https://m.dcinside.com/board/yavetwarch/1338541"
  },
+ "series:merc_storia": {
+  "digest": "0ee3ff8a17970ea5",
+  "url": "https://m.dcinside.com/board/yavetwarch/1170057"
+ },
+ "series:metal_slug": {
+  "digest": "f7a5f1d0378f343b",
+  "url": "https://m.dcinside.com/board/yavetwarch/1296159"
+ },
  "series:pixies": {
   "digest": "4fa5947f096b6376",
   "url": "https://m.dcinside.com/board/yavetwarch/1338540"
@@ -142,6 +178,10 @@
  "series:season": {
   "digest": "79bd5bfc58bf5dee",
   "url": "https://m.dcinside.com/board/yavetwarch/1169937"
+ },
+ "series:street_fighter": {
+  "digest": "ca293d1d9cff0f0c",
+  "url": "https://m.dcinside.com/board/yavetwarch/1170059"
  },
  "series:ultra_souls": {
   "digest": "748cc94b88ec8e2e",
