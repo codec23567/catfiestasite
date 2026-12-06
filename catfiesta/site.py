@@ -401,7 +401,7 @@ def render_info(info, indent):
         )
         out.append(f'{indent}  <ul class="reviews">\n{lis}\n{indent}  </ul>')
     if info.get("collection"):
-        out.append(f'{indent}  <a class="coll" href="{esc(info["collection"])}" target="_blank" rel="noopener">캐릭터 모음집 ↗</a>')
+        out.append(f'{indent}  <a class="coll" href="{esc(info["collection"])}" target="_blank" rel="noopener">캐릭터 모음집({len(info.get("posts") or [])}) ↗</a>')
     return "\n" + "\n".join(out) if out else ""
 
 
