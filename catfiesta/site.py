@@ -360,7 +360,7 @@ def render_info(info, indent):
         return ""
     out = []
     if info.get("top"):
-        out.append(f'{indent}  <div class="top">최고 육성도 <b>{esc(info["top"])}</b></div>')
+        out.append(f'{indent}  <div class="top"><b>{esc(info["top"])}</b></div>')
     if info.get("upgrades"):
         out.append(f'{indent}  <div class="upg">{esc(info["upgrades"])}</div>')
     if info.get("posts"):
