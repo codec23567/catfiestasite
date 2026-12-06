@@ -587,10 +587,30 @@ def register_commands(bot):
         return interaction.user.id == bot.owner_id
 
     async def series_autocomplete(interaction, current):
-        return [
-            app_commands.Choice(name=s.label, value=s.slug)
-            for s in model.load_all() if current.replace(" ", "") in s.label.replace(" ", "")
-        ][:25]
+        """빈 칸: 일반 시리즈 + '콜라보 ▸' 한 줄. '콜라보'를 치면 콜라보 시리즈 목록.
+        다른 글자를 치면 콜라보 포함 모든 시리즈에서 이름으로 찾음."""
+        all_series = model.load_all()
+        key = current.replace(" ", "").replace("▸", "")
+        groups = list(dict.fromkeys(s.group for s in all_series if s.group))
+        if not key:
+            series = [s for s in all_series if not s.group]
+            choices = [app_commands.Choice(name=s.label, value=s.slug) for s in series]
+            for g in groups:
+                count = sum(1 for s in all_series if s.group == g)
+                choices.append(app_commands.Choice(name=f"{g} ▸ (시리즈 {count}개, '{g}' 입력하면 목록)",
+                                                   value=f"group:{g}"))
+            return choices[:25]
+        hit = [g for g in groups if key in g or g in key]
+        series = [s for s in all_series
+                  if (s.group and s.group in hit) or key in s.label.replace(" ", "")]
+        return [app_commands.Choice(name=s.label, value=s.slug) for s in series][:25]
+
+    def group_picked(시리즈):
+        """시리즈 칸에 '콜라보 ▸' 를 그대로 골라 보냈을 때 안내."""
+        if 시리즈.startswith("group:"):
+            g = 시리즈.split(":", 1)[1]
+            return f"❌ {g} 시리즈를 하나 골라 주세요. 시리즈 칸에 '{g}'를 입력하면 목록이 떠요."
+        return None
 
     async def character_autocomplete(interaction, current):
         slug = interaction.namespace.시리즈
@@ -654,6 +674,9 @@ def register_commands(bot):
     @app_commands.autocomplete(시리즈=series_autocomplete, 캐릭터=character_autocomplete)
     @app_commands.check(owner_only)
     async def show(interaction: discord.Interaction, 시리즈: str, 캐릭터: str | None = None):
+        if msg := group_picked(시리즈):
+            await interaction.response.send_message(msg)
+            return
         await interaction.response.defer(thinking=True)
         try:
             if 캐릭터:
@@ -668,6 +691,9 @@ def register_commands(bot):
     @app_commands.autocomplete(시리즈=series_autocomplete, 캐릭터=character_autocomplete)
     @app_commands.check(owner_only)
     async def collection(interaction: discord.Interaction, 시리즈: str, 캐릭터: str, 주소: str | None = None):
+        if msg := group_picked(시리즈):
+            await interaction.response.send_message(msg)
+            return
         try:
             result = await run(service.set_collection, 시리즈, 캐릭터, 주소 or "")
             mark_changed(f"모음집 주소: {result}")
@@ -682,6 +708,9 @@ def register_commands(bot):
     @app_commands.autocomplete(시리즈=series_autocomplete)
     @app_commands.check(owner_only)
     async def add_character(interaction: discord.Interaction, 시리즈: str, 이름: str, 번호: app_commands.Range[int, 0, 9999]):
+        if msg := group_picked(시리즈):
+            await interaction.response.send_message(msg)
+            return
         await interaction.response.defer(thinking=True)
         try:
             found = await run(service.existing_character, 이름, 번호)
@@ -716,6 +745,9 @@ def register_commands(bot):
     @app_commands.autocomplete(시리즈=series_autocomplete, 캐릭터=character_autocomplete)
     @app_commands.check(owner_only)
     async def add_upgrade(interaction: discord.Interaction, 시리즈: str, 캐릭터: str):
+        if msg := group_picked(시리즈):
+            await interaction.response.send_message(msg)
+            return
         await interaction.response.defer(thinking=True)
         try:
             await ask_new_growth(interaction, bot.owner_id, 시리즈, 캐릭터)
