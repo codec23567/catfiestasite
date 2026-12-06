@@ -154,6 +154,14 @@ def series_changes(old_body, new_body, titles, collections):
     for old in old_entries:
         if old not in used:
             lines.append(f"➖ {old['name'] or '?'} 빠짐")
+    # 양쪽에 다 있는 캐릭터의 순서가 바뀌었는지
+    pairs = []
+    for new in new_entries:
+        old = _match(old_entries, new)
+        if old is not None:
+            pairs.append((old_entries.index(old), new["name"] or old["name"] or "?"))
+    if [i for i, _ in pairs] != sorted(i for i, _ in pairs):
+        lines.append("🔀 순서 바뀜: " + " · ".join(n for _, n in pairs))
     return lines
 
 
