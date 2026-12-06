@@ -24,6 +24,8 @@ from .forms import image_url
 
 LINK_STYLE = "font-size: 22px;"
 SPACER = '<div style="font-size:33px;"><br></div>'
+# 시리즈 모음집에서 캐릭터 사진 위에 긋는 가로 흰 줄
+RULE = '<hr style="border: 0; border-top: 1px solid #ffffff;">'
 MISSING_COLLECTION = "모음집 링크를 입력해주세요"
 
 
@@ -93,7 +95,7 @@ def series_target(series, form_counts):
         image, image_warning = image_html(character, form_counts)
         if image_warning:
             warnings.append(image_warning)
-        parts.append(image + links)
+        parts.append((RULE + image if image else "") + links)
     if not series.collection:
         warnings.append("시리즈 모음집 주소가 없어 올릴 수 없어요")
         blocked = True

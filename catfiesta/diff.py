@@ -375,6 +375,9 @@ def describe(target, all_series=None):
         changes = lineup_changes(base, target.body, all_series)
     elif target.kind == "html":
         changes = series_changes(base, target.body, titles, collections)
+        old_hr, new_hr = len(re.findall(r"<hr\b", base)), len(re.findall(r"<hr\b", target.body))
+        if old_hr != new_hr:
+            changes.append(f"➖ 사진 위 가로 흰 줄 {old_hr}개 → {new_hr}개")
     else:
         changes = list_changes(base, target.body, titles)
     return changes or ["✏️ 글자 모양만 바뀜 (손으로 넣은 꾸밈이나 디시콘은 사라져요)"]
