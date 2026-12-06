@@ -48,6 +48,12 @@ characters:
   unit: 368
 - name: 마토 사쿠라
   unit: 456
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1521533
+    growth: 3진
+    title: 페이트 사쿠라 리뷰
+    author: ㅇㅇ(storm4345)
+    date: '2026-10-05'
 - name: 에미야 시로
   unit: 864
   posts:
