@@ -517,7 +517,7 @@ def to_pages(all_series, counts):
                 "top": character.top_growth(counts.get(character.unit)),
                 "upgrades": ", ".join(f"{u.kind} {u.version}" for u in character.upgrades),
                 "posts": character.live_posts(),
-                "collection": character.collection if len(character.live_posts()) >= 3 else "",
+                "collection": character.collection,   # 사이트에는 모음집이 있으면 리뷰 수와 상관없이 링크
             }
             item = (character.name, [forms.image_url(character.unit, i) for i in range(counts.get(character.unit, 0))], info)
             items = sections[-1][1]
