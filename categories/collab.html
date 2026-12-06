@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>콜라보 - catfiesta</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #111318;
+    color: #eaeaf0;
+    min-height: 100vh;
+  }
+  header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #2a2d36;
+  }
+  .home-btn {
+    color: #eaeaf0;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1.2 / 1;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 1px solid #2a2d36;
+    border-radius: 10px;
+    text-align: center;
+    padding: 8px;
+  }
+  .tile:hover {
+    background: #1a1a1a;
+    border-color: #4a4d56;
+  }
+  .tile {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tile .count {
+    font-size: 0.75rem;
+    font-weight: normal;
+    color: #8a8da0;
+  }
+  h2 {
+    margin: 36px 0 12px;
+    font-size: 1.05rem;
+    color: #cfd2e0;
+    border-bottom: 1px solid #2a2d36;
+    padding-bottom: 6px;
+  }
+  .recent {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .recent li {
+    padding: 8px 2px;
+    border-bottom: 1px solid #1f222a;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .recent a {
+    color: #9ec5ff;
+    text-decoration: none;
+  }
+  .recent a:hover {
+    text-decoration: underline;
+  }
+  .recent .meta {
+    color: #8a8da0;
+    font-size: 0.8rem;
+  }
+  .g {
+    display: inline-block;
+    min-width: 2.6em;
+    padding: 0 5px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: #2a2f3d;
+    color: #cfd2e0;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="home-btn" href="../index.html">◀ catfiesta</a>
+</header>
+
+<main>
+  <h2>콜라보</h2>
+  <div class="grid">
+    <a class="tile" href="merc_storia.html">메르크스토리아<span class="count">리뷰 4</span></a>
+    <a class="tile" href="fate.html">페이트<span class="count">리뷰 5</span></a>
+    <a class="tile" href="evangelion.html">에반게리온<span class="count">리뷰 8</span></a>
+    <a class="tile" href="street_fighter.html">스트리트파이터<span class="count">리뷰 7</span></a>
+    <a class="tile" href="metal_slug.html">메탈슬러그<span class="count">리뷰 4</span></a>
+    <a class="tile" href="baki.html">한마바키<span class="count">리뷰 4</span></a>
+    <a class="tile" href="kimetsu.html">귀멸의칼날<span class="count">리뷰 10</span></a>
+    <a class="tile" href="collab_etc.html">기타등등<span class="count">리뷰 13</span></a>
+  </div>
+</main>
+
+</body>
+</html>

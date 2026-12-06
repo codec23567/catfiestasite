@@ -316,22 +316,37 @@ def page(title, css, body, lang_title=None):
 
 
 
-def _tiles(pages):
+GROUP_SLUGS = {"콜라보": "collab"}
+
+
+def _group_slug(name, groups):
+    return GROUP_SLUGS.get(name) or f"group_{list(groups).index(name) + 1}"
+
+
+def _groups(pages):
+    groups = {}
+    for p in pages:
+        if p.get("group"):
+            groups.setdefault(p["group"], []).append(p)
+    return groups
+
+
+def _tiles(pages, prefix="categories/"):
     return "\n".join(
-        f'    <a class="tile" href="categories/{p["slug"]}.html">{esc(p["label"])}'
+        f'    <a class="tile" href="{prefix}{p["slug"]}.html">{esc(p["label"])}'
         f'<span class="count">리뷰 {p["reviews"]}</span></a>'
         for p in pages
     )
 
 
 def build_index(pages, recent=()):
+    """메인: 일반 시리즈 타일 + 묶음(콜라보)마다 타일 하나 → categories/collab.html."""
     tiles = _tiles([p for p in pages if not p.get("group")])
-    groups = {}
-    for p in pages:
-        if p.get("group"):
-            groups.setdefault(p["group"], []).append(p)
+    groups = _groups(pages)
     for name, members in groups.items():
-        tiles += f'\n  </div>\n\n  <h2>{esc(name)}</h2>\n  <div class="grid">\n' + _tiles(members)
+        reviews = sum(m["reviews"] for m in members)
+        tiles += (f'\n    <a class="tile" href="categories/{_group_slug(name, groups)}.html">{esc(name)} ▸'
+                  f'<span class="count">시리즈 {len(members)} · 리뷰 {reviews}</span></a>')
     recent_html = ""
     if recent:
         items = "\n".join(
@@ -433,7 +448,22 @@ def render_items(items):
     )
 
 
-def build_category(label, sections, collection=""):
+def build_group(name, members):
+    """묶음(콜라보) 페이지: 그 묶음의 시리즈 타일."""
+    body = f"""<header>
+  <a class="home-btn" href="../index.html">◀ catfiesta</a>
+</header>
+
+<main>
+  <h2>{esc(name)}</h2>
+  <div class="grid">
+{_tiles(members, prefix="")}
+  </div>
+</main>"""
+    return page(f"{name} - catfiesta", INDEX_CSS, body)
+
+
+def build_category(label, sections, collection="", back=("../index.html", "◀ catfiesta")):
     if sections:
         parts = []
         has_pairs = False
@@ -456,7 +486,7 @@ def build_category(label, sections, collection=""):
         if collection else ""
     )
     body = f"""<header>
-  <a class="home-btn" href="../index.html">◀ catfiesta</a>
+  <a class="home-btn" href="{back[0]}">{esc(back[1])}</a>
   <h1>{esc(label)}</h1>{coll_link}
 </header>
 
@@ -604,8 +634,12 @@ def build(refresh_images=False, log=print):
         key=lambda x: (x[2].date, x[2].no), reverse=True,
     )[:RECENT_COUNT]
     write("index.html", build_index(pages, recent))
+    groups = _groups(pages)
+    for name, members in groups.items():
+        write(f"categories/{_group_slug(name, groups)}.html", build_group(name, members))
     for p in pages:
-        write(f"categories/{p['slug']}.html", build_category(p["label"], p["sections"], p["collection"]))
+        back = (f"{_group_slug(p['group'], groups)}.html", f"◀ {p['group']}") if p.get("group") else ("../index.html", "◀ catfiesta")
+        write(f"categories/{p['slug']}.html", build_category(p["label"], p["sections"], p["collection"], back))
     UPGRADES_DIR.mkdir(exist_ok=True)
     UPGRADES_BY_SERIES.write_text(upgrades_text(all_series), encoding="utf-8")
     UPGRADES_BY_VERSION.write_text(upgrades_by_version_text(all_series), encoding="utf-8")
