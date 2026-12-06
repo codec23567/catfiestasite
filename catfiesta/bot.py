@@ -178,16 +178,31 @@ class AddFlow(discord.ui.View):
         ) if x)
         return f"{self.header()}\n\n**{step}**" + (f"  ({picked})" if picked else "")
 
-    def show_series(self):
+    def show_series(self, group=None):
+        """시리즈 선택. 콜라보 같은 묶음은 한 항목으로 보이고, 고르면 그 아래에 묶음 안 시리즈 목록이 뜬다."""
         self.clear_items()
         all_series = model.load_all()
-        select = discord.ui.Select(
-            placeholder="시리즈 선택",
-            options=[discord.SelectOption(label=s.label, value=s.slug) for s in all_series][:25],
-        )
+        options, groups = [], []
+        for s in all_series:
+            if not s.group:
+                options.append(discord.SelectOption(label=s.label, value=s.slug))
+            elif s.group not in groups:
+                groups.append(s.group)
+                count = sum(1 for x in all_series if x.group == s.group)
+                options.append(discord.SelectOption(label=f"{s.group} ▸", value=f"group:{s.group}",
+                                                    description=f"시리즈 {count}개", default=s.group == group))
+        select = discord.ui.Select(placeholder="시리즈 선택", options=options[:25], row=0)
         select.callback = self.on_series
         self.add_item(select)
-        self.add_cancel()
+        if group:
+            sub = discord.ui.Select(
+                placeholder=f"{group} 시리즈 선택",
+                options=[discord.SelectOption(label=s.label, value=s.slug) for s in all_series if s.group == group][:25],
+                row=1,
+            )
+            sub.callback = self.on_series
+            self.add_item(sub)
+        self.add_cancel(row=2)
 
     def show_characters(self):
         self.clear_items()
@@ -226,10 +241,14 @@ class AddFlow(discord.ui.View):
         button = discord.ui.Button(label="← 뒤로", style=discord.ButtonStyle.secondary, row=row)
 
         async def back(interaction):
-            target()
-            step = "시리즈를 골라주세요" if target == self.show_series else "캐릭터를 골라주세요"
             if target == self.show_series:
+                group = self.series.group if self.series else None   # 콜라보 시리즈였으면 콜라보 목록이 펼쳐진 채로
+                target(group or None)
+                step = f"{group} 시리즈를 골라주세요" if group else "시리즈를 골라주세요"
                 self.series = None
+            else:
+                target()
+                step = "캐릭터를 골라주세요"
             self.character = None
             await interaction.response.edit_message(content=self.content(step), view=self)
 
@@ -250,6 +269,11 @@ class AddFlow(discord.ui.View):
 
     async def on_series(self, interaction):
         slug = interaction.data["values"][0]
+        if slug.startswith("group:"):
+            group = slug.split(":", 1)[1]
+            self.show_series(group)
+            await interaction.response.edit_message(content=self.content(f"{group} 시리즈를 골라주세요"), view=self)
+            return
         self.series = next(s for s in model.load_all() if s.slug == slug)
         self.show_characters()
         await interaction.response.edit_message(content=self.content("캐릭터를 골라주세요"), view=self)
