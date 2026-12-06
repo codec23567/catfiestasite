@@ -62,6 +62,7 @@ characters:
     date: '2025-08-10'
 - name: 헤라클
   unit: 471
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/793151
     title: 헤라클 리뷰
