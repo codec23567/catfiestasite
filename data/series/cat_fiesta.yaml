@@ -116,21 +116,53 @@ characters:
     date: '2025-07-01'
 - name: 루노
   unit: 837
+  collection: https://m.dcinside.com/board/yavetwarch/1397911
   posts:
-  - url: https://m.dcinside.com/board/yavetwarch/1397911
+  - url: https://m.dcinside.com/board/yavetwarch/1362357
     growth: 2진
-    title: 루노 리뷰 모음집
-    author: ㅇㅇ(circus2354)
-    date: '2026-03-24'
+    title: 유기사 루노 리세 리뷰
+    author: ㅇㅇ(contract6545)
+    date: '2026-01-14'
+  - url: https://m.dcinside.com/board/yavetwarch/1381676
+    growth: 1진
+    title: 약속된 승리의 정령싸게 루노를 알아보자(1진)
+    author: 캐모마일(sentence6823)
+    date: '2026-02-21'
+  - url: https://m.dcinside.com/board/yavetwarch/1385089
+    growth: 2진
+    title: 약속된 승리의 정령싸게 루노스를 알아보자(2진)
+    author: 캐모마일(sentence6823)
+    date: '2026-02-27'
+  - url: https://m.dcinside.com/board/yavetwarch/1393366
+    growth: 2진
+    title: 루노 1진 vs 2진 리뷰
+    author: Snowball.(define3610)
+    date: '2026-03-16'
+  - url: https://m.dcinside.com/board/yavetwarch/1375880
+    growth: 2진
+    title: 루노 리뷰(수정 중)
+    author: Youl(yell6986)
+    date: '2026-02-15'
 - name: 흑루노
   unit: 859
   pair: true
+  collection: https://m.dcinside.com/board/yavetwarch/1496156
   posts:
-  - url: https://m.dcinside.com/board/yavetwarch/1496156
+  - url: https://m.dcinside.com/board/yavetwarch/1456913
     growth: 2진
-    title: 흑루노
-    author: ㅇㅇ(circus2354)
-    date: '2026-08-22'
+    title: 회월의 기사 다크 루노스 리뷰. 스압주의
+    author: ㅇㅇ(curse2625)
+    date: '2026-07-11'
+  - url: https://m.dcinside.com/board/yavetwarch/1457290
+    growth: 2진
+    title: 회월의 기사 다크 루노스 리뷰
+    author: 냥갤고닉(stove3493)
+    date: '2026-07-11'
+  - url: https://m.dcinside.com/board/yavetwarch/1461611
+    growth: 2진
+    title: 흑블아 1등 흑루노 리뷰
+    author: MGCA(plant9121)
+    date: '2026-07-16'
 - name: 이자나기
   unit: 731
   posts:
