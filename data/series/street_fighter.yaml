@@ -9,6 +9,10 @@ notes:
 - url: https://m.dcinside.com/board/yavetwarch/307458
   title: 스파 콜라보 정리
 characters:
+- name: 류
+  unit: 511
+- name: 춘리
+  unit: 512
 - name: 가일
   unit: 513
   posts:
@@ -16,6 +20,8 @@ characters:
     title: 콜랍캐 분석-가일을 araboza (장문)
     author: ㅇㅇ(211.38)
     date: '2022-12-23'
+- name: 장기에프
+  unit: 514
 - name: 블랑카
   unit: 515
   posts:
@@ -23,6 +29,10 @@ characters:
     title: '울레 분석: 블랑카편'
     author: 카라멜콘땅콩(allot)
     date: '2022-09-18'
+- name: 달심
+  unit: 516
+- name: 켄
+  unit: 517
 - name: e혼다
   unit: 571
   posts:
@@ -30,6 +40,8 @@ characters:
     title: 천사 1황 혼다 리뷰
     author: ㅇㅇ(wander4120)
     date: '2025-06-08'
+- name: 바이슨
+  unit: 572
 - name: 발로그
   unit: 573
   posts:
@@ -37,6 +49,16 @@ characters:
     title: 발로그 리뷰
     author: 냥정자(tmstkd11)
     date: '2023-05-18'
+- name: 사가트
+  unit: 574
+- name: 베가(스파)
+  unit: 575
+- name: 카스가노 사쿠라
+  unit: 680
+- name: 루크
+  unit: 681
+- name: 캐미
+  unit: 826
 - name: 한주리
   unit: 827
   posts:

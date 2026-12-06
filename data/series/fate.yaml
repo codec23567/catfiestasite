@@ -34,6 +34,22 @@ characters:
     title: 본능 세이버 리뷰 & 실전
     author: ㅇㅇ(multiply6799)
     date: '2026-07-31'
+- name: 토오사카 린
+  unit: 363
+- name: 이리야스필
+  unit: 364
+- name: 아처
+  unit: 365
+- name: 랜서
+  unit: 366
+- name: 라이더
+  unit: 367
+- name: 길가메시
+  unit: 368
+- name: 마토 사쿠라
+  unit: 456
+- name: 에미야 시로
+  unit: 864
 - name: 진어쌔신
   unit: 865
   posts:
@@ -41,5 +57,3 @@ characters:
     title: 진 어새신 리뷰
     author: ㅇㅇ(contract6545)
     date: '2026-06-11'
-- name: 마토 사쿠라
-  unit: 456

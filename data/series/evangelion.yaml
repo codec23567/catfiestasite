@@ -27,27 +27,14 @@ characters:
     title: 65레벨 에바 2호기 리뷰
     author: Umaster(sinjy1104)
     date: '2023-08-14'
-- name: 6사도
-  unit: 549
-  posts:
-  - url: https://m.dcinside.com/board/yavetwarch/1204987
-    title: 6사도 리뷰모음
-    author: ㅇㅇ(circus2354)
-    date: '2025-01-09'
-- name: 10사도
-  unit: 550
-  posts:
-  - url: https://m.dcinside.com/board/yavetwarch/976864
-    title: 귀여운 10사도 리뷰
-    author: ㅇㅇ(3mmo32gk5n4v)
-    date: '2023-09-10'
-- name: 아스카
-  unit: 709
-  posts:
-  - url: https://m.dcinside.com/board/yavetwarch/1197373
-    title: 아스카 리뷰 모음집
-    author: ㅇㅇ(circus2354)
-    date: '2024-12-24'
+- name: 8호기
+  unit: 487
+- name: 13호기
+  unit: 710
+- name: 고양이 신지
+  unit: 415
+- name: 제로문 오퍼레이터즈
+  unit: 416
 - name: 분더
   unit: 488
   posts:
@@ -55,6 +42,35 @@ characters:
     title: 분더리뷰모음
     author: ㅇㅇ(circus2354)
     date: '2025-06-08'
+- name: 백야 공주 레이
+  unit: 547
+- name: 아스카
+  unit: 709
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1197373
+    title: 아스카 리뷰 모음집
+    author: ㅇㅇ(circus2354)
+    date: '2024-12-24'
+- name: 4사도
+  unit: 548
+- name: 6사도
+  unit: 549
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1204987
+    title: 6사도 리뷰모음
+    author: ㅇㅇ(circus2354)
+    date: '2025-01-09'
+- name: 9사도
+  unit: 551
+- name: 10사도
+  unit: 550
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/976864
+    title: 귀여운 10사도 리뷰
+    author: ㅇㅇ(3mmo32gk5n4v)
+    date: '2023-09-10'
+- name: 양산기
+  unit: 814
 - name: 카오루
   unit: 815
   posts:

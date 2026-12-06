@@ -12,6 +12,8 @@ notes:
 - url: https://m.dcinside.com/board/yavetwarch/1044573
   title: 메르크 모든 울레 평가
 characters:
+- name: 와이번
+  unit: 119
 - name: 하루슈토
   unit: 185
   posts:
@@ -19,6 +21,8 @@ characters:
     title: 하루슈토 리뷰
     author: ㅇㅇ(182.219)
     date: '2020-03-10'
+- name: 코넬리아
+  unit: 186
 - name: 유벤스
   unit: 187
   posts:
@@ -26,6 +30,12 @@ characters:
     title: 돌아오는 메르크 콜라보를 위한 유벤스 성능리뷰
     author: ㅇㅇ(webui)
     date: '2023-02-27'
+- name: 미스티카
+  unit: 188
+- name: 미세리아
+  unit: 345
+- name: 토도메키
+  unit: 346
 - name: 아이월츠
   unit: 506
   posts:
