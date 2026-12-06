@@ -25,6 +25,7 @@ characters:
   unit: 83
   aliases:
   - 지룡
+  collection: https://m.dcinside.com/board/yavetwarch/1196243
   upgrades:
   - {kind: 초본, version: '14.0'}
   posts:

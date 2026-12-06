@@ -59,6 +59,7 @@ characters:
 - name: 흑제수
   unit: 609
   pair: true
+  collection: https://m.dcinside.com/board/yavetwarch/1285192
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1287543
     growth: 2진
@@ -78,6 +79,7 @@ characters:
     date: '2023-04-28'
 - name: 포노
   unit: 690
+  collection: https://m.dcinside.com/board/yavetwarch/1288303
 - name: 흑포노
   unit: 705
   pair: true
@@ -89,6 +91,7 @@ characters:
     date: '2023-07-28'
 - name: 백루나
   unit: 779
+  collection: https://m.dcinside.com/board/yavetwarch/1200986
   keep_order: true
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1200810
@@ -168,6 +171,7 @@ characters:
     date: '2026-07-16'
 - name: 이자나기
   unit: 731
+  collection: https://m.dcinside.com/board/yavetwarch/1288294
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1025461
     growth: 2진
@@ -182,6 +186,7 @@ characters:
 - name: 이자나미
   unit: 738
   pair: true
+  collection: https://m.dcinside.com/board/yavetwarch/1287956
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1067093
     growth: 2진

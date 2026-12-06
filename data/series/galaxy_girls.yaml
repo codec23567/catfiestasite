@@ -128,6 +128,7 @@ characters:
   max_growth: 본능
 - name: 테룬
   unit: 647
+  collection: https://m.dcinside.com/board/yavetwarch/1269439
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1203360
