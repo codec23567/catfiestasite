@@ -24,6 +24,8 @@ characters:
   max_growth: 본능
 - name: 파라딘
   unit: 57
+  aliases:
+  - 슈발리에
   upgrades:
   - {kind: 초본, version: '14.4'}
   posts:
@@ -36,6 +38,7 @@ characters:
   unit: 59
   aliases:
   - 베카
+  - 베이비월드
   collection: https://m.dcinside.com/board/yavetwarch/1289252
   upgrades:
   - {kind: 4진, version: '13.5'}
@@ -86,6 +89,7 @@ characters:
   unit: 519
   aliases:
   - 라스트보스
+  - 라보
   collection: https://m.dcinside.com/board/yavetwarch/1220747
   max_growth: 본능
   posts:

@@ -31,6 +31,8 @@ characters:
     date: '2024-09-19'
 - name: 바데스
   unit: 73
+  aliases:
+  - 하데스
   collection: https://m.dcinside.com/board/yavetwarch/1197069
   upgrades:
   - {kind: 4진, version: '13.0'}
