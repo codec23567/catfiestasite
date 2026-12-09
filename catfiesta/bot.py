@@ -135,6 +135,49 @@ async def send_long(send, text, **kwargs):
 # 글 추가 흐름
 # ------------------------------------------------------------
 
+def _norm(text):
+    return re.sub(r"\s+", "", str(text or "")).lower()
+
+
+def find_characters(text, all_series):
+    """이름(별명 포함)으로 캐릭터 찾기. 띄어쓰기·대소문자 무시. 정확히 같은 이름이 있으면 그것만."""
+    key = _norm(text)
+    if not key:
+        return []
+    exact = [(s, c) for s in all_series for c in s.characters if any(_norm(n) == key for n in c.names())]
+    if exact:
+        return exact
+    return [(s, c) for s in all_series for c in s.characters if any(key in _norm(n) for n in c.names())]
+
+
+def title_guesses(title, all_series):
+    """글 제목에 이름(2글자 이상)이 들어 있는 캐릭터. 긴 이름이 먼저."""
+    t = _norm(title)
+    if not t:
+        return []
+    hits = []
+    for s in all_series:
+        for c in s.characters:
+            names = [_norm(n) for n in c.names() if len(_norm(n)) >= 2]
+            best = max((len(n) for n in names if n in t), default=0)
+            if best:
+                hits.append((best, s, c))
+    hits.sort(key=lambda x: -x[0])
+    return [(s, c) for _, s, c in hits]
+
+
+class CharacterSearchModal(discord.ui.Modal):
+    """글 등록: 캐릭터 이름으로 바로 찾기."""
+    def __init__(self, flow):
+        super().__init__(title="캐릭터 이름으로 찾기", timeout=VIEW_TIMEOUT)
+        self.flow = flow
+        self.name = discord.ui.TextInput(label="캐릭터 이름 (일부만 써도 돼요)", max_length=40)
+        self.add_item(self.name)
+
+    async def on_submit(self, interaction):
+        await self.flow.search(interaction, self.name.value.strip())
+
+
 class AddFlow(discord.ui.View):
     def __init__(self, owner_id, lookup):
         super().__init__(timeout=VIEW_TIMEOUT)
@@ -202,7 +245,38 @@ class AddFlow(discord.ui.View):
             )
             sub.callback = self.on_series
             self.add_item(sub)
+        else:
+            guesses = title_guesses(self.lookup.info.title, all_series)
+            if guesses:
+                pick = discord.ui.Select(
+                    placeholder="💡 제목에서 찾은 캐릭터",
+                    options=[discord.SelectOption(label=f"{c.name}", value=f"{s.slug}|{c.name}", description=s.label)
+                             for s, c in guesses[:25]],
+                    row=1,
+                )
+                pick.callback = self.on_found
+                self.add_item(pick)
+        search = discord.ui.Button(label="🔍 캐릭터 이름으로 찾기", style=discord.ButtonStyle.primary, row=2)
+        search.callback = self.open_search
+        self.add_item(search)
         self.add_cancel(row=2)
+
+    def show_found(self, found):
+        """이름 검색 결과가 여러 개일 때."""
+        self.clear_items()
+        pick = discord.ui.Select(
+            placeholder="캐릭터 선택",
+            options=[discord.SelectOption(label=c.name, value=f"{s.slug}|{c.name}", description=s.label)
+                     for s, c in found[:25]],
+            row=0,
+        )
+        pick.callback = self.on_found
+        self.add_item(pick)
+        search = discord.ui.Button(label="🔍 다시 찾기", style=discord.ButtonStyle.primary, row=1)
+        search.callback = self.open_search
+        self.add_item(search)
+        self.add_back(self.show_series, row=1)
+        self.add_cancel(row=1)
 
     def show_characters(self):
         self.clear_items()
@@ -277,6 +351,33 @@ class AddFlow(discord.ui.View):
         self.series = next(s for s in model.load_all() if s.slug == slug)
         self.show_characters()
         await interaction.response.edit_message(content=self.content("캐릭터를 골라주세요"), view=self)
+
+    async def open_search(self, interaction):
+        await interaction.response.send_modal(CharacterSearchModal(self))
+
+    async def search(self, interaction, text):
+        found = find_characters(text, model.load_all())
+        if len(found) == 1:
+            self.series, self.character = found[0]
+            self.show_growths()
+            await interaction.response.edit_message(content=self.content("육성도를 골라주세요"), view=self)
+        elif found:
+            self.series = self.character = None
+            self.show_found(found)
+            await interaction.response.edit_message(
+                content=self.content(f"'{text}' 검색 결과 {len(found)}명 — 골라주세요"), view=self)
+        else:
+            self.series = self.character = None
+            self.show_series()
+            await interaction.response.edit_message(
+                content=self.content(f"'{text}' 와 맞는 캐릭터가 없어요. 다시 찾거나 시리즈를 골라주세요"), view=self)
+
+    async def on_found(self, interaction):
+        slug, name = interaction.data["values"][0].split("|", 1)
+        self.series = next(s for s in model.load_all() if s.slug == slug)
+        self.character = self.series.find(name)
+        self.show_growths()
+        await interaction.response.edit_message(content=self.content("육성도를 골라주세요"), view=self)
 
     async def on_character(self, interaction):
         self.character = self.series.find(interaction.data["values"][0])
