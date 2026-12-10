@@ -26,8 +26,15 @@ def errors(all_series=None):
     problems += [f"시리즈 slug 중복: {slug}" for slug, n in slugs.items() if n > 1]
 
     for s in all_series:
-        names = Counter(n for c in s.characters for n in {x.replace(" ", "") for x in c.names() if x})
-        problems += [f"{s.label}: 이름 '{n}' 이 여러 캐릭터에 있음" for n, k in names.items() if k > 1]
+        # 사이트·디시 이름은 시리즈 안에서 하나뿐이어야 한다. 별명은 여러 캐릭터가 같이 가져도 된다 (검색하면 다 나옴).
+        key = lambda x: x.replace(" ", "")   # noqa: E731
+        main = Counter(n for c in s.characters for n in {key(x) for x in (c.name, c.post_name) if x})
+        problems += [f"{s.label}: 이름 '{n}' 이 여러 캐릭터에 있음" for n, k in main.items() if k > 1]
+        for c in s.characters:
+            for a in c.aliases:
+                owners = [o.name for o in s.characters if o is not c and key(a) in {key(x) for x in (o.name, o.post_name) if x}]
+                if owners:
+                    problems.append(f"{s.label} {c.name}: 별명 '{a}' 이 다른 캐릭터({owners[0]})의 이름과 같음")
         for c in s.characters:
             if c.unit is None:
                 problems.append(f"{s.label} {c.name}: unit(이미지 번호) 없음")

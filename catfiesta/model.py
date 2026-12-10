@@ -213,8 +213,11 @@ class Series:
     def find(self, name):
         """이름(사이트 이름, 짧은 이름, 다른 이름)으로 캐릭터 찾기."""
         key = _key(name)
-        for character in self.characters:
-            if key in {_key(n) for n in character.names() if n}:
+        for character in self.characters:   # 사이트·디시 이름이 먼저
+            if key in {_key(n) for n in (character.name, character.post_name) if n}:
+                return character
+        for character in self.characters:   # 그다음 별명 (여러 캐릭터가 같은 별명이면 앞 캐릭터)
+            if key in {_key(n) for n in character.aliases if n}:
                 return character
         return None
 
