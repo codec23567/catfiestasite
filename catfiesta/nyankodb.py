@@ -22,11 +22,24 @@ _TAB = re.compile(r'class="form-tab"[^>]*data-form="(\d)"')
 _TALENTS = re.compile(r'"talents":\[')
 
 
+def _get(url, session=None, tries=3):
+    """잠깐 끊기는 오류(연결 끊김·시간 초과·5xx)는 몇 초 쉬고 다시 시도."""
+    for attempt in range(tries):
+        try:
+            r = (session or requests).get(url, timeout=30)
+            if r.status_code < 500:
+                r.raise_for_status()
+                return r.text
+            error = requests.HTTPError(f"{r.status_code}")
+        except (requests.ConnectionError, requests.Timeout) as e:
+            error = e
+        time.sleep(5 * (attempt + 1))
+    raise error
+
+
 def fetch(unit, session=None):
     """{forms, instinct, ultra} — 못 읽으면 예외."""
-    r = (session or requests).get(PAGE_URL.format(unit=int(unit)), timeout=30)
-    r.raise_for_status()
-    text = r.text
+    text = _get(PAGE_URL.format(unit=int(unit)), session)
     forms = len(set(_TAB.findall(text)))
     if not forms:
         raise ValueError(f"번호 {unit}: 단계 정보를 못 찾았어요")
@@ -72,8 +85,8 @@ def same(record_top, db_top):
 
 
 def fetch_all(all_series, delay=0.3, log=print):
-    """모든 캐릭터의 DB 정보. ({번호: info}, 확인 실패 수)."""
-    infos, failed = {}, 0
+    """모든 캐릭터의 DB 정보. ({번호: info}, 확인 실패한 캐릭터 이름 목록)."""
+    infos, failed = {}, []
     session = requests.Session()
     for series in all_series:
         for character in series.characters:
@@ -82,7 +95,7 @@ def fetch_all(all_series, delay=0.3, log=print):
             try:
                 infos[character.unit] = fetch(character.unit, session)
             except Exception as e:  # noqa: BLE001
-                failed += 1
+                failed.append(f"{series.label} {character.name}")
                 log(f"[DB] {series.label} {character.name}: {e}")
             finally:
                 time.sleep(delay)

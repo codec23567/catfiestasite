@@ -489,5 +489,5 @@ def check_db(log=print):
         lines.append("📚 nyankodb 와 육성도가 달라진 캐릭터 (자동으로 안 바꿔요, 맞으면 /강화추가):\n"
                      + "\n".join(f"- {t}" for t in new))
     if failed:
-        lines.append(f"⚠️ DB 확인 실패 {failed}명")
+        lines.append(f"⚠️ DB 확인 실패 {len(failed)}명 (연결 문제, 내일 다시 확인): {', '.join(failed)}")
     return lines, len(diffs) - len(new), bool(photo_lines)
