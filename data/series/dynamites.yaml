@@ -21,6 +21,9 @@ characters:
   - {kind: 초본, version: '13.4'}
 - name: 헬옹마
   unit: 44
+  aliases:
+  - 도깨비
+  - 야옹마
   max_growth: 본능
 - name: 파라딘
   unit: 57
@@ -39,6 +42,7 @@ characters:
   aliases:
   - 베카
   - 베이비월드
+  - 베이비
   collection: https://m.dcinside.com/board/yavetwarch/1289252
   upgrades:
   - {kind: 4진, version: '13.5'}
@@ -55,6 +59,8 @@ characters:
     date: '2026-09-27'
 - name: 간호사
   unit: 143
+  aliases:
+  - 나이팅게일
   collection: https://m.dcinside.com/board/yavetwarch/1193535
   upgrades:
   - {kind: 초본, version: '13.1'}

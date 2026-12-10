@@ -7,6 +7,8 @@ collection: https://m.dcinside.com/board/yavetwarch/1169951
 characters:
 - name: 성룡
   unit: 84
+  aliases:
+  - 메기도라
   collection: https://m.dcinside.com/board/yavetwarch/1196063
   upgrades:
   - {kind: 초본, version: '12.1'}
@@ -25,6 +27,7 @@ characters:
   unit: 83
   aliases:
   - 지룡
+  - 소돔
   collection: https://m.dcinside.com/board/yavetwarch/1196243
   upgrades:
   - {kind: 초본, version: '14.0'}
@@ -45,6 +48,8 @@ characters:
   - {kind: 초본, version: '14.5'}
 - name: 신룡
   unit: 86
+  aliases:
+  - 카무쿠라
   collection: https://m.dcinside.com/board/yavetwarch/1269432
   upgrades:
   - {kind: 초본, version: '13.5'}
@@ -56,6 +61,8 @@ characters:
     date: '2023-12-29'
 - name: 라이덴
   unit: 87
+  aliases:
+  - 용병기
   collection: https://m.dcinside.com/board/yavetwarch/1196062
   upgrades:
   - {kind: 초본, version: '12.7'}
@@ -72,6 +79,8 @@ characters:
     date: '2023-08-08'
 - name: 패룡
   unit: 177
+  aliases:
+  - 디오라무스
   collection: https://m.dcinside.com/board/yavetwarch/1544801
   upgrades:
   - {kind: 4진, version: '13.0'}
@@ -93,6 +102,8 @@ characters:
     date: '2026-09-27'
 - name: 고룡
   unit: 396
+  aliases:
+  - 강글리온
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1042673
@@ -102,12 +113,18 @@ characters:
     date: '2024-02-10'
 - name: 각룡
   unit: 505
+  aliases:
+  - 그라디오스
   max_growth: 본능
 - name: 사룡
   unit: 620
+  aliases:
+  - 헤비저크
   max_growth: 본능
 - name: 해룡
   unit: 660
+  aliases:
+  - 다라이어던
   collection: https://m.dcinside.com/board/yavetwarch/1269426
   max_growth: 본능
   posts:
@@ -123,6 +140,8 @@ characters:
     date: '2023-01-28'
 - name: 포룡
   unit: 760
+  aliases:
+  - 건듀로스
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1288637
     growth: 2진
@@ -131,6 +150,8 @@ characters:
     date: '2025-06-08'
 - name: 볼네이도
   unit: 861
+  aliases:
+  - 폭룡기
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1471808
     growth: 2진

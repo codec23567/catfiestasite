@@ -7,6 +7,8 @@ collection: https://m.dcinside.com/board/yavetwarch/1338542
 characters:
 - name: 하늘나리
   unit: 334
+  aliases:
+  - 구미호
   collection: https://m.dcinside.com/board/yavetwarch/1196067
   upgrades:
   - {kind: 초본, version: '12.4'}
@@ -23,6 +25,8 @@ characters:
     date: '2026-10-18'
 - name: 루리
   unit: 335
+  aliases:
+  - 인어
   upgrades:
   - {kind: 초본, version: '13.3'}
   posts:
@@ -33,6 +37,8 @@ characters:
     date: '2026-01-07'
 - name: 레이카
   unit: 336
+  aliases:
+  - 미라
   collection: https://m.dcinside.com/board/yavetwarch/1496147
   upgrades:
   - {kind: 초본, version: '15.5'}
@@ -59,6 +65,8 @@ characters:
     date: '2023-10-06'
 - name: 딜
   unit: 357
+  aliases:
+  - 늑대
   upgrades:
   - {kind: 초본, version: '14.7'}
   posts:
@@ -69,6 +77,8 @@ characters:
     date: '2025-10-22'
 - name: 버베나
   unit: 358
+  aliases:
+  - 좀비
   upgrades:
   - {kind: 초본, version: '16.0'}
 - name: 칸나
@@ -90,6 +100,10 @@ characters:
     date: '2022-10-10'
 - name: 토모에
   unit: 725
+  aliases:
+  - 닌자
+  - 식도락
+  - 메론빵
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1474900
     growth: 3진

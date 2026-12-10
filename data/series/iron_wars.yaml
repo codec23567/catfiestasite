@@ -7,6 +7,10 @@ collection: https://m.dcinside.com/board/yavetwarch/1338539
 characters:
 - name: 기가파르도
   unit: 304
+  aliases:
+  - 카타바르스
+  - 기빨
+  - 기가빨통
   collection: https://m.dcinside.com/board/yavetwarch/1197061
   upgrades:
   - {kind: 4진, version: '13.1'}
@@ -23,6 +27,8 @@ characters:
     date: '2023-11-04'
 - name: 시갈레온
   unit: 305
+  aliases:
+  - 시갈
   upgrades:
   - {kind: 4진, version: '14.0'}
   posts:
@@ -38,6 +44,8 @@ characters:
     date: '2024-12-21'
 - name: 보르본
   unit: 306
+  aliases:
+  - 바머스
   upgrades:
   - {kind: 4진, version: '14.5'}
   posts:
@@ -48,6 +56,8 @@ characters:
     date: '2025-07-28'
 - name: 아마겟돈
   unit: 355
+  aliases:
+  - 갈릴레오
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1018285
@@ -57,6 +67,8 @@ characters:
     date: '2023-12-08'
 - name: 그란돈
   unit: 417
+  aliases:
+  - 테르마이
   collection: https://m.dcinside.com/board/yavetwarch/1193539
   upgrades:
   - {kind: 4진, version: '15.5'}
@@ -78,6 +90,8 @@ characters:
     date: '2023-11-24'
 - name: 아틀란티스
   unit: 594
+  aliases:
+  - 콜럼버스
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1529730
@@ -89,6 +103,8 @@ characters:
   unit: 632
   aliases:
   - 데스트로이
+  - 데스
+  - 트로이
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1463587
@@ -98,6 +114,8 @@ characters:
     date: '2026-07-18'
 - name: 유에포즈
   unit: 674
+  aliases:
+  - 캐러셀즈
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1026721
@@ -125,3 +143,5 @@ characters:
   unit: 799
   aliases:
   - 런처스
+  - 곡사포대
+  - 런처즈

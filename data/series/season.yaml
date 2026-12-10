@@ -6,6 +6,8 @@ collection: https://m.dcinside.com/board/yavetwarch/1169937
 characters:
 - name: 사랑의 여신 쇼콜라디테
   unit: 587
+  aliases:
+  - 쇼콜라디테
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1393393
     growth: 2진
@@ -14,23 +16,46 @@ characters:
     date: '2026-03-16'
 - name: 첫사랑 멜슈
   unit: 588
+  aliases:
+  - 첫사랑 멜슈ξ
 - name: 하얀 연인 메카소녀 진
   unit: 644
+  aliases:
+  - 비터 스위트 메카소녀 진
+  - 민초단 메카소녀 진
+  - 민초
 - name: 사랑대장 도깨비 야옹마
   unit: 648
+  aliases:
+  - 연애대장 도깨비신 야옹마
 - name: 백집사 탐정 비그라
   unit: 693
+  aliases:
+  - 흑집사 탐정 그라비
 - name: 고양이 아이스 화이트스타
   unit: 736
+  aliases:
+  - 고양이 아이스 톱스타
 - name: 매지션 캣맨
   unit: 786
+  aliases:
+  - 일루전 캣맨
 - name: 봄의 사라만다
   unit: 330
+  aliases:
+  - 만개의 사라만다
+  - 봄나들이 사라만다
   max_growth: 본능
 - name: 클라운 에그덕
   unit: 331
+  aliases:
+  - 다크 사이코덕
+  - 극악 클라운 매드 덕
 - name: 춘룡 카무쿠라
   unit: 595
+  aliases:
+  - 신춘룡 카무쿠라
+  - 신춘룡왕 카무쿠라
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1426117
     growth: 3진
@@ -39,8 +64,12 @@ characters:
     date: '2026-05-21'
 - name: 결투소년 래빗 사토루
   unit: 699
+  aliases:
+  - 결투왕 래빗 사토루
 - name: 스프링 칼리파
   unit: 737
+  aliases:
+  - 스프링X칼리파
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1420583
     growth: 2진
@@ -49,6 +78,8 @@ characters:
     date: '2026-05-07'
 - name: 축복의 신 크로노스
   unit: 661
+  aliases:
+  - 웨딩 크로노스
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1529533
     growth: 2진
@@ -57,8 +88,13 @@ characters:
     date: '2026-10-18'
 - name: 바라라가의 서약
   unit: 711
+  aliases:
+  - 새신부파사란
 - name: 고양이 웨딩 케이크 머신
   unit: 756
+  aliases:
+  - 고양이 웨딩 케이크 머신・축
+  - 웨딩머신
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1475295
     growth: 2진
@@ -67,6 +103,8 @@ characters:
     date: '2026-07-27'
 - name: 혼례 흑표
   unit: 862
+  aliases:
+  - 새신랑 흑표
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1473211
     growth: 2진
@@ -75,15 +113,22 @@ characters:
     date: '2026-07-26'
 - name: 여름의 카이
   unit: 354
+  aliases:
+  - 여름의 카이μ
 - name: 불타는 해변의 쿠우
   unit: 438
+  aliases:
+  - 불타는 해변의 쿠우γ
 - name: 바닷바람의 세일러 갓파
   unit: 494
+  aliases:
+  - 바닷바람의 세일러 갓파κ
 - name: 고양이 루가의 여름
   unit: 564
   aliases:
   - 엘레강스 파사란
   - 파사란
+  - 매혹의 파사란
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1287601
     growth: 3진
@@ -92,8 +137,12 @@ characters:
     date: '2025-06-06'
 - name: 비치 다이빙 모험가 칸나
   unit: 714
+  aliases:
+  - 테크니컬 다이버 칸나
 - name: 시사이드 페가사
   unit: 820
+  aliases:
+  - 시사이드 페가사ν
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1529537
     growth: 2진
@@ -102,8 +151,13 @@ characters:
     date: '2026-10-18'
 - name: 트로피칼 칼리파
   unit: 274
+  aliases:
+  - 트로피칼X칼리파
 - name: 한여름의 화이트 래빗
   unit: 275
+  aliases:
+  - 한여름의 블랙 캣
+  - 브라이트 서머 캣
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1407328
     growth: 3진
@@ -112,14 +166,26 @@ characters:
     date: '2026-04-10'
 - name: 아쿠아 슈터 사키
   unit: 563
+  aliases:
+  - 아쿠아버스터 사키
+  - 아쿠아 블래스터 사키
 - name: 바닷가의 대나무 공주
   unit: 614
+  aliases:
+  - 남국위성 선 샤인
+  - 남국위성 슈퍼 샤인
 - name: 여름밤 해변의 리린
   unit: 666
+  aliases:
+  - 여름밤 해변의 리린π
 - name: 섬머 페스티벌 산디아
   unit: 759
+  aliases:
+  - 섬머 페스티벌 산디아β
 - name: 정글 헌터 토모에
   unit: 872
+  aliases:
+  - 정글 마스터 토모에
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1510149
     growth: 2진
@@ -128,13 +194,24 @@ characters:
     date: '2026-09-15'
 - name: 윈디 스위트
   unit: 229
+  aliases:
+  - 윈디 스위트α
 - name: 데빌 산디아
   unit: 230
+  aliases:
+  - 데빌 산디아β
 - name: 고양이 아이스 고스트
   unit: 302
+  aliases:
+  - 고양이 아이스 팬텀
+  - 고양이 서큐버스
   max_growth: 본능
 - name: 용기사 스컬 바르스
   unit: 570
+  aliases:
+  - 나이트메어 바르스
+  - 할로윈 나이트 바르스
+  - 할바스
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/729765
     growth: 3진
@@ -143,8 +220,13 @@ characters:
     date: '2022-11-01'
 - name: 백작 그리폰
   unit: 683
+  aliases:
+  - 흡혈귀 그리폰
+  - 흡혈귀 공작 그리폰
 - name: 펌킨 소돔
   unit: 772
+  aliases:
+  - 소돔 오 랜턴
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1288396
     growth: 2진
@@ -153,20 +235,39 @@ characters:
     date: '2025-06-08'
 - name: 스노우맨의 스노우 카이
   unit: 241
+  aliases:
+  - 스노우맨의 스노우 카이μ
+  - 눈의 요정 스노우 카이μ
   max_growth: 본능
 - name: 산타의 메리 쿠우
   unit: 242
+  aliases:
+  - 산타의 메리 쿠우γ
 - name: 성야의 시스터 갓파
   unit: 243
+  aliases:
+  - 성야의 시스터 갓파κ
 - name: 고양이 간호사 캔들
   unit: 310
+  aliases:
+  - 고양이 간호사 마리아
+  - 고양이 간호사 산타마리아
   max_growth: 본능
 - name: 겨울 천사 시시루와 코마리
   unit: 526
+  aliases:
+  - 겨울 천사 시시루와 코마리Φ
 - name: 산타 백호
   unit: 584
+  aliases:
+  - 크리스마스 백호
+  - 크리스마스 백호 DX
   max_growth: 본능
 - name: 사슴뿔 테룬
   unit: 687
+  aliases:
+  - 사슴뿔 테룬ζ
 - name: 동장군 미네르바
   unit: 777
+  aliases:
+  - 한파장군 미네르바

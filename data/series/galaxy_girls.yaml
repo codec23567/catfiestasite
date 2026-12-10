@@ -99,6 +99,10 @@ characters:
     date: '2026-12-08'
 - name: 시시루&코마리
   unit: 351
+  aliases:
+  - 시시루
+  - 코마리
+  - 쌍장성
   collection: https://m.dcinside.com/board/yavetwarch/1196061
   upgrades:
   - {kind: 초본, version: '15.1'}
@@ -115,6 +119,8 @@ characters:
     date: '2023-10-01'
 - name: 멜슈
   unit: 502
+  aliases:
+  - 부갤주
   collection: https://m.dcinside.com/board/yavetwarch/1288304
   max_growth: 본능
   posts:

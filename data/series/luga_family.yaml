@@ -7,6 +7,8 @@ collection: https://m.dcinside.com/board/yavetwarch/1338541
 characters:
 - name: 루가
   unit: 34
+  aliases:
+  - 케사란
   collection: https://m.dcinside.com/board/yavetwarch/1200320
   upgrades:
   - {kind: 초본, version: '12.3'}
@@ -25,6 +27,8 @@ characters:
   unit: 168
   aliases:
   - 아시란
+  - 아시란파사란
+  - 아타타타아시란
   max_growth: 본능
 - name: 쿠비루가
   unit: 169
@@ -35,6 +39,7 @@ characters:
   unit: 170
   aliases:
   - 테사란
+  - 루피
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1037115
@@ -46,16 +51,19 @@ characters:
   unit: 171
   aliases:
   - 바라란
+  - 피카란바라란
   max_growth: 본능
 - name: 가시루가
   unit: 240
   aliases:
   - 가시란
+  - 가시란시시가미
   max_growth: 본능
 - name: 노비루가
   unit: 436
   aliases:
   - 노비란
+  - 터번
   collection: https://m.dcinside.com/board/yavetwarch/1197057
   max_growth: 본능
   posts:
@@ -78,11 +86,14 @@ characters:
   unit: 546
   aliases:
   - 오이란
+  - 스케란
+  - 흙슬리
   max_growth: 본능
 - name: 오코루가
   unit: 625
   aliases:
   - 오코란
+  - 극대노
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1323561

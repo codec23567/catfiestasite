@@ -7,12 +7,18 @@ collection: https://m.dcinside.com/board/yavetwarch/1338540
 characters:
 - name: 메라란
   unit: 359
+  aliases:
+  - 메라라
+  - 메라버닝
+  - 피닉스
   upgrades:
   - {kind: 4진, version: '14.1'}
 - name: 마리
   unit: 360
   aliases:
   - 마리린
+  - 마리리린
+  - 마리나데
   upgrades:
   - {kind: 4진, version: '14.7'}
   posts:
@@ -23,6 +29,10 @@ characters:
     date: '2025-10-21'
 - name: 에어리
   unit: 361
+  aliases:
+  - 에어린
+  - 에어리린
+  - 에어리얼
   collection: https://m.dcinside.com/board/yavetwarch/1233885
   upgrades:
   - {kind: 4진, version: '13.2'}
@@ -44,6 +54,11 @@ characters:
     date: '2026-10-18'
 - name: 볼트
   unit: 401
+  aliases:
+  - 피카볼트
+  - 피카츄
+  - 기가볼트
+  - 테라볼타
   upgrades:
   - {kind: 4진, version: '15.7'}
   posts:
@@ -54,6 +69,10 @@ characters:
     date: '2026-10-28'
 - name: 롤링스톤
   unit: 569
+  aliases:
+  - 스톤
+  - 락앤롤
+  - 스톤헨지
   max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1421875
@@ -63,9 +82,14 @@ characters:
     date: '2026-05-11'
 - name: 야미
   unit: 631
+  aliases:
+  - 야미슈발츠
   max_growth: 본능
 - name: 블리즈
   unit: 655
+  aliases:
+  - 블리자나
+  - 블리자레나
   collection: https://m.dcinside.com/board/yavetwarch/1197055
   max_growth: 본능
   posts:
@@ -81,6 +105,10 @@ characters:
     date: '2023-04-25'
 - name: 메탈릭
   unit: 719
+  aliases:
+  - 헤비메탈
+  - 파워메탈
+  - 징베
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1412664
     growth: 3진
@@ -94,3 +122,5 @@ characters:
     date: '2023-09-28'
 - name: 모리
   unit: 817
+  aliases:
+  - 모리린

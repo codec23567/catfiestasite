@@ -6,6 +6,11 @@ collection: https://m.dcinside.com/board/yavetwarch/1169944
 characters:
 - name: 요수 가오
   unit: 269
+  aliases:
+  - 황수 가오우
+  - 가오
+  - 황수
+  - 빻수
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1407945
     growth: 2진
@@ -14,6 +19,9 @@ characters:
     date: '2026-04-12'
 - name: 흑수
   unit: 333
+  aliases:
+  - 흑수 가오우
+  - 황수 가오우 다크
   pair: true
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1424866
@@ -23,11 +31,22 @@ characters:
     date: '2026-05-18'
 - name: 백타마
   unit: 318
+  aliases:
+  - 무녀공주 미타마
+  - 순백의 미타마
+  - 미타마
 - name: 흑타마
   unit: 378
+  aliases:
+  - 칠흑의 미타마
+  - 흑첩의 미타마
+  - 미타마
   pair: true
 - name: 백타냥
   unit: 380
+  aliases:
+  - 쾌걸 달타냥
+  - 영걸 달타냥
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1424540
     growth: 2진
@@ -36,6 +55,9 @@ characters:
     date: '2026-05-17'
 - name: 흑타냥
   unit: 441
+  aliases:
+  - 호걸 달타냥
+  - 흑걸 달타냥
   pair: true
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1240391
@@ -45,6 +67,9 @@ characters:
     date: '2025-03-09'
 - name: 백슬리
   unit: 529
+  aliases:
+  - 재앙의 캐슬리
+  - 축제의 성녀 캐슬리
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1346101
     growth: 2진
@@ -53,11 +78,22 @@ characters:
     date: '2025-11-21'
 - name: 흑슬리
   unit: 543
+  aliases:
+  - 화근의 마녀 캐슬리
+  - 칠흑의 마녀 다크 캐슬리
   pair: true
 - name: 제수
   unit: 585
+  aliases:
+  - 요수 가루
+  - 제수 가르디언
+  - 백제수
 - name: 흑제수
   unit: 609
+  aliases:
+  - 흑수 가르디언
+  - 제수 다크 가르디언
+  - 흑흑수
   pair: true
   collection: https://m.dcinside.com/board/yavetwarch/1285192
   posts:
@@ -68,8 +104,14 @@ characters:
     date: '2025-06-05'
 - name: 백이즈
   unit: 641
+  aliases:
+  - 무희 이즈
+  - 매혹의 무희 이즈
 - name: 흑이즈
   unit: 657
+  aliases:
+  - 비탄의 무희 이즈
+  - 애도의 무희 다크 이즈
   pair: true
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/883653
@@ -79,9 +121,16 @@ characters:
     date: '2023-04-28'
 - name: 포노
   unit: 690
+  aliases:
+  - 운명의 아이 포노
+  - 천명의 왕 포노아
+  - 백포노
   collection: https://m.dcinside.com/board/yavetwarch/1288303
 - name: 흑포노
   unit: 705
+  aliases:
+  - 비명의 왕 포노아
+  - 단명의 왕 다크 포노아
   pair: true
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/939737
@@ -91,6 +140,11 @@ characters:
     date: '2023-07-28'
 - name: 백루나
   unit: 779
+  aliases:
+  - 꼬마선녀 루나
+  - 구제의 선녀 루나샤
+  - 루나
+  - 루나샤
   collection: https://m.dcinside.com/board/yavetwarch/1200986
   keep_order: true
   posts:
@@ -106,6 +160,9 @@ characters:
     date: '2025-01-01'
 - name: 흑루나
   unit: 787
+  aliases:
+  - 비호의 선녀 루나샤
+  - 적멸의 선녀 다크 루나샤
   pair: true
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1273253
@@ -120,6 +177,10 @@ characters:
     date: '2025-07-01'
 - name: 루노
   unit: 837
+  aliases:
+  - 꼬마기사 루노
+  - 만월의 기사 루노스
+  - 루노스
   collection: https://m.dcinside.com/board/yavetwarch/1397911
   collection_plain: true
   collection_image: 2진
@@ -151,6 +212,9 @@ characters:
     date: '2026-02-15'
 - name: 흑루노
   unit: 859
+  aliases:
+  - 고월의 기사 루노스
+  - 회월의 기사 다크 루노스
   pair: true
   collection: https://m.dcinside.com/board/yavetwarch/1496156
   posts:
@@ -171,6 +235,10 @@ characters:
     date: '2026-07-16'
 - name: 이자나기
   unit: 731
+  aliases:
+  - 새벽의 이자나기
+  - 여명의 이자나기
+  - 나기
   collection: https://m.dcinside.com/board/yavetwarch/1288294
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1025461
@@ -185,6 +253,10 @@ characters:
     date: '2024-01-01'
 - name: 이자나미
   unit: 738
+  aliases:
+  - 해질녘의 이자나미
+  - 황혼의 이자나미
+  - 나미
   pair: true
   collection: https://m.dcinside.com/board/yavetwarch/1287956
   posts:

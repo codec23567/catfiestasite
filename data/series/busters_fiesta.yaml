@@ -7,6 +7,8 @@ collection: https://m.dcinside.com/board/yavetwarch/1169943
 characters:
 - name: 파이파이
   unit: 283
+  aliases:
+  - 과이과이
   section: 바스터즈
   max_growth: 본능
   posts:
@@ -56,6 +58,8 @@ characters:
   section: 바스터즈
 - name: 꼬마 발키리
   unit: 435
+  aliases:
+  - 꼬키리
   section: 울트라 인기 축제
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1529597
@@ -74,9 +78,13 @@ characters:
     date: '2025-05-11'
 - name: 이터니스
   unit: 886
+  aliases:
+  - 에타니스
   section: 울트라 인기 축제
 - name: 다크 꼬마 발키리
   unit: 484
+  aliases:
+  - 닼꼬발
   section: 하이퍼 인기 축제
 - name: 스탈
   unit: 810
@@ -130,6 +138,7 @@ characters:
   unit: 612
   aliases:
   - 왕녀
+  - 여왕
   section: 여왕 축제
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1230277

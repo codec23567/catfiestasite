@@ -6,6 +6,10 @@ collection: https://m.dcinside.com/board/yavetwarch/1169941
 characters:
 - name: 모모코
   unit: 455
+  aliases:
+  - 원더 모모코
+  - 큐티 모모코
+  - 스타라이트 모모코
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1480554
     growth: 3진
@@ -19,8 +23,14 @@ characters:
     date: '2022-10-02'
 - name: 무사시
   unit: 448
+  aliases:
+  - 검신 무사시
+  - 무쌍의 검신 무사시
 - name: 잔다르크
   unit: 449
+  aliases:
+  - 잔다르크ψ
+  - 신성회장 잔다르크ψ
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1389884
     growth: 3진
@@ -34,6 +44,10 @@ characters:
     date: '2023-03-12'
 - name: 바벨
   unit: 450
+  aliases:
+  - 천성용 바벨
+  - 마성용 바벨
+  - 천마성용 바벨
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1028192
     growth: 3진
@@ -42,6 +56,9 @@ characters:
     date: '2024-01-07'
 - name: 리코더
   unit: 451
+  aliases:
+  - 리코더 고양이
+  - 해머
   collection: https://m.dcinside.com/board/yavetwarch/1288288
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/687202
@@ -51,8 +68,15 @@ characters:
     date: '2022-09-17'
 - name: 헤븐
   unit: 481
+  aliases:
+  - 천재 과학자 헤븐 박사
+  - 시공 과학자 아비스 박사
 - name: 가이야
   unit: 493
+  aliases:
+  - 창조신 가이야
+  - 창세주 가이야
+  - 가이아
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/699110
     growth: 2진
@@ -66,6 +90,8 @@ characters:
     date: '2025-11-30'
 - name: 판도라
   unit: 463
+  aliases:
+  - 무우
   collection: https://m.dcinside.com/board/yavetwarch/1233879
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1210580
@@ -86,6 +112,8 @@ characters:
     date: '2025-06-06'
 - name: 레제란
   unit: 461
+  aliases:
+  - 레제루가
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1233767
     growth: 2진
@@ -94,6 +122,9 @@ characters:
     date: '2025-02-26'
 - name: 고양이 왕자
   unit: 586
+  aliases:
+  - 왕자
+  - 국왕
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/883408
     growth: 2진

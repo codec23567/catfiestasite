@@ -28,6 +28,8 @@ characters:
     date: '2026-10-18'
 - name: 진
   unit: 195
+  aliases:
+  - 메카
   upgrades:
   - {kind: 초본, version: '13.7'}
   posts:
@@ -43,6 +45,9 @@ characters:
     date: '2025-08-23'
 - name: 캣맨
   unit: 196
+  aliases:
+  - 대디
+  - 라이징
   upgrades:
   - {kind: 4진, version: '15.6'}
   posts:
@@ -53,6 +58,9 @@ characters:
     date: '2026-09-15'
 - name: 화래빗
   unit: 212
+  aliases:
+  - 래빗
+  - 스펙트르
   collection: https://m.dcinside.com/board/yavetwarch/1199696
   upgrades:
   - {kind: 4진, version: '13.4'}
@@ -79,6 +87,9 @@ characters:
     date: '2024-05-15'
 - name: 데삐
   unit: 226
+  aliases:
+  - 데스삐에로
+  - 클레이
   upgrades:
   - {kind: 초본, version: '12.6'}
   posts:
@@ -110,6 +121,9 @@ characters:
     date: '2025-09-10'
 - name: 비그라
   unit: 431
+  aliases:
+  - 그라비
+  - 그라티비
   upgrades:
   - {kind: 4진, version: '14.3'}
   posts:
@@ -170,6 +184,8 @@ characters:
     date: '2026-02-17'
 - name: 썬더잭
   unit: 698
+  aliases:
+  - 썬잭
   collection: https://m.dcinside.com/board/yavetwarch/1200078
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1199965
@@ -189,6 +205,8 @@ characters:
     date: '2026-10-18'
 - name: 엑셀
   unit: 774
+  aliases:
+  - 악셀
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1181963
     growth: 2진

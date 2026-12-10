@@ -9,10 +9,17 @@ characters:
   unit: 136
   aliases:
   - 복동
+  - 복숭아
+  - 피치
   upgrades:
   - {kind: 초본, version: '13.0'}
 - name: 대나무공주
   unit: 138
+  aliases:
+  - 대공
+  - 대나무
+  - 데스문
+  - 카오스문
   upgrades:
   - {kind: 4진, version: '13.3'}
   posts:
@@ -23,6 +30,9 @@ characters:
     date: '2026-05-06'
 - name: 냥돌이
   unit: 137
+  aliases:
+  - 석공
+  - 카무이
   upgrades:
   - {kind: 4진, version: '15.0'}
   posts:
@@ -33,10 +43,15 @@ characters:
     date: '2025-12-08'
 - name: 냥꼬북
   unit: 134
+  aliases:
+  - 거북레온
+  - 거북
   upgrades:
   - {kind: 초본, version: '14.1'}
 - name: 코스모
   unit: 135
+  aliases:
+  - 크레인
   collection: https://m.dcinside.com/board/yavetwarch/1233889
   upgrades:
   - {kind: 4진, version: '14.2'}
@@ -58,6 +73,8 @@ characters:
     date: '2023-07-25'
 - name: 너굴냥즈
   unit: 203
+  aliases:
+  - 너구리
   collection: https://m.dcinside.com/board/yavetwarch/1196064
   upgrades:
   - {kind: 초본, version: '12.4'}
@@ -76,17 +93,28 @@ characters:
   unit: 322
   aliases:
   - 떠돌이악사
+  - 떠악
+  - 몽키헤븐
   max_growth: 본능
 - name: 긴타로
   unit: 525
+  aliases:
+  - 긴레인저
   max_growth: 본능
 - name: 혀잘참
   unit: 633
+  aliases:
+  - 참새
+  - 짹짹
   max_growth: 본능
 - name: 엄지 동자
   unit: 692
   aliases:
   - 엄지동자
+  - 엄동
+  - 잠수함
+  - 방망이
+  - 방망
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1529508
     growth: 3진
@@ -97,6 +125,9 @@ characters:
   unit: 769
   aliases:
   - 냥꽃할배
+  - 냥꽃
+  - 할배
+  - 빅트리
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1338753
     growth: 2진
@@ -105,6 +136,9 @@ characters:
     date: '2025-10-30'
 - name: 흰토끼
   unit: 877
+  aliases:
+  - 토끼
+  - 샤크
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/1539185
     growth: 2진
