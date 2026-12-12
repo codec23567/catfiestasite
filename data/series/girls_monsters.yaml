@@ -81,6 +81,12 @@ characters:
   - 좀비
   upgrades:
   - {kind: 초본, version: '16.0'}
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1546826
+    growth: 초본
+    title: 초본능 버베나 리뷰
+    author: 례냥(tngus8505)
+    date: '2026-12-12'
 - name: 칸나
   unit: 607
   max_growth: 본능
