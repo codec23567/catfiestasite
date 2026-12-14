@@ -108,6 +108,8 @@ characters:
   - 포세
   collection: https://m.dcinside.com/board/yavetwarch/1269428
   max_growth: 본능
+  upgrades:
+  - {kind: 초본, version: '16.1'}
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/939443
     growth: 본능
