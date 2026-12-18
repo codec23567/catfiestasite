@@ -490,4 +490,5 @@ def check_db(log=print):
                      + "\n".join(f"- {t}" for t in new))
     if failed:
         lines.append(f"⚠️ DB 확인 실패 {len(failed)}명 (연결 문제, 내일 다시 확인): {', '.join(failed)}")
-    return lines, len(diffs) - len(new), bool(photo_lines)
+    ongoing = [text.split("  <")[0] for key, text in diffs if key in known]   # 링크 빼고 "시리즈 · 이름: 기록 X / DB Y"
+    return lines, ongoing, bool(photo_lines)

@@ -675,17 +675,17 @@ class Bot(discord.Client):
             if photos_changed:
                 mark_changed("매일 점검: nyankodb 사진 추가 반영")
             if db_ongoing:
-                db_note = f", DB와 다른 캐릭터 {db_ongoing}명 (전에 알린 것)"
+                db_note = "\n📚 아직 기록 안 한 DB 차이 (맞으면 /강화추가): " + ", ".join(db_ongoing)
         except Exception as e:  # noqa: BLE001
             lines.append(f"⚠️ DB 육성도 확인 실패: {e}")
         pending = await run(service.targets)
         if (result["deleted"] or any(l.startswith(("🔗", "🖼️")) for l in lines)) and pending:
             lines.append(await run(pending_summary))
-        summary = f"{result['checked']}개 확인, 바뀐 글 {result['changed']}개{db_note}"
+        summary = f"{result['checked']}개 확인, 바뀐 글 {result['changed']}개"
         if lines:
-            await self.notify(f"🌅 매일 점검 ({summary})\n" + "\n\n".join(lines))
+            await self.notify(f"🌅 매일 점검 ({summary})\n" + "\n\n".join(lines) + db_note)
         else:
-            await self.notify(f"🌅 매일 점검 이상 없음 ✅ ({summary})")
+            await self.notify(f"🌅 매일 점검 이상 없음 ✅ ({summary})" + db_note)
 
     @daily_check.before_loop
     async def before_daily(self):
