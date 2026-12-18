@@ -87,6 +87,12 @@ characters:
   - 화근의 마녀 캐슬리
   - 칠흑의 마녀 다크 캐슬리
   pair: true
+  posts:
+  - url: https://m.dcinside.com/board/yavetwarch/1548764
+    growth: 2진
+    title: 흑슬리는 정말 레제로에서 안쓰일까?
+    author: 돈까스먹으실(laughing9073)
+    date: '2026-12-17'
 - name: 제수
   unit: 585
   aliases:
