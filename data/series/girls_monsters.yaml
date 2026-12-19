@@ -98,6 +98,7 @@ characters:
     date: '2024-12-19'
 - name: 베가
   unit: 682
+  max_growth: 본능
   posts:
   - url: https://m.dcinside.com/board/yavetwarch/711323
     growth: 2진
